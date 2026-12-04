@@ -62,9 +62,11 @@ nav:
           - 安装和更新桌面版: installation/desktop.md
           - 登录团队网页版: installation/web.md
       - 用户指南:
-          - 项目与会话: user-guide/projects-and-sessions.md
-          - 上传附件和查看结果: user-guide/attachments-and-results.md
           - 选择和配置模型: user-guide/models.md
+          - 项目与会话: user-guide/projects-and-sessions.md
+          - 发送消息和查看回复: user-guide/messages-and-replies.md
+          - 上传附件和查看结果: user-guide/attachments-and-results.md
+          - 调整界面和快捷键: user-guide/preferences.md
           - 数据接入:
               - 数据库:
                   - 概览: user-guide/data-sources/index.md
@@ -80,7 +82,6 @@ nav:
                   - 度量: user-guide/semantic-modeling/measures.md
                   - 维度: user-guide/semantic-modeling/dimensions.md
                   - 关系: user-guide/semantic-modeling/relations.md
-          - 接入 OpenAI 兼容模型: integrations/openai-compatible.md
       - 教程:
           - 整理交接班记录: tutorials/shift-handover.md
       - 帮助:
