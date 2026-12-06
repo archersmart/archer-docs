@@ -77,11 +77,14 @@ nav:
                   - ClickHouse: user-guide/data-sources/clickhouse.md
                   - MongoDB: user-guide/data-sources/mongodb.md
                   - Redis: user-guide/data-sources/redis.md
-              - 语义建模:
-                  - 概览: user-guide/semantic-modeling/index.md
-                  - 度量: user-guide/semantic-modeling/measures.md
-                  - 维度: user-guide/semantic-modeling/dimensions.md
-                  - 关系: user-guide/semantic-modeling/relations.md
+                  - 语义建模:
+                      - 概览: user-guide/semantic-modeling/index.md
+                      - 列: user-guide/semantic-modeling/dimensions.md
+                      - 度量: user-guide/semantic-modeling/measures.md
+                      - 关系: user-guide/semantic-modeling/relations.md
+              - API:
+                  - 概览: user-guide/api/index.md
+                  - 语义建模: user-guide/api/semantic-modeling.md
       - 教程:
           - 整理交接班记录: tutorials/shift-handover.md
       - 帮助:
