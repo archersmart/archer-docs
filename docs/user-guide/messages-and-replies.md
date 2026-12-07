@@ -14,11 +14,13 @@
 
 ## 使用指令和技能
 
-在输入框中输入 `/`（或点击左下角的「+」）调出菜单，分为三组：
+在输入框中输入 `/` 调出菜单，分为三组：
 
 - **添加**：「文件」— 上传文件到会话，见[上传附件和查看结果](attachments-and-results.md#upload)。
 - **指令**：「权限 `/permission`」切换会话权限预设；「模型 `/model`」选择本会话使用的模型。
 - **技能**：列出当前可用的技能，点击即可调用。
+
+权限预设和确认操作见[会话权限与操作审批](session-permissions.md)，技能的添加和管理见 [Skills 技能](skills.md)。
 
 ![指令菜单](../assets/user-guide/chat/slash-command-menu.png)
 

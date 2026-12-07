@@ -4,11 +4,15 @@
 
 关联需要管理员权限；知识库和项目应属于同一工作区。
 
+也可以在项目侧栏点击项目名称旁的「...」，选择 **Project Wiki**，查看和管理该项目的知识来源。
+
 1. 打开知识库，选择左侧 **关联项目**。
 2. 点击 **关联项目**，从列表选择目标项目并确认。
 3. 回到关联项目列表，检查该项目的自动检索状态；需要时使用对应开关启用或关闭。
 
-![关联项目](../../assets/wiki/link-project.png)
+也可以在知识库列表中，点击知识库卡片上的 **项目关联**，打开关联项目窗口。
+
+![从知识库列表打开项目关联](../../assets/wiki/library-project-entry.png)
 
 ![选择关联项目](../../assets/wiki/select-project.png)
 
@@ -27,13 +31,13 @@
 
 ### 只对当前一条消息指定
 
-在输入框中输入 `@wiki`，出现 **Wiki · 搜索 Wiki** 提示后，点击该选项或按 Tab 选择。
+在输入框中输入 `@`，出现 **Wiki · 搜索 Wiki** 提示后，点击该选项或按 Tab 选择。
 
-![输入 @wiki 后出现的搜索 Wiki 提示](../../assets/wiki/wiki-mention-menu.jpg)
+![输入 @ 后出现的搜索 Wiki 提示](../../assets/wiki/wiki-mention-menu.png)
 
 选中后输入问题，例如：
 
-![使用 @wiki 输入问题](../../assets/wiki/wiki-mention-example.jpg)
+![使用 @wiki 输入问题](../../assets/wiki/wiki-mention-example.png)
 
 - 输入 `@wiki 设备启动前要检查什么？`：要求本轮回答前检索 Wiki。
 - 输入 `@wiki off 帮我润色这段话……`：本轮关闭 Wiki 使用。

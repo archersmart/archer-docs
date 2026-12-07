@@ -67,9 +67,20 @@ nav:
       - 用户指南:
           - 模型配置: user-guide/models.md
           - 项目与会话: user-guide/projects-and-sessions.md
+          - 项目记忆: user-guide/project-memory.md
+          - 归档与恢复: user-guide/archive-and-recovery.md
           - 消息与回复: user-guide/messages-and-replies.md
+          - 会话权限与操作审批: user-guide/session-permissions.md
+          - Skills 技能: user-guide/skills.md
           - 附件与结果: user-guide/attachments-and-results.md
           - 界面与快捷键: user-guide/preferences.md
+          - 访问与权限:
+              - 概览: user-guide/access/index.md
+              - 用户管理: user-guide/access/users.md
+              - 工作区与成员: user-guide/access/workspaces.md
+              - 凭据: user-guide/access/credentials.md
+              - 角色与权限: user-guide/access/roles.md
+              - 审计日志: user-guide/access/audit.md
           - 数据接入:
               - 数据库:
                   - 数据库概览: user-guide/data-sources/index.md
@@ -86,34 +97,35 @@ nav:
                   - 维度: user-guide/semantic-modeling/dimensions.md
                   - 关系: user-guide/semantic-modeling/relations.md
           - Wiki 知识库:
-              - Wiki 概览: user-guide/wiki/index.md
+              - 概览: user-guide/wiki/index.md
               - 模型与解析: user-guide/wiki/configure-models-and-parsing.md
               - 创建与查找: user-guide/wiki/create-and-find.md
-              - 导入与管理: user-guide/wiki/import-and-manage-sources.md
+              - 资料管理: user-guide/wiki/import-and-manage-sources.md
               - 知识与图谱: user-guide/wiki/read-and-explore.md
-              - 项目与对话: user-guide/wiki/use-in-projects.md
-              - 成员与权限: user-guide/wiki/members-and-management.md
-              - 任务与排错: user-guide/wiki/tasks-and-troubleshooting.md
+              - 项目关联与对话: user-guide/wiki/use-in-projects.md
+              - 权限与管理: user-guide/wiki/members-and-management.md
+              - 查看处理进度: user-guide/wiki/tasks-and-troubleshooting.md
               - 使用示例: user-guide/wiki/example.md
           - 消息渠道:
               - 渠道概览: user-guide/channels/index.md
               - 接入飞书: user-guide/channels/connect-feishu.md
               - 接入 Slack: user-guide/channels/connect-slack.md
-              - 聊天中使用: user-guide/channels/use-in-chat.md
+              - 聊天使用: user-guide/channels/use-in-chat.md
               - 机器人与会话: user-guide/channels/manage-bots-and-sessions.md
-              - 平台会话: user-guide/channels/view-platform-sessions.md
+              - 查看平台会话: user-guide/channels/view-platform-sessions.md
               - 聊天命令: user-guide/channels/chat-commands.md
-              - 渠道常见问题: user-guide/channels/faq.md
           - 自动化任务:
-              - 任务概览: user-guide/automation/index.md
+              - 概览: user-guide/automation/index.md
               - 创建任务: user-guide/automation/create.md
               - 时间与会话: user-guide/automation/schedule-and-session.md
-              - 管理任务: user-guide/automation/manage.md
-              - 推送结果: user-guide/automation/deliver-to-channel.md
-              - 任务常见问题: user-guide/automation/faq.md
+              - 任务管理: user-guide/automation/manage.md
+              - 结果推送: user-guide/automation/deliver-to-channel.md
       - 教程:
           - 整理交接班记录: tutorials/shift-handover.md
       - 帮助:
           - 常见问题: faq.md
+          - Wiki 常见问题: help/wiki-faq.md
+          - 消息渠道常见问题: help/channels-faq.md
+          - 自动化任务常见问题: help/automation-faq.md
           - 故障排查: troubleshooting.md
           - 版本说明: release-notes.md

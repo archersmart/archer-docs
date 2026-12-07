@@ -7,7 +7,7 @@
 3. 检查 Archer 后端是否运行，创建者是否仍能访问工作区和项目，所选会话是否可用。
 4. 查看记录中的具体原因；如需立即验证，确认没有运行正在进行后使用**立即运行**。
 
-休眠或停机后的补跑规则见[设置运行时间和会话](schedule-and-session.md#offline)。
+休眠或停机后的补跑规则见[设置运行时间和会话](../user-guide/automation/schedule-and-session.md#offline)。
 
 ## 任务执行失败或被跳过怎么办？
 
