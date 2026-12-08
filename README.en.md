@@ -16,7 +16,7 @@ This repository contains the Simplified Chinese user guide for Archer, an AI ass
 
 ## Install dependencies
 
-The site uses MkDocs Material. Install Python 3.11 or newer, [`uv`](https://docs.astral.sh/uv/getting-started/installation/), and `make`, then run this command from the repository root:
+The site uses [Zensical](https://zensical.org/) with its compatible `mkdocs.yml` configuration. Install Python 3.11 or newer, [`uv`](https://docs.astral.sh/uv/getting-started/installation/), and `make`, then run this command from the repository root:
 
 ```sh
 make install

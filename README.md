@@ -16,7 +16,7 @@
 
 ## 安装依赖
 
-文档站使用 MkDocs Material。先安装 Python 3.11 或更新版本、[`uv`](https://docs.astral.sh/uv/getting-started/installation/) 和 `make`，再在仓库根目录运行：
+文档站使用 [Zensical](https://zensical.org/)，并沿用兼容的 `mkdocs.yml` 配置。先安装 Python 3.11 或更新版本、[`uv`](https://docs.astral.sh/uv/getting-started/installation/) 和 `make`，再在仓库根目录运行：
 
 ```sh
 make install

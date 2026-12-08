@@ -8,6 +8,7 @@ strict: true
 
 theme:
   name: material
+  variant: classic
   custom_dir: overrides
   language: zh
   font: false
@@ -34,17 +35,10 @@ theme:
         name: 切换到浅色模式
 
 plugins:
-  - search:
-      lang: zh
+  - search
   - glightbox:
-      touchNavigation: true
-      loop: false
-      effect: zoom
-      zoomable: true
-      draggable: true
       auto_caption: true
       caption_position: bottom
-      background: white
 
 markdown_extensions:
   - admonition

@@ -1,7 +1,7 @@
 .DEFAULT_GOAL := help
 
 UV ?= uv
-MKDOCS ?= $(UV) run --locked mkdocs
+ZENSICAL ?= $(UV) run --locked zensical
 HOST ?= 127.0.0.1
 PORT ?= 8001
 SITE_DIR ?= site
@@ -16,10 +16,10 @@ install: ## Install the locked dependencies with uv
 	$(UV) sync --locked
 
 serve: ## Start live preview (set HOST or PORT to override)
-	$(MKDOCS) serve --dev-addr $(HOST):$(PORT)
+	$(ZENSICAL) serve --dev-addr $(HOST):$(PORT)
 
 build: ## Build the site with strict checks
-	$(MKDOCS) build --strict
+	$(ZENSICAL) build --strict
 
 clean: ## Remove generated site files
 	rm -rf $(SITE_DIR)
