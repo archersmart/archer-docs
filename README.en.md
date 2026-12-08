@@ -1,4 +1,4 @@
-# Archer User Documentation
+# Archer Industrial Platform
 
 [简体中文](README.md) · **English**
 

@@ -80,10 +80,30 @@
   color: var(--archer-link);
 }
 
-.md-search__form {
+.md-search__button {
   border: 1px solid var(--archer-border);
   border-radius: 8px;
+  background-color: var(--archer-panel);
+  color: var(--archer-text);
+}
+
+.md-search__button:is(:hover, :focus, :focus-visible) {
+  border-color: var(--archer-accent);
+  background-color: var(--archer-panel);
+  color: var(--archer-text);
+}
+
+.md-search__button::before {
+  background-color: var(--archer-muted);
+}
+
+.md-search__button::after {
   background-color: var(--archer-surface);
+  color: var(--archer-muted);
+}
+
+.md-source__facts {
+  display: none;
 }
 
 .md-main__inner {

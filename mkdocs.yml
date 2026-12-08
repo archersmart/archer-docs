@@ -1,4 +1,4 @@
-site_name: Archer 用户文档
+site_name: Archer 工业平台
 site_description: 学习如何登录 Archer、开始会话和使用工作资料。
 repo_name: archersmart/archer-docs
 repo_url: https://github.com/archersmart/archer-docs
@@ -60,7 +60,7 @@ validation:
 nav:
   - 用户文档:
       - 开始使用:
-          - Archer 用户文档: index.md
+          - Archer 工业平台: index.md
           - 快速入门: quickstart.md
           - 桌面版安装与更新: installation/desktop.md
           - 网页登录: installation/web.md

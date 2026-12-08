@@ -1,5 +1,14 @@
 {% extends "base.html" %}
 
+{% block htmltitle %}
+  {% set title = (page.meta.title if page.meta and page.meta.title else page.title | striptags) if page else "" %}
+  {% if title and not page.is_homepage and title != config.site_name %}
+    <title>{{ title }} - {{ config.site_name }}</title>
+  {% else %}
+    <title>{{ config.site_name }}</title>
+  {% endif %}
+{% endblock %}
+
 {% block content %}
   {{ super() }}
   {% if page.previous_page or page.next_page %}
