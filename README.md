@@ -47,3 +47,22 @@ make build
 1. 在 [`docs/`](docs/) 的对应栏目创建或编辑 Markdown 页面。文件名使用小写英文和连字符。截图按主题存放在 `docs/assets/`。
 2. 在 [`mkdocs.yml`](mkdocs.yml) 的 `nav` 中登记新页面。站内链接用指向 `.md` 文件的相对路径。
 3. 用读者要完成的任务作标题，写清从哪里进入、点什么、如何确认成功。对照目标 Archer 版本核对界面文案，再运行 `make build`。
+
+### 检查和压缩截图
+
+安装 [Oxipng 10.2.1](https://github.com/oxipng/oxipng/releases/tag/v10.2.1)，并加入 `PATH`。在仓库根目录运行：
+
+```sh
+make images-check   # 只读检查；可继续无损缩小的图片会让检查失败
+make images-fix     # 只替换确实缩小的 PNG
+```
+
+默认只处理 `docs/assets/` 下大于 1,000,000 字节的真 PNG，不改变尺寸或路径。可以用 `PNG_MIN_BYTES=0` 检查所有 PNG，或用 `OXIPNG=/path/to/oxipng` 指定可执行文件。
+
+如需在每次提交截图时自动检查，每个克隆只需启用一次：
+
+```sh
+git config --local core.hooksPath .githooks
+```
+
+Hook 只读检查 Git 暂存区里的截图版本，不修改文件；未暂存截图改动时跳过。检查失败后运行 `make images-fix`，重新暂存图片再提交。CI 只保留文档构建。若已有 `core.hooksPath`，请把 `.githooks/pre-commit` 串接到现有 hook，不要覆盖原配置。

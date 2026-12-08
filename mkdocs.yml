@@ -60,19 +60,19 @@ validation:
 nav:
   - 用户文档:
       - 开始使用:
-          - 概览: index.md
-          - 第一次使用 Archer: quickstart.md
-          - 安装和更新桌面版: installation/desktop.md
-          - 登录团队网页版: installation/web.md
+          - Archer 用户文档: index.md
+          - 快速入门: quickstart.md
+          - 桌面版安装与更新: installation/desktop.md
+          - 网页登录: installation/web.md
       - 用户指南:
-          - 选择和配置模型: user-guide/models.md
+          - 模型配置: user-guide/models.md
           - 项目与会话: user-guide/projects-and-sessions.md
-          - 发送消息和查看回复: user-guide/messages-and-replies.md
-          - 上传附件和查看结果: user-guide/attachments-and-results.md
-          - 调整界面和快捷键: user-guide/preferences.md
+          - 消息与回复: user-guide/messages-and-replies.md
+          - 附件与结果: user-guide/attachments-and-results.md
+          - 界面与快捷键: user-guide/preferences.md
           - 数据接入:
               - 数据库:
-                  - 概览: user-guide/data-sources/index.md
+                  - 数据库概览: user-guide/data-sources/index.md
                   - MySQL: user-guide/data-sources/mysql.md
                   - PostgreSQL: user-guide/data-sources/postgresql.md
                   - SQL Server: user-guide/data-sources/sql-server.md
@@ -81,36 +81,36 @@ nav:
                   - MongoDB: user-guide/data-sources/mongodb.md
                   - Redis: user-guide/data-sources/redis.md
               - 语义建模:
-                  - 概览: user-guide/semantic-modeling/index.md
+                  - 语义建模概览: user-guide/semantic-modeling/index.md
                   - 度量: user-guide/semantic-modeling/measures.md
                   - 维度: user-guide/semantic-modeling/dimensions.md
                   - 关系: user-guide/semantic-modeling/relations.md
           - Wiki 知识库:
-              - 概览: user-guide/wiki/index.md
-              - 配置模型与文档解析: user-guide/wiki/configure-models-and-parsing.md
-              - 创建与查找知识库: user-guide/wiki/create-and-find.md
-              - 导入与管理资料: user-guide/wiki/import-and-manage-sources.md
-              - 阅读知识与使用图谱: user-guide/wiki/read-and-explore.md
-              - 关联项目与在对话中使用: user-guide/wiki/use-in-projects.md
-              - 成员权限与知识库管理: user-guide/wiki/members-and-management.md
-              - 查看任务与处理问题: user-guide/wiki/tasks-and-troubleshooting.md
-              - 完整使用示例: user-guide/wiki/example.md
+              - Wiki 概览: user-guide/wiki/index.md
+              - 模型与解析: user-guide/wiki/configure-models-and-parsing.md
+              - 创建与查找: user-guide/wiki/create-and-find.md
+              - 导入与管理: user-guide/wiki/import-and-manage-sources.md
+              - 知识与图谱: user-guide/wiki/read-and-explore.md
+              - 项目与对话: user-guide/wiki/use-in-projects.md
+              - 成员与权限: user-guide/wiki/members-and-management.md
+              - 任务与排错: user-guide/wiki/tasks-and-troubleshooting.md
+              - 使用示例: user-guide/wiki/example.md
           - 消息渠道:
-              - 概览: user-guide/channels/index.md
+              - 渠道概览: user-guide/channels/index.md
               - 接入飞书: user-guide/channels/connect-feishu.md
               - 接入 Slack: user-guide/channels/connect-slack.md
-              - 在聊天中使用 Archer: user-guide/channels/use-in-chat.md
-              - 管理机器人和会话: user-guide/channels/manage-bots-and-sessions.md
-              - 在 Archer 中查看平台会话: user-guide/channels/view-platform-sessions.md
+              - 聊天中使用: user-guide/channels/use-in-chat.md
+              - 机器人与会话: user-guide/channels/manage-bots-and-sessions.md
+              - 平台会话: user-guide/channels/view-platform-sessions.md
               - 聊天命令: user-guide/channels/chat-commands.md
-              - 常见问题: user-guide/channels/faq.md
+              - 渠道常见问题: user-guide/channels/faq.md
           - 自动化任务:
-              - 概览: user-guide/automation/index.md
-              - 创建自动化任务: user-guide/automation/create.md
-              - 设置运行时间和会话: user-guide/automation/schedule-and-session.md
-              - 查看和管理任务: user-guide/automation/manage.md
-              - 推送结果到消息渠道: user-guide/automation/deliver-to-channel.md
-              - 常见问题: user-guide/automation/faq.md
+              - 任务概览: user-guide/automation/index.md
+              - 创建任务: user-guide/automation/create.md
+              - 时间与会话: user-guide/automation/schedule-and-session.md
+              - 管理任务: user-guide/automation/manage.md
+              - 推送结果: user-guide/automation/deliver-to-channel.md
+              - 任务常见问题: user-guide/automation/faq.md
       - 教程:
           - 整理交接班记录: tutorials/shift-handover.md
       - 帮助:

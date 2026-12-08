@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+
+# Unrelated commits don't need to inspect screenshots.
+if git diff --cached --quiet -- ':(icase,glob)docs/assets/**/*.png'; then
+    exit 0
+fi
+
+# Inspect the staged content rather than a partly staged working copy.
+snapshot=$(mktemp -d)
+trap 'rm -rf "$snapshot"' EXIT
+tree=$(git write-tree)
+git archive --format=tar --output="$snapshot/index.tar" "$tree" Makefile scripts/optimize-screenshots.py docs/assets
+tar -xf "$snapshot/index.tar" -C "$snapshot"
+make -C "$snapshot" images-check
