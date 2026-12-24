@@ -1,68 +1,92 @@
-# Archer 工业平台
+# Archer User Documentation
 
-**简体中文** · [English](README.en.md)
+**English** · [简体中文](README.zh-CN.md)
 
-[![PR Check](https://github.com/archersmart/archer-docs/actions/workflows/pr-check.yml/badge.svg)](https://github.com/archersmart/archer-docs/actions/workflows/pr-check.yml)
+[![PR Check](https://github.com/archersmart/archer-docs/actions/workflows/pr-check.yml/badge.svg?branch=main)](https://github.com/archersmart/archer-docs/actions/workflows/pr-check.yml)
 [![Deploy Documentation](https://github.com/archersmart/archer-docs/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/archersmart/archer-docs/actions/workflows/deploy.yml)
 
-这里是 Archer 的简体中文用户手册。Archer 是面向制造业的 AI 工作助手，可以帮你整理交接班记录、汇总表格或起草报告。手册适用于桌面版和团队网页版。
+**Live site:** [docs.archersmart.ai](https://docs.archersmart.ai/)
 
-## 开始阅读
+This repository hosts the Simplified Chinese end-user documentation for **Archer**, an industrial AI platform for manufacturing teams. It covers the desktop app, team web app, data & semantic modeling, Wiki knowledge base, messaging channels, automation, and workspace administration.
 
-- [文档首页](docs/index.md)按任务提供阅读入口。
-- [第一次使用 Archer](docs/quickstart.md)带你打开会话并发送第一条消息。
-- [整理交接班记录](docs/tutorials/shift-handover.md)用示例文件演示如何上传附件并核对结果。
-- 登录、模型和附件问题见[故障排查](docs/troubleshooting.md)。
+> Looking for contributor or architecture docs? Visit [developers.archersmart.ai](https://developers.archersmart.ai/).
 
-## 安装依赖
+## Documentation Map
 
-文档站使用 [Zensical](https://zensical.org/)，并沿用兼容的 `mkdocs.yml` 配置。先安装 Python 3.11 或更新版本、[`uv`](https://docs.astral.sh/uv/getting-started/installation/) 和 `make`，再在仓库根目录运行：
+| Section | Start Here |
+| --- | --- |
+| **Overview & Quickstart** | [Documentation Home](docs/index.md) · [First-Time Quickstart](docs/quickstart.md) |
+| **Installation & Login** | [Desktop App](docs/installation/desktop.md) · [Team Web App](docs/installation/web.md) |
+| **Core Workspace** | [Models](docs/user-guide/models.md) · [Projects & Sessions](docs/user-guide/projects-and-sessions.md) · [Attachments & Results](docs/user-guide/attachments-and-results.md) · [Skills](docs/user-guide/skills.md) |
+| **Data & Semantic Modeling** | [Databases](docs/user-guide/data-sources/index.md) · [Semantic Modeling](docs/user-guide/semantic-modeling/index.md) · [API Integration](docs/user-guide/api/index.md) |
+| **Wiki Knowledge Base** | [Wiki Overview](docs/user-guide/wiki/index.md) · [End-to-End Example](docs/user-guide/wiki/example.md) |
+| **Channels & Automation** | [Messaging Channels](docs/user-guide/channels/index.md) · [Automated Tasks](docs/user-guide/automation/index.md) |
+| **Access & Administration** | [Access & Permissions](docs/user-guide/access/index.md) · [Audit Logs](docs/user-guide/access/audit.md) |
+| **Tutorials & Help** | [Shift Handover Tutorial](docs/tutorials/shift-handover.md) · [FAQ](docs/faq.md) · [Troubleshooting](docs/troubleshooting.md) · [Release Notes](docs/release-notes.md) |
 
-```sh
-make install
-```
+## Local Development
 
-## 在本地预览
+The site is built with [Zensical](https://zensical.org/) using the compatible [`mkdocs.yml`](mkdocs.yml) configuration and [`uv`](https://docs.astral.sh/uv/getting-started/installation/) for locked Python dependencies.
 
-```sh
-make serve
-```
+### Prerequisites
 
-预览会在修改 Markdown 后自动刷新。[打开本地预览](http://127.0.0.1:8001/)。
+- Python 3.11+
+- [`uv`](https://docs.astral.sh/uv/getting-started/installation/)
+- `make`
 
-可以通过 `HOST` 和 `PORT` 变量修改监听地址和端口，例如 `make serve PORT=8080`。
-
-## 构建站点
-
-```sh
-make build
-```
-
-严格构建会检查站内链接和标题锚点，并把静态文件写入 `site/`。
-
-运行 `make clean` 删除生成的站点文件，运行 `make help` 查看所有快捷命令。
-
-## 维护文档
-
-1. 在 [`docs/`](docs/) 的对应栏目创建或编辑 Markdown 页面。文件名使用小写英文和连字符。截图按主题存放在 `docs/assets/`。
-2. 在 [`mkdocs.yml`](mkdocs.yml) 的 `nav` 中登记新页面。站内链接用指向 `.md` 文件的相对路径。
-3. 用读者要完成的任务作标题，写清从哪里进入、点什么、如何确认成功。对照目标 Archer 版本核对界面文案，再运行 `make build`。
-
-### 检查和压缩截图
-
-安装 [Oxipng 10.2.1](https://github.com/oxipng/oxipng/releases/tag/v10.2.1)，并加入 `PATH`。在仓库根目录运行：
+### Common Commands
 
 ```sh
-make images-check   # 只读检查；可继续无损缩小的图片会让检查失败
-make images-fix     # 只替换确实缩小的 PNG
+make install       # Install locked dependencies with uv
+make serve         # Start live preview at http://127.0.0.1:8001/
+make build         # Run strict build (validates links and heading anchors into site/)
+make images-check  # Check large PNGs (>1 MB) for lossless savings without modifying files
+make images-fix    # Losslessly optimize large PNGs in place
+make clean         # Remove generated site/ output
 ```
 
-默认只处理 `docs/assets/` 下大于 1,000,000 字节的真 PNG，不改变尺寸或路径。可以用 `PNG_MIN_BYTES=0` 检查所有 PNG，或用 `OXIPNG=/path/to/oxipng` 指定可执行文件。
+Override the preview host or port with `HOST` and `PORT`, for example `make serve PORT=8080`. Run `make help` to list all targets.
 
-如需在每次提交截图时自动检查，每个克隆只需启用一次：
+## Repository Layout
+
+```text
+.
+├── docs/                  # Simplified Chinese Markdown sources & docs/assets/ screenshots
+├── mkdocs.yml             # Site configuration, theme, and navigation tree
+├── firebase.json          # Firebase Hosting site, trailing-slash, and cache-control rules
+├── overrides/             # Theme template overrides
+├── scripts/               # Screenshot optimization utility
+└── .github/workflows/     # CI validation (pr-check.yml) and deployment (deploy.yml)
+```
+
+## Contributing
+
+See [AGENTS.md](AGENTS.md) for documentation workflow rules and style conventions.
+
+1. Add or edit Markdown pages under [`docs/`](docs/) using lowercase kebab-case filenames, and organize screenshots by topic under `docs/assets/`.
+2. Register new pages under `nav` in [`mkdocs.yml`](mkdocs.yml) and use relative `.md` paths for internal links.
+3. Structure guides around user tasks—state where to start, what to click, and how to confirm success—verify UI labels against the target Archer release, and run `make build`.
+
+### Screenshot Optimization
+
+Install [Oxipng 10.2.1](https://github.com/oxipng/oxipng/releases/tag/v10.2.1) and add it to `PATH`:
+
+```sh
+make images-check   # Read-only; fails if lossless savings are available
+make images-fix     # Replaces only PNGs that get smaller
+```
+
+By default, only real PNG files over 1,000,000 bytes in `docs/assets/` are checked, without altering dimensions or paths. Set `PNG_MIN_BYTES=0` to check all PNGs, or `OXIPNG=/path/to/oxipng` to specify the binary path.
+
+To run the check automatically before committing screenshots, enable the repository Git hook once per clone:
 
 ```sh
 git config --local core.hooksPath .githooks
 ```
 
-Hook 只读检查 Git 暂存区里的截图版本，不修改文件；未暂存截图改动时跳过。检查失败后运行 `make images-fix`，重新暂存图片再提交。CI 只保留文档构建。若已有 `core.hooksPath`，请把 `.githooks/pre-commit` 串接到现有 hook，不要覆盖原配置。
+The hook checks staged PNGs read-only and skips commits without PNG changes. If it fails, run `make images-fix` and re-stage the updated images. If you already use a custom `core.hooksPath`, invoke `.githooks/pre-commit` from your existing hook.
+
+## CI/CD & Hosting
+
+- **PR & Main Check** ([`.github/workflows/pr-check.yml`](.github/workflows/pr-check.yml)): Runs `uv run --locked zensical build --strict` on non-draft pull requests and pushes to `main`.
+- **Production Deployment** ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)): Pushes to `main` (and manual `workflow_dispatch` on `main`) authenticate to GCP via Workload Identity Federation (OIDC) and deploy `site/` to **Firebase Hosting** (`archersmart-user-docs`), served at [https://docs.archersmart.ai/](https://docs.archersmart.ai/). Infrastructure is managed in `archersmart/archer-infra`.
