@@ -1,0 +1,158 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 650" width="1200" height="650" role="img" aria-label="Archer Industrial AI Platform three-layer architecture">
+  <defs>
+    <marker id="arrow-up" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/>
+    </marker>
+    <marker id="arrow-down" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto">
+      <path d="M 1 1 L 9 5 L 1 9 z" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <style>
+    .font { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+    .h-title { font-size: 16px; font-weight: 700; fill: #0f172a; }
+    .band-label { font-size: 13px; font-weight: 700; fill: #0f172a; }
+    .band-sub { font-size: 11px; font-weight: 500; fill: #64748b; }
+    .card-title { font-size: 12.5px; font-weight: 700; fill: #0f172a; }
+    .card-text { font-size: 11px; fill: #475569; }
+    .pill-text { font-size: 11px; font-weight: 600; fill: #0f172a; }
+    .badge-text { font-size: 10.5px; font-weight: 600; }
+    .conn-text { font-size: 10.5px; font-weight: 500; fill: #64748b; }
+  </style>
+
+  <!-- Canvas -->
+  <rect x="0" y="0" width="1200" height="650" rx="14" fill="#ffffff"/>
+
+  <!-- ==================== LAYER 1: APPLICATIONS & WORKBENCHES ==================== -->
+  <rect x="28" y="24" width="1144" height="162" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="44" y="38" width="112" height="22" rx="6" fill="#dbeafe"/>
+  <text x="100" y="53" text-anchor="middle" class="font badge-text" fill="#1d4ed8">Applications</text>
+  <text x="168" y="54" class="font band-label">Multi-Endpoint Interfaces &amp; Industry Workbenches</text>
+  <text x="1156" y="54" text-anchor="end" class="font band-sub">Shared Ontology, Wiki knowledge base &amp; permissions</text>
+
+  <!-- Left card: General Collaboration -->
+  <rect x="44" y="72" width="510" height="98" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="96" class="font card-title">General Collaboration</text>
+  <text x="206" y="96" class="font band-sub">Chat, files, reusable Skills &amp; messaging channels</text>
+  <rect x="62" y="110" width="150" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="137" y="129" text-anchor="middle" class="font pill-text">Desktop / Team Web</text>
+  <text x="137" y="145" text-anchor="middle" class="font conn-text">Projects · Memory · Skills</text>
+
+  <rect x="224" y="110" width="152" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="300" y="129" text-anchor="middle" class="font pill-text">Messaging Channels</text>
+  <text x="300" y="145" text-anchor="middle" class="font conn-text">Feishu · DingTalk · Slack</text>
+
+  <rect x="388" y="110" width="150" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="463" y="129" text-anchor="middle" class="font pill-text">Automation Tasks</text>
+  <text x="463" y="145" text-anchor="middle" class="font conn-text">Schedules · Reports · Alerts</text>
+
+  <!-- Right card: Industry Workbenches -->
+  <rect x="572" y="72" width="584" height="98" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="590" y="96" class="font card-title">Industry Workbenches</text>
+  <text x="734" y="96" class="font band-sub">Bind data sources, Ontology &amp; Wiki per manufacturing role</text>
+
+  <rect x="590" y="110" width="84" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="632" y="136" text-anchor="middle" class="font pill-text">Smart R&amp;D</text>
+
+  <rect x="682" y="110" width="76" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="720" y="136" text-anchor="middle" class="font pill-text">APS Plan</text>
+
+  <rect x="766" y="110" width="96" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="814" y="136" text-anchor="middle" class="font pill-text">Supply Chain</text>
+
+  <rect x="870" y="110" width="88" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="914" y="136" text-anchor="middle" class="font pill-text">Smart Sales</text>
+
+  <rect x="966" y="110" width="84" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1008" y="136" text-anchor="middle" class="font pill-text">Equipment</text>
+
+  <rect x="1058" y="110" width="84" height="44" rx="7" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="1100" y="136" text-anchor="middle" class="font pill-text">Forecasting</text>
+
+  <!-- Connector 1 <-> 2 -->
+  <line x1="300" y1="191" x2="300" y2="215" stroke="#64748b" stroke-width="1.5" marker-start="url(#arrow-up)" marker-end="url(#arrow-down)"/>
+  <line x1="900" y1="191" x2="900" y2="215" stroke="#64748b" stroke-width="1.5" marker-start="url(#arrow-up)" marker-end="url(#arrow-down)"/>
+  <text x="600" y="207" text-anchor="middle" class="font conn-text">Unified Context Injection · Consistent Metrics · Source Citations · Controlled Approvals</text>
+
+  <!-- ==================== LAYER 2: ARCHER CORE HARNESS ==================== -->
+  <rect x="28" y="220" width="1144" height="214" rx="12" fill="#eff6ff" stroke="#93c5fd" stroke-width="1.8"/>
+  <rect x="44" y="236" width="106" height="22" rx="6" fill="#2563eb"/>
+  <text x="97" y="251" text-anchor="middle" class="font badge-text" fill="#ffffff">Archer Core</text>
+  <text x="162" y="252" class="font h-title">Industrial AI Harness Platform</text>
+  <text x="1156" y="252" text-anchor="end" class="font band-sub">Sovereign AI · Desktop App &amp; Private Docker Deployment</text>
+
+  <!-- Pillar 1: Data Ingestion -->
+  <rect x="44" y="272" width="266" height="146" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="60" y="286" width="96" height="20" rx="5" fill="#dbeafe"/>
+  <text x="108" y="300" text-anchor="middle" class="font badge-text" fill="#1d4ed8">Data Ingestion</text>
+  <text x="60" y="328" class="font card-title">Zero-Migration Read-Only Layer</text>
+  <text x="60" y="350" class="font card-text">• Connect 7 databases &amp; REST APIs</text>
+  <text x="60" y="370" class="font card-text">• Block non-SELECT writes at runtime</text>
+  <text x="60" y="390" class="font card-text">• Browse schemas &amp; monitor health</text>
+  <text x="60" y="408" class="font card-text">• Workspace-isolated credentials</text>
+
+  <!-- Pillar 2: Industrial Ontology -->
+  <rect x="326" y="272" width="266" height="146" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="342" y="286" width="122" height="20" rx="5" fill="#f3e8ff"/>
+  <text x="403" y="300" text-anchor="middle" class="font badge-text" fill="#6d28d9">Industrial Ontology</text>
+  <text x="342" y="328" class="font card-title">Unified Plant Metrics &amp; Rules</text>
+  <text x="342" y="350" class="font card-text">• Define columns, measures &amp; joins</text>
+  <text x="342" y="370" class="font card-text">• AI-assisted modeling, human review</text>
+  <text x="342" y="390" class="font card-text">• No-SQL query preview to verify</text>
+  <text x="342" y="408" class="font card-text">• API modeling with write approvals</text>
+
+  <!-- Pillar 3: Wiki & RSI Self-Improvement -->
+  <rect x="608" y="272" width="266" height="146" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="624" y="286" width="124" height="20" rx="5" fill="#dcfce7"/>
+  <text x="686" y="300" text-anchor="middle" class="font badge-text" fill="#15803d">Wiki × RSI Evolution</text>
+  <text x="624" y="328" class="font card-title">Knowledge Graph &amp; Harness RSI</text>
+  <text x="624" y="350" class="font card-text">• Compile docs/web to cited Wiki</text>
+  <text x="624" y="370" class="font card-text">• Evidence-gated memory extraction</text>
+  <text x="624" y="390" class="font card-text">• Capture answers, review proposals</text>
+  <text x="624" y="408" class="font card-text">• Package Skills &amp; Agent Profiles</text>
+
+  <!-- Pillar 4: Governance & Automation -->
+  <rect x="890" y="272" width="266" height="146" rx="10" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.1"/>
+  <rect x="906" y="286" width="114" height="20" rx="5" fill="#fef3c7"/>
+  <text x="963" y="300" text-anchor="middle" class="font badge-text" fill="#b45309">Governance &amp; Ops</text>
+  <text x="906" y="328" class="font card-title">Isolation, Tracing &amp; Automation</text>
+  <text x="906" y="350" class="font card-text">• Multi-workspace RBAC &amp; audit log</text>
+  <text x="906" y="370" class="font card-text">• Traceable runs &amp; action approvals</text>
+  <text x="906" y="390" class="font card-text">• Scheduled tasks &amp; channel delivery</text>
+  <text x="906" y="408" class="font card-text">• Sessions, API keys &amp; backup/restore</text>
+
+  <!-- Connector 2 <-> 3 -->
+  <line x1="220" y1="440" x2="220" y2="464" stroke="#64748b" stroke-width="1.5" marker-start="url(#arrow-up)" marker-end="url(#arrow-down)"/>
+  <line x1="600" y1="440" x2="600" y2="464" stroke="#64748b" stroke-width="1.5" marker-start="url(#arrow-up)" marker-end="url(#arrow-down)"/>
+  <line x1="980" y1="440" x2="980" y2="464" stroke="#64748b" stroke-width="1.5" marker-start="url(#arrow-up)" marker-end="url(#arrow-down)"/>
+  <text x="410" y="456" text-anchor="middle" class="font conn-text">Read-Only Direct Connect · Zero Migration</text>
+  <text x="790" y="456" text-anchor="middle" class="font conn-text">Model-Neutral · Switch per Task or Profile</text>
+
+  <!-- ==================== LAYER 3: INFRASTRUCTURE & ECOSYSTEM ==================== -->
+  <rect x="28" y="468" width="1144" height="156" rx="12" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.2"/>
+  <rect x="44" y="482" width="106" height="22" rx="6" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="97" y="497" text-anchor="middle" class="font badge-text" fill="#475569">Infrastructure</text>
+  <text x="162" y="498" class="font band-label">Existing Plant Systems, Documents &amp; Multi-Model Ecosystem</text>
+  <text x="1156" y="498" text-anchor="end" class="font band-sub">Works with existing IT stack, no model vendor lock-in</text>
+
+  <!-- Base 1 -->
+  <rect x="44" y="516" width="364" height="92" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="62" y="540" class="font card-title">Enterprise Systems &amp; Databases</text>
+  <text x="62" y="563" class="font card-text">ERP / MES / WMS / EAM business system APIs</text>
+  <text x="62" y="583" class="font card-text">MySQL · PostgreSQL · SQL Server · ClickHouse</text>
+  <text x="62" y="600" class="font conn-text">MongoDB · Redis · SQLite · REST / Swagger API</text>
+
+  <!-- Base 2 -->
+  <rect x="424" y="516" width="352" height="92" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="442" y="540" class="font card-title">Unstructured Industrial Documents</text>
+  <text x="442" y="563" class="font card-text">Maintenance manuals · SOPs · Incident reports</text>
+  <text x="442" y="583" class="font card-text">Process specs · Shift handovers · Spreadsheets</text>
+  <text x="442" y="600" class="font conn-text">Supports PDF / Office / Markdown / Web pages</text>
+
+  <!-- Base 3 -->
+  <rect x="792" y="516" width="364" height="92" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>
+  <text x="810" y="540" class="font card-title">Multi-Model Ecosystem (Model-Neutral)</text>
+  <text x="810" y="563" class="font card-text">Chat LLMs · Decision (JEV) · Forecasting models</text>
+  <text x="810" y="583" class="font card-text">OpenAI / DeepSeek / Anthropic / GPUStack</text>
+  <text x="810" y="600" class="font conn-text">Public cloud APIs or private intranet endpoints</text>
+</svg>
