@@ -1,4 +1,4 @@
-# 常见问题
+# 平台常见问题 { #faq }
 
 ## 桌面版和网页版怎么选？
 
@@ -6,11 +6,11 @@
 
 ## 首次登录的初始密码在哪里？
 
-首次部署后，管理员账号为 `admin`，初始密码记录在服务端首次启动的日志中。无法查看日志时，在部署主机上运行 `archer bootstrap-password` 获取。首次登录后需要设置新密码。详见[登录团队网页版](installation/web.md)。
+首次部署后，管理员账号为 `admin`，初始密码记录在服务端首次启动的日志中。无法查看日志时，Docker Compose 部署可在 `docker-compose.yml` 所在目录运行 `docker compose exec archer docker-entrypoint.sh agentd bootstrap-password`，独立部署可在部署主机运行 `archer bootstrap-password` 获取。首次登录后需要设置新密码。详见[登录与连接服务器](installation/web.md)。
 
 ## 忘记密码怎么办？
 
-联系管理员在「设置 → 用户」中重置密码。管理员账号密码丢失时，请联系部署人员。
+联系管理员在「访问与权限 → 用户管理」中重置密码。管理员账号密码丢失时，请联系部署人员。
 
 ## 找不到之前的会话怎么办？
 
@@ -30,7 +30,7 @@
 
 ## 对话中切换模型会影响之前的对话吗？
 
-不会。在会话中切换模型只作用于当前这一轮，历史消息保持不变。详见[选择和配置模型](user-guide/models.md#add-model)。
+不会。在会话中切换模型只作用于接下来的回复，历史消息保持不变；当前会话会记住你手动选择的模型并在后续轮次沿用，直到你再次切换其他模型或切回「自动」。详见[在会话中切换模型](user-guide/models.md#switch-in-session)。
 
 ## Archer 回答失败了怎么办？
 

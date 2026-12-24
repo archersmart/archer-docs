@@ -35,14 +35,14 @@
 
 *在消息平台中选择飞书，再选择手动接入。*
 
-1. 在[飞书开放平台](https://open.feishu.cn/app)创建或打开企业自建应用，添加**机器人**能力，在应用凭证页面获取 **App ID** 和 **App Secret**。
+1. 在[飞书开放平台](https://open.feishu.cn/app){ target="_blank" rel="noopener noreferrer" }创建或打开企业自建应用，添加**机器人**能力，在应用凭证页面获取 **App ID** 和 **App Secret**。
 2. 在应用的**权限管理**中申请机器人收发消息所需权限；如需群内 @、附件和卡片交互，也要按实际功能开通相应权限。
 3. 在 Archer 的**设置 → 消息平台 → 飞书**中选择**手动接入**，填写 App ID 和 App Secret，点击**保存并连接**，保持 Archer 服务运行。
 4. 在飞书应用的事件与回调配置中，选择长连接接收事件，订阅**接收消息**事件；需要处理撤回和卡片交互时，按应用需求配置对应事件与回调。若飞书提示需要先建立连接，先检查第 3 步，再返回保存配置。
 5. 在飞书应用的**版本管理与发布**中创建并发布版本；需要审核时等待审核通过，并确认测试用户在应用可用范围内。
 6. 返回 Archer，确认机器人显示**已连接**；在飞书找到机器人，发送一条私聊问题，确认能收到回复。
 
-App Secret 是应用凭据，请妥善保管，避免发送到群聊或写进公开文档。飞书后台名称和权限要求可能调整，可参考[消息能力说明](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1)和[应用发布说明](https://open.feishu.cn/document/best-practices/intro-to-custom-app-review?lang=zh-CN)。手动接入的完整平台后台流程仍需在目标企业环境实测。
+App Secret 是应用凭据，请妥善保管，避免发送到群聊或写进公开文档。飞书后台名称和权限要求可能调整，可参考[消息能力说明](https://open.feishu.cn/document/uAjLw4CM/ukTMukTMukTM/reference/im-v1){ target="_blank" rel="noopener noreferrer" }和[应用发布说明](https://open.feishu.cn/document/best-practices/intro-to-custom-app-review?lang=zh-CN){ target="_blank" rel="noopener noreferrer" }。手动接入的完整平台后台流程仍需在目标企业环境实测。
 
 ## 在群里使用
 
