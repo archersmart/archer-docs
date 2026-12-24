@@ -19,6 +19,15 @@
         ]
       },
       {
+        "source": "/versions.json",
+        "headers": [
+          {
+            "key": "Cache-Control",
+            "value": "public, max-age=60, must-revalidate"
+          }
+        ]
+      },
+      {
         "source": "**/*.@(css|js|png|jpg|jpeg|gif|webp|svg|ico|woff|woff2)",
         "headers": [
           {
@@ -28,7 +37,7 @@
         ]
       },
       {
-        "source": "/assets/@(javascripts|stylesheets)/**/*.min.@(css|js)",
+        "source": "**/assets/@(javascripts|stylesheets)/**/*.min.@(css|js)",
         "headers": [
           {
             "key": "Cache-Control",

@@ -26,4 +26,4 @@ jobs:
           cache-dependency-glob: uv.lock
 
       - name: Build documentation
-        run: uv run --locked zensical build --strict
+        run: make build
