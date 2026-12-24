@@ -7,17 +7,17 @@ on:
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
-  cancel-in-progress: true
+  group: user-docs-deploy-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   build:
     name: Build documentation
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
@@ -32,24 +32,67 @@ jobs:
       - name: Build documentation
         run: uv run --locked zensical build --strict
 
-      - name: Configure GitHub Pages
-        uses: actions/configure-pages@v6.0.0
+      - name: Upload built site artifact
+        if: github.ref == 'refs/heads/main' && github.repository == 'archersmart/archer-docs'
+        uses: actions/upload-artifact@v4
         with:
-          enablement: true
-
-      - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v5.0.0
-        with:
+          name: user-docs-site
           path: site
+          retention-days: 1
 
   deploy:
-    name: Release to GitHub Pages
+    name: Release to Firebase Hosting
+    if: github.ref == 'refs/heads/main' && github.repository == 'archersmart/archer-docs'
     needs: build
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: user-docs
+      url: https://docs.archersmart.ai/
     steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5.0.1
+      - name: Check out firebase.json
+        uses: actions/checkout@v7.0.1
+        with:
+          sparse-checkout: |
+            firebase.json
+
+      - name: Download built site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: user-docs-site
+          path: site
+
+      - name: Verify required repository variables
+        env:
+          GCP_PROJECT_ID: ${{ vars.GCP_PROJECT_ID }}
+          GCP_WIF_PROVIDER: ${{ vars.GCP_WIF_PROVIDER }}
+          GCP_DOCS_DEPLOYER_SA: ${{ vars.GCP_DOCS_DEPLOYER_SA }}
+          FIREBASE_HOSTING_SITE_ID: ${{ vars.FIREBASE_HOSTING_SITE_ID }}
+        run: |
+          set -euo pipefail
+          for name in GCP_PROJECT_ID GCP_WIF_PROVIDER GCP_DOCS_DEPLOYER_SA FIREBASE_HOSTING_SITE_ID; do
+            if [ -z "${!name}" ]; then
+              echo "::error::Missing required Actions repository variable: ${name}"
+              exit 1
+            fi
+          done
+
+      - name: Authenticate to GCP via Workload Identity Federation
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_DOCS_DEPLOYER_SA }}
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Deploy to Firebase Hosting
+        run: |
+          npx --yes firebase-tools@13 deploy \
+            --only "hosting:${{ vars.FIREBASE_HOSTING_SITE_ID }}" \
+            --project "${{ vars.GCP_PROJECT_ID }}" \
+            --non-interactive

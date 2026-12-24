@@ -1,4 +1,5 @@
 site_name: Archer 工业平台
+site_url: https://docs.archersmart.ai/
 site_description: 学习如何登录 Archer、开始会话和使用工作资料。
 repo_name: archersmart/archer-docs
 repo_url: https://github.com/archersmart/archer-docs
