@@ -21,6 +21,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Set up uv and Python
         uses: astral-sh/setup-uv@v10.4.2
@@ -30,7 +32,7 @@ jobs:
           cache-dependency-glob: uv.lock
 
       - name: Build documentation
-        run: uv run --locked zensical build --strict
+        run: ALL_VERSIONS=1 make build
 
       - name: Upload built site artifact
         if: github.ref == 'refs/heads/main' && github.repository == 'archersmart/archer-docs'

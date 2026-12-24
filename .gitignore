@@ -1,3 +1,4 @@
 /.venv/
 /site/
+/.build/
 /.DS_Store

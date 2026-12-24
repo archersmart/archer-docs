@@ -1,0 +1,102 @@
+locale: en
+site_name: Archer
+site_description: Archer Industrial AI Platform user documentation — data ingestion, Industrial Ontology, Wiki knowledge base, RSI self-improvement, messaging channels, automation tasks, and enterprise governance.
+palette_toggle_dark: Switch to dark mode
+palette_toggle_light: Switch to light mode
+
+nav:
+  - Documentation:
+      - Overview: index.md
+      - Quickstart: quickstart.md
+      - Installation & Deployment:
+          - Requirements: installation/requirements.md
+          - Desktop Installation: installation/desktop.md
+          - Docker Deployment: installation/docker.md
+          - Sign In & Connect to Server: installation/web.md
+          - HTTPS & Reverse Proxy: installation/https-and-proxy.md
+          - Data Security, Backup & Recovery: installation/backup-and-recovery.md
+      - Upgrade:
+          - Upgrade Desktop App: upgrade/desktop.md
+          - Upgrade with Docker: upgrade/docker.md
+      - Core Usage:
+          - Model Configuration: user-guide/models.md
+          - Projects & Sessions: user-guide/projects-and-sessions.md
+          - Messages & Replies: user-guide/messages-and-replies.md
+          - Attachments & Outputs: user-guide/attachments-and-results.md
+          - RSI Self-Improvement: user-guide/rsi-self-improvement.md
+          - Project Memory: user-guide/project-memory.md
+          - Skills: user-guide/skills.md
+          - Session Permissions & Approvals: user-guide/session-permissions.md
+          - Archive & Recovery: user-guide/archive-and-recovery.md
+      - Settings:
+          - Overview: user-guide/settings/index.md
+          - General: user-guide/preferences.md
+          - Network: user-guide/settings/network.md
+          - Keyboard Shortcuts: user-guide/settings/shortcuts.md
+          - Account: user-guide/settings/account.md
+          - Credentials: user-guide/settings/credentials.md
+          - Branding: user-guide/settings/branding.md
+          - Web Capabilities: user-guide/settings/web-capabilities.md
+          - Runtime Environment: user-guide/settings/runtime-environment.md
+          - Agent Loop: user-guide/settings/agent-loop.md
+          - Agent Profiles: user-guide/settings/agent-profiles.md
+          - MCP Server: user-guide/settings/mcp-server.md
+          - About: user-guide/settings/about.md
+      - Data & Semantic Modeling:
+          - Database Ingestion:
+              - Databases Overview: user-guide/data-sources/index.md
+              - MySQL: user-guide/data-sources/mysql.md
+              - PostgreSQL: user-guide/data-sources/postgresql.md
+              - SQL Server: user-guide/data-sources/sql-server.md
+              - SQLite: user-guide/data-sources/sqlite.md
+              - ClickHouse: user-guide/data-sources/clickhouse.md
+              - MongoDB: user-guide/data-sources/mongodb.md
+              - Redis: user-guide/data-sources/redis.md
+          - Database Semantic Modeling:
+              - Semantic Modeling Overview: user-guide/semantic-modeling/index.md
+              - Columns (Dimensions): user-guide/semantic-modeling/dimensions.md
+              - Measures: user-guide/semantic-modeling/measures.md
+              - Relations: user-guide/semantic-modeling/relations.md
+          - API Ingestion & Modeling:
+              - API Overview: user-guide/api/index.md
+              - API Semantic Modeling: user-guide/api/semantic-modeling.md
+      - Wiki Knowledge Base:
+          - Overview: user-guide/wiki/index.md
+          - Models & Parsing: user-guide/wiki/configure-models-and-parsing.md
+          - Create & Find: user-guide/wiki/create-and-find.md
+          - Manage Sources: user-guide/wiki/import-and-manage-sources.md
+          - Knowledge & Graph: user-guide/wiki/read-and-explore.md
+          - Projects & Chat: user-guide/wiki/use-in-projects.md
+          - Members & Permissions: user-guide/wiki/members-and-management.md
+          - Processing Status: user-guide/wiki/tasks-and-troubleshooting.md
+          - Walkthrough Example: user-guide/wiki/example.md
+      - Messaging Channels:
+          - Channels Overview: user-guide/channels/index.md
+          - Connect Feishu: user-guide/channels/connect-feishu.md
+          - Connect Slack: user-guide/channels/connect-slack.md
+          - Use in Chat: user-guide/channels/use-in-chat.md
+          - Bots & Sessions: user-guide/channels/manage-bots-and-sessions.md
+          - View Platform Sessions: user-guide/channels/view-platform-sessions.md
+          - Chat Commands: user-guide/channels/chat-commands.md
+      - Automation Tasks:
+          - Overview: user-guide/automation/index.md
+          - Create Task: user-guide/automation/create.md
+          - Schedule & Session: user-guide/automation/schedule-and-session.md
+          - Manage Tasks: user-guide/automation/manage.md
+          - Deliver to Channels: user-guide/automation/deliver-to-channel.md
+      - Access & Permissions:
+          - Overview: user-guide/access/index.md
+          - Users: user-guide/access/users.md
+          - Workspaces & Members: user-guide/access/workspaces.md
+          - Credentials: user-guide/access/credentials.md
+          - Roles & Permissions: user-guide/access/roles.md
+          - Audit Log: user-guide/access/audit.md
+      - Tutorials:
+          - Shift Handover Walkthrough: tutorials/shift-handover.md
+      - FAQ:
+          - General FAQ: faq.md
+          - Wiki FAQ: help/wiki-faq.md
+          - Channels FAQ: help/channels-faq.md
+          - Automation FAQ: help/automation-faq.md
+      - Troubleshooting: troubleshooting.md
+      - Release Notes: release-notes.md

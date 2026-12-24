@@ -1,5 +1,11 @@
 {% extends "base.html" %}
 
+{% block extrahead %}
+  {{ super() }}
+  <meta name="archer-doc-locale" content="{{ config.theme.language | default('zh') }}">
+  <meta name="archer-doc-version" content="{{ config.extra.archer_version | default('v0.1') }}">
+{% endblock %}
+
 {% block htmltitle %}
   {% set title = (page.meta.title if page.meta and page.meta.title else page.title | striptags) if page else "" %}
   {% if title and not page.is_homepage and title != config.site_name %}
@@ -9,10 +15,16 @@
   {% endif %}
 {% endblock %}
 
+{% block header %}
+  <aside id="archer-version-banner" class="archer-version-banner" role="status" hidden></aside>
+  {{ super() }}
+{% endblock %}
+
 {% block content %}
   {{ super() }}
   {% if page.previous_page or page.next_page %}
-    <nav class="archer-pagination" aria-label="翻页导航">
+    {% set pagination_label = "Pagination" if config.theme.language == "en" else "翻页导航" %}
+    <nav class="archer-pagination" aria-label="{{ pagination_label }}">
       {% for target, relation, label, icon in [
         (page.previous_page, "prev", lang.t("footer.previous"), "arrow-left"),
         (page.next_page, "next", lang.t("footer.next"), "arrow-right")

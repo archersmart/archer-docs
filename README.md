@@ -5,28 +5,29 @@
 [![PR Check](https://github.com/archersmart/archer-docs/actions/workflows/pr-check.yml/badge.svg?branch=main)](https://github.com/archersmart/archer-docs/actions/workflows/pr-check.yml)
 [![Deploy Documentation](https://github.com/archersmart/archer-docs/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/archersmart/archer-docs/actions/workflows/deploy.yml)
 
-**Live site:** [docs.archersmart.ai](https://docs.archersmart.ai/)
+**Live site:** [docs.archersmart.ai](https://docs.archersmart.ai/) (auto-detects browser language and redirects to `/latest/zh/` or `/latest/en/`)
 
-This repository hosts the Simplified Chinese end-user documentation for **Archer**, an industrial AI platform for manufacturing teams. It covers the desktop app, team web app, data & semantic modeling, Wiki knowledge base, messaging channels, automation, and workspace administration.
+This repository hosts the bilingual (**English** and **Simplified Chinese**), versioned end-user documentation for **Archer**, an industrial AI platform for manufacturing teams. It covers the desktop app, Docker deployment, upgrade guides, data & semantic modeling, Wiki knowledge base, RSI self-improvement, messaging channels, automation, and workspace administration.
 
 > Looking for contributor or architecture docs? Visit [developers.archersmart.ai](https://developers.archersmart.ai/).
 
 ## Documentation Map
 
-| Section | Start Here |
-| --- | --- |
-| **Overview & Quickstart** | [Documentation Home](docs/index.md) · [First-Time Quickstart](docs/quickstart.md) |
-| **Installation & Login** | [Desktop App](docs/installation/desktop.md) · [Team Web App](docs/installation/web.md) |
-| **Core Workspace** | [Models](docs/user-guide/models.md) · [Projects & Sessions](docs/user-guide/projects-and-sessions.md) · [Attachments & Results](docs/user-guide/attachments-and-results.md) · [Skills](docs/user-guide/skills.md) |
-| **Data & Semantic Modeling** | [Databases](docs/user-guide/data-sources/index.md) · [Semantic Modeling](docs/user-guide/semantic-modeling/index.md) · [API Integration](docs/user-guide/api/index.md) |
-| **Wiki Knowledge Base** | [Wiki Overview](docs/user-guide/wiki/index.md) · [End-to-End Example](docs/user-guide/wiki/example.md) |
-| **Channels & Automation** | [Messaging Channels](docs/user-guide/channels/index.md) · [Automated Tasks](docs/user-guide/automation/index.md) |
-| **Access & Administration** | [Access & Permissions](docs/user-guide/access/index.md) · [Audit Logs](docs/user-guide/access/audit.md) |
-| **Tutorials & Help** | [Shift Handover Tutorial](docs/tutorials/shift-handover.md) · [FAQ](docs/faq.md) · [Troubleshooting](docs/troubleshooting.md) · [Release Notes](docs/release-notes.md) |
+| Section | English (`docs/en/`) | Simplified Chinese (`docs/zh/`) |
+| --- | --- | --- |
+| **Overview & Quickstart** | [Overview](docs/en/index.md) · [Quickstart](docs/en/quickstart.md) | [概览](docs/zh/index.md) · [快速入门](docs/zh/quickstart.md) |
+| **Installation & Upgrade** | [Desktop](docs/en/installation/desktop.md) · [Docker](docs/en/installation/docker.md) · [Upgrade](docs/en/upgrade/desktop.md) | [本地安装](docs/zh/installation/desktop.md) · [Docker 安装](docs/zh/installation/docker.md) · [升级](docs/zh/upgrade/desktop.md) |
+| **Core Usage** | [Models](docs/en/user-guide/models.md) · [RSI Self-Improvement](docs/en/user-guide/rsi-self-improvement.md) · [Skills](docs/en/user-guide/skills.md) | [模型配置](docs/zh/user-guide/models.md) · [RSI 自进化](docs/zh/user-guide/rsi-self-improvement.md) · [Skills 技能](docs/zh/user-guide/skills.md) |
+| **Settings** | [Settings Overview](docs/en/user-guide/settings/index.md) · [Agent Profiles](docs/en/user-guide/settings/agent-profiles.md) | [系统设置概览](docs/zh/user-guide/settings/index.md) · [智能体配置](docs/zh/user-guide/settings/agent-profiles.md) |
+| **Data & Semantic Modeling** | [Databases](docs/en/user-guide/data-sources/index.md) · [Semantic Modeling](docs/en/user-guide/semantic-modeling/index.md) · [API](docs/en/user-guide/api/index.md) | [数据库接入](docs/zh/user-guide/data-sources/index.md) · [语义建模](docs/zh/user-guide/semantic-modeling/index.md) · [API 接入](docs/zh/user-guide/api/index.md) |
+| **Wiki Knowledge Base** | [Wiki Overview](docs/en/user-guide/wiki/index.md) · [Walkthrough](docs/en/user-guide/wiki/example.md) | [Wiki 概览](docs/zh/user-guide/wiki/index.md) · [使用示例](docs/zh/user-guide/wiki/example.md) |
+| **Channels & Automation** | [Messaging Channels](docs/en/user-guide/channels/index.md) · [Automation Tasks](docs/en/user-guide/automation/index.md) | [消息渠道](docs/zh/user-guide/channels/index.md) · [自动化任务](docs/zh/user-guide/automation/index.md) |
+| **Access & Administration** | [Access & Permissions](docs/en/user-guide/access/index.md) · [Audit Log](docs/en/user-guide/access/audit.md) | [访问与权限](docs/zh/user-guide/access/index.md) · [审计日志](docs/zh/user-guide/access/audit.md) |
+| **Tutorials & Help** | [Shift Handover](docs/en/tutorials/shift-handover.md) · [FAQ](docs/en/faq.md) · [Troubleshooting](docs/en/troubleshooting.md) · [Release Notes](docs/en/release-notes.md) | [整理交接班记录](docs/zh/tutorials/shift-handover.md) · [常见问题](docs/zh/faq.md) · [故障排查](docs/zh/troubleshooting.md) · [版本说明](docs/zh/release-notes.md) |
 
 ## Local Development
 
-The site is built with [Zensical](https://zensical.org/) using the compatible [`mkdocs.yml`](mkdocs.yml) configuration and [`uv`](https://docs.astral.sh/uv/getting-started/installation/) for locked Python dependencies.
+The site is built with [Zensical](https://zensical.org/) using the shared [`mkdocs.yml`](mkdocs.yml), per-locale navigation configs under [`config/`](config/), and [`scripts/build-site.py`](scripts/build-site.py), with Python dependencies locked by [`uv`](https://docs.astral.sh/uv/getting-started/installation/).
 
 ### Prerequisites
 
@@ -37,35 +38,47 @@ The site is built with [Zensical](https://zensical.org/) using the compatible [`
 ### Common Commands
 
 ```sh
-make install       # Install locked dependencies with uv
-make serve         # Start live preview at http://127.0.0.1:8001/
-make build         # Run strict build (validates links and heading anchors into site/)
-make images-check  # Check large PNGs (>1 MB) for lossless savings without modifying files
-make images-fix    # Losslessly optimize large PNGs in place
-make clean         # Remove generated site/ output
+make install        # Install locked dependencies with uv
+make serve          # Start live Chinese preview at http://127.0.0.1:8001/
+make serve LANG=en  # Start live English preview at http://127.0.0.1:8001/
+make serve-all      # Build and serve full /<version>/<lang>/ site locally (test switchers & auto-redirect)
+make check-pairing  # Verify zh/en page, explicit anchor, and navigation parity
+make build          # Run pairing check, strict zh & en builds, and image check into site/
+make images-check   # Check large PNGs (>1 MB) for lossless savings without modifying files
+make images-fix     # Losslessly optimize large PNGs in place
+make clean          # Remove generated site/ and .build/ directories
 ```
 
-Override the preview host or port with `HOST` and `PORT`, for example `make serve PORT=8080`. Run `make help` to list all targets.
+Override the preview host or port with `HOST` and `PORT`, for example `make serve LANG=en PORT=8080`. Set `ALL_VERSIONS=1 make build` to build archived Git refs listed in [`versions.json`](versions.json).
 
 ## Repository Layout
 
 ```text
 .
-├── docs/                  # Simplified Chinese Markdown sources & docs/assets/ screenshots
-├── mkdocs.yml             # Site configuration, theme, and navigation tree
-├── firebase.json          # Firebase Hosting site, trailing-slash, and cache-control rules
+├── docs/
+│   ├── zh/                # Simplified Chinese Markdown sources
+│   ├── en/                # English Markdown sources (1:1 paired with docs/zh/)
+│   ├── assets/            # Shared screenshots and SVG diagrams (English SVGs under assets/en/)
+│   ├── stylesheets/       # Theme customizations
+│   └── javascripts/       # External link handler & version/language switcher
+├── config/                # Per-locale navigation trees (nav.zh.yml, nav.en.yml)
+├── versions.json          # Documentation version manifest (v0.1 aliased as latest)
+├── mkdocs.yml             # Shared Zensical site & theme configuration
 ├── overrides/             # Theme template overrides
-├── scripts/               # Screenshot optimization utility
+├── scripts/               # Bilingual/versioned build script & screenshot optimizer
+├── GLOSSARY.md            # Canonical bilingual product terminology
+├── adr/                   # Architecture Decision Records
+├── firebase.json          # Firebase Hosting site, trailing-slash, and cache-control rules
 └── .github/workflows/     # CI validation (pr-check.yml) and deployment (deploy.yml)
 ```
 
 ## Contributing
 
-See [AGENTS.md](AGENTS.md) for documentation workflow rules and style conventions.
+See [AGENTS.md](AGENTS.md) and [GLOSSARY.md](GLOSSARY.md) for documentation workflow rules, terminology, and style conventions.
 
-1. Add or edit Markdown pages under [`docs/`](docs/) using lowercase kebab-case filenames, and organize screenshots by topic under `docs/assets/`.
-2. Register new pages under `nav` in [`mkdocs.yml`](mkdocs.yml) and use relative `.md` paths for internal links.
-3. Structure guides around user tasks—state where to start, what to click, and how to confirm success—verify UI labels against the target Archer release, and run `make build`.
+1. Add or edit matching Markdown pages under both [`docs/zh/`](docs/zh/) and [`docs/en/`](docs/en/) using identical lowercase kebab-case filenames and explicit `{ #anchor }` IDs.
+2. Register new pages in both [`config/nav.zh.yml`](config/nav.zh.yml) and [`config/nav.en.yml`](config/nav.en.yml) and use relative `.md` paths for internal links.
+3. Run `make build` to verify pairing, strict Zensical builds for both languages, and zero broken images.
 
 ### Screenshot Optimization
 
@@ -76,17 +89,13 @@ make images-check   # Read-only; fails if lossless savings are available
 make images-fix     # Replaces only PNGs that get smaller
 ```
 
-By default, only real PNG files over 1,000,000 bytes in `docs/assets/` are checked, without altering dimensions or paths. Set `PNG_MIN_BYTES=0` to check all PNGs, or `OXIPNG=/path/to/oxipng` to specify the binary path.
-
-To run the check automatically before committing screenshots, enable the repository Git hook once per clone:
+By default, only real PNG files over 1,000,000 bytes in `docs/assets/` are checked, without altering dimensions or paths. Enable the repository Git hook once per clone:
 
 ```sh
 git config --local core.hooksPath .githooks
 ```
 
-The hook checks staged PNGs read-only and skips commits without PNG changes. If it fails, run `make images-fix` and re-stage the updated images. If you already use a custom `core.hooksPath`, invoke `.githooks/pre-commit` from your existing hook.
-
 ## CI/CD & Hosting
 
-- **PR & Main Check** ([`.github/workflows/pr-check.yml`](.github/workflows/pr-check.yml)): Runs `uv run --locked zensical build --strict` on non-draft pull requests and pushes to `main`.
-- **Production Deployment** ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)): Pushes to `main` (and manual `workflow_dispatch` on `main`) authenticate to GCP via Workload Identity Federation (OIDC) and deploy `site/` to **Firebase Hosting** (`archersmart-user-docs`), served at [https://docs.archersmart.ai/](https://docs.archersmart.ai/). Infrastructure is managed in `archersmart/archer-infra`.
+- **PR & Main Check** ([`.github/workflows/pr-check.yml`](.github/workflows/pr-check.yml)): Runs `make build` (pairing check + strict `zh` and `en` Zensical builds + image integrity check) on non-draft pull requests and pushes to `main`.
+- **Production Deployment** ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)): Runs `ALL_VERSIONS=1 make build` on `main` (and manual `workflow_dispatch`), authenticates to GCP via Workload Identity Federation (OIDC), and deploys `site/` to **Firebase Hosting** (`archersmart-user-docs`), served at [https://docs.archersmart.ai/](https://docs.archersmart.ai/).

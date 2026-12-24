@@ -1,0 +1,102 @@
+locale: zh
+site_name: Archer
+site_description: Archer 工业 AI 平台用户文档：统一数据接入、工业本体、Wiki 知识库、RSI 自进化、消息渠道、自动化任务与企业级权限管理。
+palette_toggle_dark: 切换到深色模式
+palette_toggle_light: 切换到浅色模式
+
+nav:
+  - 用户文档:
+      - 概览: index.md
+      - 快速入门: quickstart.md
+      - 安装与部署:
+          - 环境要求: installation/requirements.md
+          - 本地安装: installation/desktop.md
+          - 使用 Docker 安装: installation/docker.md
+          - 登录与连接服务器: installation/web.md
+          - HTTPS 与反向代理: installation/https-and-proxy.md
+          - 数据安全与备份恢复: installation/backup-and-recovery.md
+      - 升级:
+          - 升级桌面端: upgrade/desktop.md
+          - 使用 Docker 升级: upgrade/docker.md
+      - 基础使用:
+          - 模型配置: user-guide/models.md
+          - 项目与会话: user-guide/projects-and-sessions.md
+          - 消息与回复: user-guide/messages-and-replies.md
+          - 附件与结果: user-guide/attachments-and-results.md
+          - RSI 自进化: user-guide/rsi-self-improvement.md
+          - 项目记忆: user-guide/project-memory.md
+          - Skills 技能: user-guide/skills.md
+          - 会话权限与操作审批: user-guide/session-permissions.md
+          - 归档与恢复: user-guide/archive-and-recovery.md
+      - 系统设置:
+          - 概览: user-guide/settings/index.md
+          - 通用设置: user-guide/preferences.md
+          - 网络: user-guide/settings/network.md
+          - 快捷键: user-guide/settings/shortcuts.md
+          - 账户: user-guide/settings/account.md
+          - 凭据: user-guide/settings/credentials.md
+          - 品牌: user-guide/settings/branding.md
+          - Web 能力: user-guide/settings/web-capabilities.md
+          - 运行环境: user-guide/settings/runtime-environment.md
+          - Agent 循环: user-guide/settings/agent-loop.md
+          - 智能体配置: user-guide/settings/agent-profiles.md
+          - MCP 服务端: user-guide/settings/mcp-server.md
+          - 关于: user-guide/settings/about.md
+      - 数据与语义建模:
+          - 数据库接入:
+              - 数据库概览: user-guide/data-sources/index.md
+              - MySQL: user-guide/data-sources/mysql.md
+              - PostgreSQL: user-guide/data-sources/postgresql.md
+              - SQL Server: user-guide/data-sources/sql-server.md
+              - SQLite: user-guide/data-sources/sqlite.md
+              - ClickHouse: user-guide/data-sources/clickhouse.md
+              - MongoDB: user-guide/data-sources/mongodb.md
+              - Redis: user-guide/data-sources/redis.md
+          - 数据库语义建模:
+              - 语义建模概览: user-guide/semantic-modeling/index.md
+              - 列: user-guide/semantic-modeling/dimensions.md
+              - 度量: user-guide/semantic-modeling/measures.md
+              - 关系: user-guide/semantic-modeling/relations.md
+          - API 接入与建模:
+              - API 概览: user-guide/api/index.md
+              - API 语义建模: user-guide/api/semantic-modeling.md
+      - Wiki 知识库:
+          - 概览: user-guide/wiki/index.md
+          - 模型与解析: user-guide/wiki/configure-models-and-parsing.md
+          - 创建与查找: user-guide/wiki/create-and-find.md
+          - 资料管理: user-guide/wiki/import-and-manage-sources.md
+          - 知识与图谱: user-guide/wiki/read-and-explore.md
+          - 项目关联与对话: user-guide/wiki/use-in-projects.md
+          - 权限与管理: user-guide/wiki/members-and-management.md
+          - 查看处理进度: user-guide/wiki/tasks-and-troubleshooting.md
+          - 使用示例: user-guide/wiki/example.md
+      - 消息渠道:
+          - 渠道概览: user-guide/channels/index.md
+          - 接入飞书: user-guide/channels/connect-feishu.md
+          - 接入 Slack: user-guide/channels/connect-slack.md
+          - 聊天使用: user-guide/channels/use-in-chat.md
+          - 机器人与会话: user-guide/channels/manage-bots-and-sessions.md
+          - 查看平台会话: user-guide/channels/view-platform-sessions.md
+          - 聊天命令: user-guide/channels/chat-commands.md
+      - 自动化任务:
+          - 概览: user-guide/automation/index.md
+          - 创建任务: user-guide/automation/create.md
+          - 时间与会话: user-guide/automation/schedule-and-session.md
+          - 任务管理: user-guide/automation/manage.md
+          - 结果推送: user-guide/automation/deliver-to-channel.md
+      - 访问与权限:
+          - 概览: user-guide/access/index.md
+          - 用户管理: user-guide/access/users.md
+          - 工作区与成员: user-guide/access/workspaces.md
+          - 凭据: user-guide/access/credentials.md
+          - 角色与权限: user-guide/access/roles.md
+          - 审计日志: user-guide/access/audit.md
+      - 教程:
+          - 整理交接班记录: tutorials/shift-handover.md
+      - 常见问题:
+          - 平台常见问题: faq.md
+          - Wiki 常见问题: help/wiki-faq.md
+          - 消息渠道常见问题: help/channels-faq.md
+          - 自动化任务常见问题: help/automation-faq.md
+      - 故障排查: troubleshooting.md
+      - 版本说明: release-notes.md
