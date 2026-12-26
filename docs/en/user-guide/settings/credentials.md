@@ -7,16 +7,18 @@ Open **Settings → Credentials** to manage the **login sessions** and **API key
 !!! tip
     If you are a platform administrator and need to filter, audit, or revoke credentials across all users, use [Access & Permissions → Credentials](../access/credentials.md).
 
-## Login Sessions vs. API Keys { #types }
+## Filter and Inspect Credentials { #types }
 
-- **Login session**: Represents an active sign-in from a browser or remote desktop app. You can inspect its status, last used time, and expiration time.
-- **API Key**: Authenticates scripts, CLIs, or external agent clients (such as Bearer authentication for the [MCP Server](mcp-server.md)) against Archer APIs. An API key inherits your account's live RBAC permissions.
+The header provides **Refresh** and **Create API Key** buttons. Use the toolbar to search by **Search name, user or description** and filter by **Token type** (`All types` by default, `Login session`, or `API Key`):
+
+- **Login session**: Represents an active sign-in from a browser or remote desktop app. Your active device displays a `Current session` badge, alongside status (`Active`, `Expired`, or `Account unavailable`), last used time, and expiration time.
+- **API Key**: Authenticates scripts, CLIs, or external agent clients (such as Bearer authentication for the [MCP Server](mcp-server.md)) against Archer APIs. An API key inherits your account permissions.
 
 ## Create a Personal API Key { #create-key }
 
 1. Open **Settings → Credentials** and click **Create API Key**.
-2. Enter a name to identify the key (for example, `Claude Code MCP`). Add an optional description and select a lifetime (up to 90 days).
-3. Confirm creation, then copy and store the full key immediately.
+2. Fill in **Name** (required, up to 100 characters, such as `Claude Code MCP`), add an optional **Description** (up to 1000 characters), and choose **Lifetime** (`1 days`, `7 days`, `30 days` default, or `90 days`).
+3. Click **Create API Key**. In the **API key created** dialog, click **Copy key** to store the secret safely, then click **Done**.
 
 !!! warning
     Archer shows the plaintext API key only once at creation. You cannot view it again after closing the dialog. Never commit keys to source repositories, public documents, or screenshots.

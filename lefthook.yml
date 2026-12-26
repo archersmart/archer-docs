@@ -1,0 +1,13 @@
+# Git hooks via lefthook.
+# Install: run `make install` (or `lefthook install`).
+# Bypass when needed: `git commit --no-verify`.
+
+pre-commit:
+  jobs:
+    - name: compress-png-staged
+      # Automatically compress newly added/updated PNG screenshots (>30 KB)
+      # using visually lossless idempotent 256-color quantization, then
+      # re-stage the compressed files so every commit stays lightweight.
+      glob: "docs/assets/**/*.png"
+      stage_fixed: true
+      run: uv run --locked python scripts/optimize-screenshots.py fix {staged_files}

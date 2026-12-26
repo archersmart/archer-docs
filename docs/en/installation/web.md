@@ -18,7 +18,7 @@ If the page fails to open or sign-in fails, see [Web Access and Sign-In Troubles
 
 ## Connect or Switch Servers { #connect-server }
 
-- **First launch in the desktop app**: Choose **Continue locally**, or click **Connect to another server**, enter the address provided by your administrator (for example `https://archer.example.com`), and sign in.
+- **First launch in the desktop app**: Choose **Continue locally**, or click **Connect to another server**, enter the address provided by your administrator (for example `https://archer.example.com`), and sign in. While the local service starts or connects to a remote server, Archer displays live progress and status details; if startup takes longer than usual, click **Retry** or open the startup diagnostics button in the bottom corner.
 - **Switch servers from the sign-in screen**: Click **Connect to another server** below the sign-in button (shown as **Switch server** when the desktop app is already connected to a remote server). Enter a new address or pick one from **Recent servers**.
 
 !!! note

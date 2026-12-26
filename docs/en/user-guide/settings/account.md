@@ -9,13 +9,13 @@ Open **Settings → Account** to view your signed-in identity and change your lo
 
 ## View Current Identity { #profile }
 
-Check the **Security** section to view your display name (or username) and platform role (such as `owner`, `admin`, or `basic`).
+Check the **Security** section to view your display name (or username) and platform role (`Owner`, `Admin`, or `Basic`).
 
 ## Change Password { #change-password }
 
 1. Open **Settings → Account**.
 2. Click **Change password** in the **Security** section.
-3. Enter your current password and a new password (at least 8 characters), then confirm and save.
+3. In the dialog, fill in **Current password**, **New password** (at least 8 characters), and **Confirm new password**, then click **Change password**.
 
 After the update succeeds, Archer displays "Password changed. All other sessions were signed out." Your login sessions on other browsers and devices end immediately. Sign in again with the new password.
 

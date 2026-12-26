@@ -6,7 +6,7 @@ On this page, **workspace** follows the label used in the Skills UI and refers t
 
 ## Browse and Filter Skills { #browse }
 
-1. Open **Skills** in the left navigation bar. If it is not pinned to the sidebar, open it from **More**.
+1. Open **Plugins** in the left navigation bar and switch to the **Skills** tab. If **Plugins** is not pinned to the sidebar, open it from **More**.
 2. Enter a skill name in the top search box, or narrow the list with the filter bar:
     - **Workbench**: Switch between **General Skills** and skills specific to each industry workbench.
     - **Scope**: Filter by **Current workspace** or **Global**.
@@ -50,13 +50,13 @@ Available options and actions depend on your account and workspace permissions. 
 
 ## Use a Skill in a Session { #use }
 
-1. Open a session and type `/` in the input box.
-2. Pick the Skill you need from the **Skills** list.
+1. Open a session and type `$` (or `¥` / `￥` with a Chinese IME; currency values such as `¥100` are ignored) to open the Skills-only list, or type `/` and choose from the **Skills** section.
+2. Pick the Skill you need to bind it to your message.
 3. Add your task goal and source details (for example, which chart type to generate), then send the message.
 
-![Skills list displayed after typing a slash](../assets/user-guide/chat/slash-command-menu.png)
+![Skills list displayed after typing the $ skill trigger](../assets/user-guide/chat/slash-command-menu.png)
 
-If a skill does not appear, check your current workspace, skill enabled status, source diagnostic banners, and account permissions. Then click **Refresh Skills** in the top-right corner of the Skills page and try again.
+If a skill does not appear, check your current workspace, skill enabled status, source diagnostic banners, and account permissions. Then click **Refresh Skills** on the **Plugins → Skills** page and try again.
 
 ## Next Steps { #next-steps }
 

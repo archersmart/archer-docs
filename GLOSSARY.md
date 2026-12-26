@@ -11,7 +11,7 @@ The industrial AI platform (industrial AI Harness foundation) for manufacturing 
 _Avoid_: Archer 助手、个人 AI 助手、本系统 / Archer Assistant, personal AI assistant
 
 **行业工作台 / Industry Workbenches**:
-Manufacturing-specific workspaces built on the **Archer** foundation: 「智能研发」(`Smart R&D`), 「APS 协同」(`APS collaboration`), 「智能供应链」(`Smart supply chain`), 「智能销售」(`Smart sales`), 「设备管理」(`Equipment management`), and 「预测模型」(`Forecasting`).
+Manufacturing-specific workspaces built on the **Archer** foundation: 「智能研发」(`Smart R&D`), 「APS 协同」(`APS collaboration`), 「智能供应链」(`Smart supply chain`), 「智能销售」(`Smart sales`), and 「设备管理」(`Equipment management`).
 _Avoid_: 业务插件、垂类模块 / business plugin, vertical module
 
 ### Organization & Collaboration / 组织与日常协同
@@ -28,6 +28,14 @@ _Avoid_: 工作区、目录、任务组 / task group
 One continuous conversation inside a **项目** (`Project`); the primary unit of collaboration with **Archer**.
 _Avoid_: 任务（避免与 **自动化任务** 混淆） / task (reserve **Automation task** for scheduled jobs)
 
+**子代理 / Subagent**:
+A delegated child **会话** (`Session`) started inside a root **会话** (`lead`) via `spawn` (fresh context) or `fork` (parent context snapshot) to run parallel work under approval-free `never` mode and non-widening sandbox bounds.
+_Avoid_: 子任务、分身、后台机器人 / subtask, clone, background bot
+
+**协作树 / Collaboration tree**:
+The hierarchy rooted at `lead` (depth `0`) that connects a root **会话** (`Session`) and all its delegated **子代理** (`Subagents`), inspected from the sticky 「会话详情」 (`Session details`) drawer.
+_Avoid_: 调用链、会话树、子进程树 / call chain, subprocess tree
+
 **会话记忆 / Session memory**:
 Per-session Markdown note (`.memory/<session-id>.md`) updated after settled **会话** (`Session`) turns, preserving manual notes alongside automated summaries for continuation and feeding candidate clues into **项目记忆** (`Project memory`).
 _Avoid_: 上下文缓存、会话压缩 / context cache, compaction summary
@@ -36,9 +44,13 @@ _Avoid_: 上下文缓存、会话压缩 / context cache, compaction summary
 Cross-session plain-text Markdown document (`memory.md` with four fixed sections) distilled by a background pipeline from settled **会话** (`Sessions`), validated by deterministic code gates, and injected within budget as low-priority reference data.
 _Avoid_: 长期记忆缓存、系统提示词记忆 / system-prompt memory
 
+**插件 / Plugin**:
+The left-rail entry 「插件」(`Plugins`) housing outbound MCP server integrations (under the 「Plugins」 tab) alongside 「Skills 技能」 (under the 「Skills」 tab). When referring to an individual integration, **插件** refers to an outbound MCP connector rather than a **Skill**.
+_Avoid_: 用 **插件** 单独指代 **Skill** 规范包 / using **Plugin** to mean a standalone **Skill** package
+
 **Skill / Skills 技能**:
-A reusable task instruction package (`SKILL.md` plus optional assets) that guides **Archer** to follow verified workflows; written 「Skills 技能」 in Chinese prose when paired.
-_Avoid_: 插件、脚本模板 / plugin, script template
+A reusable task instruction package (`SKILL.md` plus optional assets) managed under 「插件 → Skills」(`Plugins → Skills`) that guides **Archer** to follow verified workflows; written 「Skills 技能」 in Chinese prose when paired.
+_Avoid_: MCP 插件、脚本模板 / MCP plugin, script template
 
 **智能体配置 / Agent profile**:
 A reusable agent template (`AgentProfile`) combining system prompt, optional default chat **模型** (`Model`), tool allow/deny lists, **Skill** mounts, workbench skill scope, and safety guardrails.
@@ -85,8 +97,12 @@ An upstream provider connection configured in Settings → Models (such as DeepS
 _Avoid_: 模型平台、API 供应商 / model platform
 
 **模型 / Model**:
-A callable model instance under a **模型服务商** (`Model provider`), categorized into chat models (`LLM`), decision models (`JEV`), and forecasting models (`Forecasting`).
+A callable model instance under a **模型服务商** (`Model provider`), categorized into chat models (`LLM`), **生图模型** (`Image generation models`), decision models (`JEV`), and forecasting models (`Forecasting`).
 _Avoid_: 引擎、AI / engine
+
+**生图模型 / Image generation model**:
+A **模型** (`Model`) with purpose set to 「生图」(`Image`) under a multi-purpose **模型服务商** (`Model provider`), used for direct image generation, multi-turn image editing, and delegated **子代理** (`Subagent`) image tasks. Isolated from 「默认聊天模型」(`Default chat model`) and 「自动」(`Auto`) chat routing.
+_Avoid_: 画图工具、文生图插件 / drawing tool, image plugin
 
 **消息渠道 / Messaging channels**:
 External messaging platforms integrated with **Archer** (Feishu, Slack, WeCom, DingTalk, QQ, WeChat, Telegram, Discord, WhatsApp) for chat interaction and **自动化任务** (`Automation task`) delivery.

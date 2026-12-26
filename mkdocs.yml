@@ -13,8 +13,8 @@ theme:
   custom_dir: overrides
   language: zh
   font: false
-  logo: assets/archer-icon.png
-  favicon: assets/archer-icon.png
+  logo: assets/favicon.svg
+  favicon: assets/favicon.ico
   icon:
     repo: fontawesome/brands/github
     alternate: material/translate

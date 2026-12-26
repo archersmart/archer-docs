@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Check out repository
         uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 0
 
       - name: Set up uv and Python
         uses: astral-sh/setup-uv@v10.4.2
@@ -24,6 +26,17 @@ jobs:
           python-version: "3.11"
           enable-cache: true
           cache-dependency-glob: uv.lock
+
+      - name: Check PR screenshots
+        if: github.event_name == 'pull_request'
+        run: |
+          git fetch --no-tags origin "${{ github.base_ref }}"
+          mapfile -t pngs < <(git diff --name-only --diff-filter=ACM "FETCH_HEAD...HEAD" -- 'docs/assets/*.png' 'docs/assets/**/*.png')
+          if [ "${#pngs[@]}" -eq 0 ]; then
+            echo "No PNG screenshots changed in this PR."
+            exit 0
+          fi
+          uv run --locked python scripts/optimize-screenshots.py check "${pngs[@]}"
 
       - name: Build documentation
         run: make build

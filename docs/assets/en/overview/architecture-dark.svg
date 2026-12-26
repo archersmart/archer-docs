@@ -51,23 +51,20 @@
   <text x="590" y="96" class="font card-title">Industry Workbenches</text>
   <text x="734" y="96" class="font band-sub">Bind data sources, Ontology &amp; Wiki per manufacturing role</text>
 
-  <rect x="590" y="110" width="84" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
-  <text x="632" y="136" text-anchor="middle" class="font pill-text">Smart R&amp;D</text>
+  <rect x="590" y="110" width="100" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
+  <text x="640" y="136" text-anchor="middle" class="font pill-text">Smart R&amp;D</text>
 
-  <rect x="682" y="110" width="76" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
-  <text x="720" y="136" text-anchor="middle" class="font pill-text">APS Plan</text>
+  <rect x="702" y="110" width="100" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
+  <text x="752" y="136" text-anchor="middle" class="font pill-text">APS Plan</text>
 
-  <rect x="766" y="110" width="96" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
-  <text x="814" y="136" text-anchor="middle" class="font pill-text">Supply Chain</text>
+  <rect x="814" y="110" width="100" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
+  <text x="864" y="136" text-anchor="middle" class="font pill-text">Supply Chain</text>
 
-  <rect x="870" y="110" width="88" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
-  <text x="914" y="136" text-anchor="middle" class="font pill-text">Smart Sales</text>
+  <rect x="926" y="110" width="100" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
+  <text x="976" y="136" text-anchor="middle" class="font pill-text">Smart Sales</text>
 
-  <rect x="966" y="110" width="84" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
-  <text x="1008" y="136" text-anchor="middle" class="font pill-text">Equipment</text>
-
-  <rect x="1058" y="110" width="84" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
-  <text x="1100" y="136" text-anchor="middle" class="font pill-text">Forecasting</text>
+  <rect x="1038" y="110" width="100" height="44" rx="7" fill="#2b303b" stroke="#475569" stroke-width="1"/>
+  <text x="1088" y="136" text-anchor="middle" class="font pill-text">Equipment</text>
 
   <!-- Connector 1 <-> 2 -->
   <line x1="300" y1="191" x2="300" y2="215" stroke="#94a3b8" stroke-width="1.5" marker-start="url(#arrow-up)" marker-end="url(#arrow-down)"/>
