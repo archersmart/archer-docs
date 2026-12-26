@@ -38,14 +38,14 @@ The site is built with [Zensical](https://zensical.org/) using the shared [`mkdo
 ### Common Commands
 
 ```sh
-make install        # Install locked dependencies with uv
+make install        # Install locked dependencies with uv and register lefthook git hooks
 make serve          # Start live Chinese preview at http://127.0.0.1:8001/
 make serve LANG=en  # Start live English preview at http://127.0.0.1:8001/
 make serve-all      # Build and serve full /<version>/<lang>/ site locally (test switchers & auto-redirect)
 make check-pairing  # Verify zh/en page, explicit anchor, and navigation parity
 make build          # Run pairing check, strict zh & en builds, and image check into site/
-make images-check   # Check large PNGs (>1 MB) for lossless savings without modifying files
-make images-fix     # Losslessly optimize large PNGs in place
+make images-check   # Check PNG screenshots (>30 KB) for compression savings without modifying files
+make images-fix     # Optimize PNG screenshots (>30 KB) in place (idempotent Pillow PNG)
 make clean          # Remove generated site/ and .build/ directories
 ```
 
@@ -82,20 +82,17 @@ See [AGENTS.md](AGENTS.md) and [GLOSSARY.md](GLOSSARY.md) for documentation work
 
 ### Screenshot Optimization
 
-Install [Oxipng 10.2.1](https://github.com/oxipng/oxipng/releases/tag/v10.2.1) and add it to `PATH`:
+Screenshot compression uses Pillow locked in `uv.lock` (no external binaries required). Staged PNGs under `docs/assets/` (>30 KB) are automatically compressed on `git commit` via [`lefthook.yml`](lefthook.yml), and PRs are verified incrementally in CI:
 
 ```sh
-make images-check   # Read-only; fails if lossless savings are available
-make images-fix     # Replaces only PNGs that get smaller
+make install        # Installs locked uv dependencies and registers lefthook hooks
+make images-check   # Read-only; fails if compressible truecolor PNGs (>30 KB) are found
+make images-fix     # Compresses PNGs in place (idempotent 256-color Median-Cut PNG)
 ```
 
-By default, only real PNG files over 1,000,000 bytes in `docs/assets/` are checked, without altering dimensions or paths. Enable the repository Git hook once per clone:
-
-```sh
-git config --local core.hooksPath .githooks
-```
+Already palette-indexed PNGs and small icons (≤30 KB) are skipped automatically so repeated commits never degrade image quality.
 
 ## CI/CD & Hosting
 
-- **PR & Main Check** ([`.github/workflows/pr-check.yml`](.github/workflows/pr-check.yml)): Runs `make build` (pairing check + strict `zh` and `en` Zensical builds + image integrity check) on non-draft pull requests and pushes to `main`.
+- **PR & Main Check** ([`.github/workflows/pr-check.yml`](.github/workflows/pr-check.yml)): Verifies that PNG screenshots added or modified in pull requests are compressed, then runs `make build` (pairing check + strict `zh` and `en` Zensical builds + image integrity check) on non-draft pull requests and pushes to `main`.
 - **Production Deployment** ([`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)): Runs `ALL_VERSIONS=1 make build` on `main` (and manual `workflow_dispatch`), authenticates to GCP via Workload Identity Federation (OIDC), and deploys `site/` to **Firebase Hosting** (`archersmart-user-docs`), served at [https://docs.archersmart.ai/](https://docs.archersmart.ai/).

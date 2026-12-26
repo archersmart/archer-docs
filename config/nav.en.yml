@@ -23,6 +23,8 @@ nav:
           - Projects & Sessions: user-guide/projects-and-sessions.md
           - Messages & Replies: user-guide/messages-and-replies.md
           - Attachments & Outputs: user-guide/attachments-and-results.md
+          - Image Generation: user-guide/image-generation.md
+          - Subagents: user-guide/subagents.md
           - RSI Self-Improvement: user-guide/rsi-self-improvement.md
           - Project Memory: user-guide/project-memory.md
           - Skills: user-guide/skills.md
@@ -36,11 +38,12 @@ nav:
           - Account: user-guide/settings/account.md
           - Credentials: user-guide/settings/credentials.md
           - Branding: user-guide/settings/branding.md
-          - Web Capabilities: user-guide/settings/web-capabilities.md
-          - Runtime Environment: user-guide/settings/runtime-environment.md
-          - Agent Loop: user-guide/settings/agent-loop.md
           - Agent Profiles: user-guide/settings/agent-profiles.md
+          - Web Capabilities: user-guide/settings/web-capabilities.md
+          - Subagent: user-guide/settings/subagents.md
           - MCP Server: user-guide/settings/mcp-server.md
+          - Agent Loop: user-guide/settings/agent-loop.md
+          - Runtime Environment: user-guide/settings/runtime-environment.md
           - About: user-guide/settings/about.md
       - Data & Semantic Modeling:
           - Database Ingestion:

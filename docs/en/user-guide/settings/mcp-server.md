@@ -1,14 +1,14 @@
 # MCP Server { #mcp-server }
 
-Open **Settings → MCP server** to start or stop Archer's **built-in MCP server**. It exposes authorized workspace operations and controlled CRD capabilities to external agent clients such as **Claude Code**, **Codex**, and **Claude Desktop**. External clients call enterprise capabilities while enforcing Archer's live RBAC permissions.
+Open **Settings → MCP server** to start or stop Archer's **built-in MCP server**. It exposes authorized workspace operations and resources to external agent clients such as **Claude Code**, **Codex**, and **Claude Desktop**. External clients call enterprise capabilities while enforcing Archer's live RBAC permissions.
 
 ![MCP server settings page](../../assets/user-guide/settings/mcp-server.png)
 
 ## Enable the Built-in MCP Server { #enable }
 
 1. Open **Settings → MCP server**.
-2. Turn on **Enable built-in MCP server** in the top-right corner. Only **platform administrators** can toggle this switch. The status badge changes from `Disabled` to `Running`.
-3. Once enabled, the built-in Streamable HTTP endpoint (`<your-archer-url>/mcp`, such as `http://127.0.0.1:17888/mcp` or `https://archer.example.com/mcp`) and standard MCP **OAuth 2.1 auto-discovery** activate immediately.
+2. Turn on **Enable built-in MCP server** in the top-right corner of the **Built-in MCP server** card (next to **Manage credentials**). Only **platform administrators** can toggle this switch; changes apply immediately and the status badge changes from `Disabled` to `Running`.
+3. Once enabled, the built-in Streamable HTTP endpoint (`<your-archer-url>/mcp`, such as `http://127.0.0.1:17888/mcp` or `https://archer.example.com/mcp`) and standard MCP **OAuth 2.1 auto-discovery** activate immediately. Click **Copy** to copy the endpoint URL.
 
 ### Four Progressive-Discovery Meta-Tools
 
@@ -27,10 +27,12 @@ In the **Connect an MCP client** card below, switch between the **Claude Code**,
 
 ### Choose an Authentication Mode
 
-- **OAuth 2.1 (Recommended)**: Works with `https://` URLs and local loopback addresses (`localhost`, `127.0.0.1`, or `[::1]`). On first connect, Claude Code, Codex, and Claude Desktop open a browser window automatically for sign-in approval.
-- **API Key (Bearer)**: Use this mode for plain LAN HTTP or headless terminal and script environments. Claude Code and Codex block OAuth 2.1 on non-loopback HTTP.
-    - Click **Generate MCP API Key** on this page to create a 30-day key bound to your current account permissions and prefill the commands below. The screen masks the key, plaintext stays in memory only, and it clears when you close the dialog.
-    - You can also click **Manage credentials** in the top-right corner to open [Credentials](credentials.md) and create or revoke keys manually.
+On the **Claude Code** and **Codex** tabs, switch **Authentication** between:
+
+- **OAuth 2.1**: Works with `https://` URLs and local loopback addresses (`localhost`, `127.0.0.1`, or `[::1]`), where Archer selects it automatically with a `Recommended` badge. On first connect, Claude Code, Codex, and Claude Desktop open a browser window automatically for sign-in approval.
+- **API Key (Bearer)**: Automatically selected with a `Recommended` badge on plain non-loopback LAN HTTP (where Claude Code and Codex block OAuth 2.1), and ideal for headless terminal or script environments.
+    - Click **Generate MCP API Key** to create a 30-day key bound to your current account permissions and prefill the commands below (before generating, snippets use `<YOUR_ARCHER_API_KEY>`). Once generated, Archer displays a masked badge with **Copy key**, **Clear**, and **Regenerate** actions; plaintext stays in memory only and clears when you close the dialog.
+    - You can also click **Manage credentials** in the card header to open [Credentials](credentials.md) and create or revoke keys manually.
 
 ### Connect Claude Code
 
@@ -57,10 +59,10 @@ In the **Connect an MCP client** card below, switch between the **Claude Code**,
 
 === "API Key (Bearer)"
 
-    Add via the Claude Code CLI (replace `YOUR_API_KEY` with your full key):
+    Add via the Claude Code CLI (replace `<YOUR_ARCHER_API_KEY>` with your full key):
 
     ```sh
-    claude mcp add --transport http archer https://archer.example.com/mcp --header "Authorization: Bearer YOUR_API_KEY"
+    claude mcp add --transport http archer https://archer.example.com/mcp --header "Authorization: Bearer <YOUR_ARCHER_API_KEY>"
     ```
 
     Or add to `.mcp.json`:
@@ -72,7 +74,7 @@ In the **Connect an MCP client** card below, switch between the **Claude Code**,
           "type": "http",
           "url": "https://archer.example.com/mcp",
           "headers": {
-            "Authorization": "Bearer YOUR_API_KEY"
+            "Authorization": "Bearer <YOUR_ARCHER_API_KEY>"
           }
         }
       }
@@ -101,7 +103,7 @@ In the **Connect an MCP client** card below, switch between the **Claude Code**,
     Pass the token via an environment variable. Add `export ARCHER_MCP_TOKEN=...` to `~/.zshrc` or `~/.bashrc` so new terminals keep working without running `codex mcp login`:
 
     ```sh
-    export ARCHER_MCP_TOKEN='YOUR_API_KEY' && codex mcp add archer --url https://archer.example.com/mcp --bearer-token-env-var ARCHER_MCP_TOKEN
+    export ARCHER_MCP_TOKEN='<YOUR_ARCHER_API_KEY>' && codex mcp add archer --url https://archer.example.com/mcp --bearer-token-env-var ARCHER_MCP_TOKEN
     ```
 
     Or add to `~/.codex/config.toml`:
@@ -109,14 +111,14 @@ In the **Connect an MCP client** card below, switch between the **Claude Code**,
     ```toml
     [mcp_servers.archer]
     url = "https://archer.example.com/mcp"
-    http_headers = { Authorization = "Bearer YOUR_API_KEY" }
+    http_headers = { Authorization = "Bearer <YOUR_ARCHER_API_KEY>" }
     ```
 
 ### Connect via CLI (stdio) for Headless or SSH Environments
 
-Use stdio mode only in headless servers, SSH terminals, or setups that need custom local CLI flags:
+Use stdio mode only in headless servers, SSH terminals, or setups that need custom local CLI flags. At the top of the **CLI (stdio)** tab, choose **Target workspace** and customize **CLI command / path** (default `archer`) to generate ready-to-copy commands:
 
-1. Sign in to the target Archer server. If you do not use the `default` workspace, add `--workspace <workspace-name>`:
+1. Sign in to the target Archer server (when using a workspace other than `default`, the command adds `--workspace <workspace-name>`):
 
 ```sh
 archer auth login https://archer.example.com

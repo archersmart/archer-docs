@@ -84,7 +84,7 @@ After completing a root-cause investigation or analysis in a Wiki-linked project
 
 ### Step 4: Turn Recurring Procedures into Skills
 
-Open **Skills** in the left navigation bar and click **+ Add → Build with Archer**, or upload a `.zip` / `.skill` package. Filter by **Workbench**, **Scope**, **Source**, **Status**, and **Category**, and use the **Workspace usage** switch to control team availability. If other tools on the same machine store shared skills in `~/.agents/skills`, Archer discovers and hot-reloads them automatically.
+Open **Plugins** in the left navigation bar, switch to the **Skills** tab, and click **+ Add → Build with Archer**, or upload a `.zip` / `.skill` package. Filter by **Workbench**, **Scope**, **Source**, **Status**, and **Category**, and use the **Workspace usage** switch to control team availability. If other tools on the same machine store shared skills in `~/.agents/skills`, Archer discovers and hot-reloads them automatically.
 
 ![Skills catalog and multi-facet filters](../assets/user-guide/basics/skills-catalog.png)
 

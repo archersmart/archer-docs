@@ -7,9 +7,8 @@ LANG ?= zh
 ALL_VERSIONS ?= 0
 SITE_DIR ?= site
 BUILD_DIR ?= .build
-PYTHON ?= python3
-OXIPNG ?= oxipng
-PNG_MIN_BYTES ?= 1000000
+PNG_MIN_BYTES ?= 30000
+FILES ?=
 
 .PHONY: help install serve serve-all build check-pairing images-check images-fix clean
 
@@ -17,8 +16,9 @@ help: ## Show available commands
 	@awk 'BEGIN { FS = ":.*## "; printf "Usage: make <target>\n\n" } \
 	/^[a-zA-Z0-9_-]+:.*## / { printf "  %-14s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
 
-install: ## Install the locked dependencies with uv
+install: ## Install locked dependencies with uv and register lefthook git hooks
 	$(UV) sync --locked
+	@if command -v lefthook >/dev/null 2>&1; then lefthook install; fi
 
 serve: ## Start live preview for one locale (LANG=zh|en, HOST, PORT)
 	$(UV) run --locked python scripts/build-site.py serve --lang "$(LANG)" --host "$(HOST)" --port "$(PORT)"
@@ -32,11 +32,11 @@ check-pairing: ## Verify zh/en page, anchor, and navigation parity
 build: ## Build bilingual versioned site (set ALL_VERSIONS=1 to include archived refs)
 	$(UV) run --locked python scripts/build-site.py build $(if $(filter 1 true,$(ALL_VERSIONS)),--all-versions,)
 
-images-check: ## Check large PNGs for lossless savings without changing files
-	$(PYTHON) scripts/optimize-screenshots.py check --oxipng "$(OXIPNG)" --min-bytes "$(PNG_MIN_BYTES)"
+images-check: ## Check PNG screenshots (>30 KB) for compression savings without changing files
+	$(UV) run --locked python scripts/optimize-screenshots.py check --min-bytes "$(PNG_MIN_BYTES)" $(FILES)
 
-images-fix: ## Losslessly optimize large PNGs in place
-	$(PYTHON) scripts/optimize-screenshots.py fix --oxipng "$(OXIPNG)" --min-bytes "$(PNG_MIN_BYTES)"
+images-fix: ## Optimize PNG screenshots (>30 KB) in place (idempotent 256-color Pillow PNG)
+	$(UV) run --locked python scripts/optimize-screenshots.py fix --min-bytes "$(PNG_MIN_BYTES)" $(FILES)
 
 clean: ## Remove generated site and staging directories
 	rm -rf $(SITE_DIR) $(BUILD_DIR)

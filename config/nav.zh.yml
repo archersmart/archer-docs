@@ -23,6 +23,8 @@ nav:
           - 项目与会话: user-guide/projects-and-sessions.md
           - 消息与回复: user-guide/messages-and-replies.md
           - 附件与结果: user-guide/attachments-and-results.md
+          - 生图与改图: user-guide/image-generation.md
+          - 子代理: user-guide/subagents.md
           - RSI 自进化: user-guide/rsi-self-improvement.md
           - 项目记忆: user-guide/project-memory.md
           - Skills 技能: user-guide/skills.md
@@ -36,11 +38,12 @@ nav:
           - 账户: user-guide/settings/account.md
           - 凭据: user-guide/settings/credentials.md
           - 品牌: user-guide/settings/branding.md
-          - Web 能力: user-guide/settings/web-capabilities.md
-          - 运行环境: user-guide/settings/runtime-environment.md
-          - Agent 循环: user-guide/settings/agent-loop.md
           - 智能体配置: user-guide/settings/agent-profiles.md
+          - Web 能力: user-guide/settings/web-capabilities.md
+          - 子代理: user-guide/settings/subagents.md
           - MCP 服务端: user-guide/settings/mcp-server.md
+          - Agent 循环: user-guide/settings/agent-loop.md
+          - 运行环境: user-guide/settings/runtime-environment.md
           - 关于: user-guide/settings/about.md
       - 数据与语义建模:
           - 数据库接入:

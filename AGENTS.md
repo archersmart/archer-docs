@@ -14,13 +14,13 @@ This repository contains the bilingual (Simplified Chinese and English) product 
 ## Common Commands
 
 ```sh
-make install        # Install locked dependencies
+make install        # Install locked dependencies and register lefthook git hooks
 make serve          # Preview Chinese locally at http://127.0.0.1:8001 (use LANG=en for English)
 make serve-all      # Build and preview full multi-language/versioned site locally
 make check-pairing  # Verify zh/en file, explicit anchor, and navigation parity
 make build          # Run pairing check, strict zh & en builds, and image integrity check
-make images-check   # Check large PNG screenshots (>1 MB) for lossless savings
-make images-fix     # Losslessly optimize large PNG screenshots in place
+make images-check   # Check PNG screenshots (>30 KB) for compression savings
+make images-fix     # Optimize PNG screenshots (>30 KB) in place (idempotent Pillow PNG)
 ```
 
 ## Documentation Workflows

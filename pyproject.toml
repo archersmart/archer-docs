@@ -4,6 +4,7 @@ version = "0.1.0"
 description = "Build tooling for the Archer user documentation"
 requires-python = ">=3.11"
 dependencies = [
+    "pillow>=13.0.0",
     "zensical==0.1.5",
 ]
 

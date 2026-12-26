@@ -1,16 +1,3 @@
-<div class="archer-hero" markdown="1">
-![Archer](assets/archer-icon.png){ .archer-hero__logo .off-glb }
-
-<div class="archer-hero__brand">Archer</div>
-<p class="archer-hero__slogan">面向制造企业的工业 AI 平台——让工厂与设备像自动驾驶一样运行</p>
-
-<div class="archer-hero__actions" markdown="1">
-[快速入门](quickstart.md){ .archer-btn .archer-btn--primary }
-[本地安装](installation/desktop.md){ .archer-btn .archer-btn--secondary }
-[使用 Docker 安装](installation/docker.md){ .archer-btn .archer-btn--secondary }
-</div>
-</div>
-
 # 概览 { #overview }
 
 **Archer** 是面向制造企业的工业 AI 平台（工业 AI Harness 底座）。它只读接入既有数据库与业务接口，用**工业本体（Ontology）**统一全厂业务概念、指标口径与规则。团队还可以组合**长期记忆**、**Wiki 知识库**、**Skills 技能**与**智能体配置**实现 [RSI 自进化](user-guide/rsi-self-improvement.md)，让全厂在桌面端、网页版与消息群中基于同一份受控事实协同工作。
@@ -55,7 +42,7 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
 <div class="archer-card" markdown="1">
 <div class="archer-card__head">
   <span class="archer-card__icon archer-card__icon--rose" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.5 4.5 5.6v5.7c0 4.9 3.2 8.7 7.5 10.2 4.3-1.5 7.5-5.3 7.5-10.2V5.6L12 2.5Z" fill="currentColor" fill-opacity="0.12"/><rect x="8.8" y="11.2" width="6.4" height="5" rx="1.2" fill="currentColor" fill-opacity="0.16"/><path d="M10.1 11.2V9.6a1.9 1.9 0 0 1 3.8 0v1.6"/><circle cx="12" cy="13.7" r="0.7" fill="currentColor" stroke="none"/></svg>
   </span>
   <span class="archer-card__title">主权 AI 与企业治理</span>
 </div>
@@ -67,7 +54,7 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
 <div class="archer-card" markdown="1">
 <div class="archer-card__head">
   <span class="archer-card__icon" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3h7.8L18.5 7.2v4.3A5.2 5.2 0 0 0 12 19.8H6.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z" fill="currentColor" fill-opacity="0.12" stroke="none"/><path d="M11.2 19.8H6.5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7.8L18.5 7.2v3.6"/><path d="M14 3v4.5h4.5"/><circle cx="8" cy="10.2" r="0.85" fill="currentColor" stroke="none"/><path d="M10.2 10.2h4.6"/><circle cx="8" cy="13.8" r="0.85" fill="currentColor" stroke="none"/><path d="M10.2 13.8h1.3"/><circle cx="16.5" cy="16.5" r="4.2" fill="currentColor" fill-opacity="0.16"/><path d="m14.7 16.6 1.25 1.25 2.45-2.55"/></svg>
   </span>
   <span class="archer-card__title">数据安全与执行可溯源</span>
 </div>
@@ -79,7 +66,7 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
 <div class="archer-card" markdown="1">
 <div class="archer-card__head">
   <span class="archer-card__icon archer-card__icon--purple" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polygon points="12,8.4 15.5,10.4 15.5,14.4 12,16.4 8.5,14.4 8.5,10.4" fill="currentColor" fill-opacity="0.16"/><circle cx="12" cy="12.4" r="1.25" fill="currentColor" stroke="none"/><circle cx="12" cy="3.8" r="1.8" fill="currentColor" fill-opacity="0.14"/><path d="M12 5.6v2.8"/><circle cx="4.8" cy="17.6" r="1.8" fill="currentColor" fill-opacity="0.14"/><path d="M6.2 16.4 8.5 14.4"/><circle cx="19.2" cy="17.6" r="1.8" fill="currentColor" fill-opacity="0.14"/><path d="M17.8 16.4 15.5 14.4"/></svg>
   </span>
   <span class="archer-card__title">工业本体统一口径</span>
 </div>
@@ -91,7 +78,7 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
 <div class="archer-card" markdown="1">
 <div class="archer-card__head">
   <span class="archer-card__icon archer-card__icon--green" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="7.6" fill="currentColor" fill-opacity="0.08" stroke="none"/><path d="M4.5 11.2A7.6 7.6 0 0 1 18.5 7.6"/><path d="M18.5 4v3.6h-3.6"/><path d="M19.5 12.8A7.6 7.6 0 0 1 5.5 16.4"/><path d="M5.5 20v-3.6h3.6"/><path d="M12 8.4 12.95 11.05 15.6 12 12.95 12.95 12 15.6 11.05 12.95 8.4 12 11.05 11.05 12 8.4Z" fill="currentColor" fill-opacity="0.22" stroke-width="1.45"/></svg>
   </span>
   <span class="archer-card__title">RSI 递归自进化</span>
 </div>
@@ -103,7 +90,7 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
 <div class="archer-card" markdown="1">
 <div class="archer-card__head">
   <span class="archer-card__icon archer-card__icon--amber" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="2"/><rect x="9" y="9" width="6" height="6"/><path d="M9 1v3"/><path d="M15 1v3"/><path d="M9 20v3"/><path d="M15 20v3"/><path d="M20 9h3"/><path d="M20 14h3"/><path d="M1 9h3"/><path d="M1 14h3"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="4.8" cy="12" r="2.1" fill="currentColor" fill-opacity="0.20"/><path d="M6.9 11.2C10.5 11.2 10.8 5.5 14.4 5.5h2.9"/><circle cx="19.2" cy="5.5" r="1.9" fill="currentColor" fill-opacity="0.14"/><path d="M6.9 12h10.4"/><circle cx="19.2" cy="12" r="1.9" fill="currentColor" fill-opacity="0.26"/><path d="M6.9 12.8C10.5 12.8 10.8 18.5 14.4 18.5h2.9"/><circle cx="19.2" cy="18.5" r="1.9" fill="currentColor" fill-opacity="0.14"/></svg>
   </span>
   <span class="archer-card__title">模型中立与按需切换</span>
 </div>
@@ -115,7 +102,7 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
 <div class="archer-card" markdown="1">
 <div class="archer-card__head">
   <span class="archer-card__icon archer-card__icon--cyan" aria-hidden="true">
-    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M6.3 4h11.4A2.3 2.3 0 0 1 20 6.3v4.4a5.2 5.2 0 0 0-8.1 6.3H7.6L4 19.8V6.3A2.3 2.3 0 0 1 6.3 4Z" fill="currentColor" fill-opacity="0.12" stroke="none"/><path d="M11.3 17H7.6L4 19.8V6.3A2.3 2.3 0 0 1 6.3 4h11.4A2.3 2.3 0 0 1 20 6.3v4.4"/><path d="M8 8.5h7.2"/><path d="M8 12h3.6"/><circle cx="16.6" cy="16.4" r="4.2" fill="currentColor" fill-opacity="0.16"/><path d="M16.6 14.4v2.1l1.5 1"/></svg>
   </span>
   <span class="archer-card__title">消息群协同与定时推送</span>
 </div>
@@ -173,7 +160,7 @@ Archer 采用三层解耦架构。底座先对齐企业事实与业务口径，�
 
 ## 行业工作台 { #workbenches }
 
-在通用项目工作台之外，Archer 内置 6 个制造行业工作台。各工作台共享底层的数据接入、工业本体与 Wiki 知识库。管理员按工作区与角色按需分配，避免重复建设信息孤岛：
+在通用项目工作台之外，Archer 内置 5 个制造行业工作台。各工作台共享底层的数据接入、工业本体与 Wiki 知识库。管理员按工作区与角色按需分配，避免重复建设信息孤岛：
 
 <div class="archer-workbench-grid" markdown="1">
 <div class="archer-workbench-tile">
@@ -195,10 +182,6 @@ Archer 采用三层解耦架构。底座先对齐企业事实与业务口径，�
 <div class="archer-workbench-tile">
   <div class="archer-workbench-tile__title">设备管理</div>
   <p class="archer-workbench-tile__desc">关联设备台账、运行记录与运维手册，辅助故障溯源与班次巡检协同。</p>
-</div>
-<div class="archer-workbench-tile">
-  <div class="archer-workbench-tile__title">预测模型</div>
-  <p class="archer-workbench-tile__desc">接入专用预测模型能力，在统一业务数据口径下开展趋势与需求预测。</p>
 </div>
 </div>
 

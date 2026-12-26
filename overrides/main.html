@@ -2,6 +2,8 @@
 
 {% block extrahead %}
   {{ super() }}
+  <link rel="icon" href="{{ 'assets/favicon.svg' | url }}" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ 'assets/apple-touch-icon.png' | url }}">
   <meta name="archer-doc-locale" content="{{ config.theme.language | default('zh') }}">
   <meta name="archer-doc-version" content="{{ config.extra.archer_version | default('v0.1') }}">
 {% endblock %}

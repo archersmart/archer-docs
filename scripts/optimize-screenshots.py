@@ -1,70 +1,161 @@
 #!/usr/bin/env python3
-"""Check or losslessly optimize large PNG screenshots under docs/assets."""
+"""Check or optimize PNG screenshots under docs/assets with Pillow.
+
+Compresses truecolor screenshots (> --min-bytes, default 30 KB) using
+visually lossless 256-color Median-Cut palette quantization plus level-9 zlib
+optimization. Already palette-indexed PNGs (mode "P") are skipped so repeated
+runs and pre-commit hooks remain idempotent without quality degradation.
+Transparent RGBA assets keep lossless PNG optimization only.
+"""
+
+from __future__ import annotations
 
 import argparse
+import io
 import os
 from pathlib import Path
 import shutil
-import subprocess
 import tempfile
+from typing import Iterable
+
+from PIL import Image
 
 ASSETS = Path("docs/assets")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
+def iter_png_paths(inputs: list[str]) -> Iterable[Path]:
+    if inputs:
+        seen: set[Path] = set()
+        for raw in inputs:
+            p = Path(raw)
+            if p.is_symlink() or not p.is_file() or p.suffix.lower() != ".png":
+                continue
+            resolved = p.resolve()
+            if resolved in seen:
+                continue
+            seen.add(resolved)
+            yield p
+        return
+
+    for p in sorted(ASSETS.rglob("*")):
+        if p.is_symlink() or not p.is_file() or p.suffix.lower() != ".png":
+            continue
+        yield p
+
+
+def compress_png(path: Path, *, colors: int) -> bytes | None:
+    """Return optimized PNG bytes, or None if already indexed/optimal."""
+    with Image.open(path) as im:
+        im.load()
+        if im.mode == "P":
+            # Already palette-indexed: skip to keep compression strictly idempotent.
+            return None
+
+        target: Image.Image
+        if im.mode == "RGBA":
+            min_alpha, _ = im.getchannel("A").getextrema()
+            if min_alpha == 255:
+                # Fully opaque RGBA screenshot -> quantize as RGB.
+                target = im.convert("RGB").quantize(
+                    colors=colors, method=Image.Quantize.MEDIANCUT
+                )
+            else:
+                # Preserve true transparency with lossless re-compression only.
+                target = im
+        elif im.mode == "RGB":
+            target = im.quantize(colors=colors, method=Image.Quantize.MEDIANCUT)
+        else:
+            target = im.convert("RGB").quantize(
+                colors=colors, method=Image.Quantize.MEDIANCUT
+            )
+
+        buf = io.BytesIO()
+        target.save(buf, format="PNG", optimize=True, compress_level=9)
+        return buf.getvalue()
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("check", "fix"))
-    parser.add_argument("--oxipng", default="oxipng")
-    parser.add_argument("--min-bytes", type=int, default=1_000_000)
+    parser.add_argument(
+        "paths",
+        nargs="*",
+        help="Optional PNG file paths to inspect (defaults to all PNGs under docs/assets)",
+    )
+    parser.add_argument(
+        "--min-bytes",
+        type=int,
+        default=30_000,
+        help="Skip PNGs smaller than or equal to this byte size (default: 30000)",
+    )
+    parser.add_argument(
+        "--min-savings-percent",
+        type=float,
+        default=10.0,
+        help="Minimum size reduction percentage required to replace/flag a file (default: 10.0)",
+    )
+    parser.add_argument(
+        "--colors",
+        type=int,
+        default=256,
+        help="Maximum palette size for Median-Cut quantization (default: 256)",
+    )
     args = parser.parse_args()
     if args.min_bytes < 0:
         parser.error("--min-bytes must be non-negative")
-    oxipng = shutil.which(args.oxipng)
-    if not oxipng:
-        parser.error("Oxipng is required; install it or set OXIPNG=/path/to/oxipng")
+    if not (2 <= args.colors <= 256):
+        parser.error("--colors must be between 2 and 256")
 
     checked = savings = improvements = errors = 0
-    for path in sorted(ASSETS.rglob("*")):
-        if path.is_symlink() or not path.is_file() or path.suffix.lower() != ".png":
-            continue
+    for path in iter_png_paths(args.paths):
         original = path.stat().st_size
         if original <= args.min_bytes:
             continue
-        with path.open("rb") as image:
-            if image.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
+        with path.open("rb") as fh:
+            if fh.read(len(PNG_SIGNATURE)) != PNG_SIGNATURE:
                 print(f"Skipping non-PNG file: {path}")
                 continue
 
         checked += 1
-        # Keep fixes on the original filesystem so replacement is atomic.
-        directory = path.parent if args.mode == "fix" else None
-        with tempfile.TemporaryDirectory(dir=directory) as temp:
-            output = Path(temp) / "optimized.png"
-            result = subprocess.run(
-                [oxipng, "-o", "4", "--out", str(output), str(path)],
-                check=False,
-                capture_output=True,
-                text=True,
-            )
-            if result.returncode or not output.is_file():
-                errors += 1
-                print(f"Could not optimize {path}: {result.stderr.strip()}")
-                continue
-            optimized = output.stat().st_size
-            if optimized >= original:
-                continue
-            if args.mode == "fix":
-                shutil.copymode(path, output)
-                os.replace(output, path)
-            improvements += 1
-            savings += original - optimized
-            print(f"{path}: {original:,} → {optimized:,} bytes")
+        try:
+            optimized_bytes = compress_png(path, colors=args.colors)
+        except Exception as exc:
+            errors += 1
+            print(f"Could not optimize {path}: {exc}")
+            continue
+
+        if optimized_bytes is None:
+            continue
+
+        optimized = len(optimized_bytes)
+        delta = original - optimized
+        pct = (delta / original) * 100.0 if original else 0.0
+        if delta <= 0 or pct < args.min_savings_percent:
+            continue
+
+        if args.mode == "fix":
+            fd, tmp_name = tempfile.mkstemp(prefix=".opt-", suffix=".png", dir=path.parent)
+            tmp_path = Path(tmp_name)
+            try:
+                with os.fdopen(fd, "wb") as out:
+                    out.write(optimized_bytes)
+                shutil.copymode(path, tmp_path)
+                os.replace(tmp_path, path)
+            except Exception:
+                tmp_path.unlink(missing_ok=True)
+                raise
+
+        improvements += 1
+        savings += delta
+        print(f"{path}: {original:,} → {optimized:,} bytes (-{pct:.1f}%)")
 
     verb = "Potential savings" if args.mode == "check" else "Saved"
-    print(f"Checked {checked} PNG(s). {verb}: {savings:,} bytes across {improvements} file(s).")
+    print(
+        f"Checked {checked} PNG(s). {verb}: {savings:,} bytes across {improvements} file(s)."
+    )
     if args.mode == "check" and improvements:
-        print("Run make images-fix and commit the optimized screenshots.")
+        print("Run `make images-fix` (or enable lefthook) and commit the compressed screenshots.")
     return int(bool(errors or (args.mode == "check" and improvements)))
 
 

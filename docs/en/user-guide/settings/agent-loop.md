@@ -7,7 +7,7 @@ Open **Settings → Agent loop** to configure execution stability and tool concu
 ## Permissions and When Changes Apply { #scope }
 
 - **Edit permission**: Only **platform administrators** can edit these parameters. Standard members can view the current values only.
-- **When changes apply**: Saved settings apply **only to new runs**. They do not interrupt or change sessions that are already running.
+- **Auto-save and timing**: Changes save automatically (no Save button) and apply **only to new runs**. They do not interrupt or change sessions that are already running.
 
 ## Parameters { #options }
 
@@ -19,5 +19,5 @@ Open **Settings → Agent loop** to configure execution stability and tool concu
 ## Edit Settings { #edit }
 
 1. Open **Settings → Agent loop**.
-2. Enter whole numbers within the allowed ranges for **Model server error retries** or **Parallel tool calls**.
-3. Save your changes. Configuration is complete when "Saved. Applies to new runs." appears.
+2. Enter whole numbers within the allowed ranges for **Model server error retries** or **Parallel tool calls**. Changes auto-save after a short pause, on blur, or when you press `Enter`.
+3. Configuration is complete when "Saved. Applies to new runs." appears. Click **Retry** if saving fails.

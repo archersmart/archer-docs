@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1254 1254">
+<title>ArcherStack</title>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#1ab9fa"/><stop offset=".52" stop-color="#1071ff"/><stop offset="1" stop-color="#1025ef"/></linearGradient></defs>
+<g transform="translate(627 627) scale(1) translate(-627 -627)">
+<rect width="1254" height="1254" rx="350" fill="url(#g)"/>
+<g transform="translate(627 627) scale(1.36) translate(-627 -638)">
+<path d="M607 377 Q627 366 647 377 L863 495 Q901 515 863 535 L647 654 Q627 665 607 654 L391 535 Q353 515 391 495 Z M383 657 L627 790 L871 657 M383 780 L627 913 L871 780" stroke="#fff" stroke-width="64" stroke-linejoin="round" stroke-linecap="round" fill="none"/>
+<path d="M617 455 Q627 442 637 455 L705 539 Q715 558 694 552 L640 535 Q627 531 614 535 L560 552 Q539 558 549 539 Z" fill="#fff"/></g>
+</g></svg>

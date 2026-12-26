@@ -2,7 +2,7 @@
 
 Open **Settings → Web capabilities** to configure **browser actions** and **web retrieval** in Archer. When authorized, agents can open web pages, interact with browsers, search public information, and read page text.
 
-The page has two tabs at the top: **Browser** and **Retrieval**. Changing browser or retrieval settings usually requires **platform administrator** permission. Saved changes apply only to new runs.
+The page has two tabs at the top: **Browser** and **Retrieval**. Changing browser or retrieval settings requires **platform administrator** permission. Both tabs **auto-save** changes (no Save button; click **Retry** if saving fails), and changes apply only to new runs.
 
 ## Browser { #browser }
 
@@ -14,8 +14,8 @@ The **Browser** tab controls browser actions and page reading across all workspa
 
 1. Open **Settings → Web capabilities → Browser**.
 2. Turn on **Enable browser access**. When this master toggle is off, browser-dependent actions and page reading are unavailable.
-3. Enable one or both browser providers for your scenario, then click **Save**:
-    - **Agent Browser**: Runs a separate Chromium browser managed by Archer. Use it for automated browsing and scraping when you do not need signed-in sessions. Under **Details**, you can toggle **Headed mode (show browser window)**. This option is experimental, and headless mode is the only verified mode on Windows.
+3. Enable one or both browser providers for your scenario (each toggle saves automatically and applies to new runs):
+    - **Agent Browser**: Runs a separate Chromium browser managed by Archer. Use it for automated browsing and scraping when you do not need signed-in sessions. Expand **Details** to toggle **Headed mode (show browser window)** (marked **Experimental**; headless mode is the only verified mode on Windows).
     - **Kimi WebBridge**: Connects to your local Chrome or Edge browser and reuses signed-in sessions.
 4. Click **Refresh status** and confirm the provider shows `Available`. Expand **Details** to view the detected version, last checked time, and probe details. **Browser activity** at the bottom shows tasks currently using a browser.
 
@@ -23,7 +23,7 @@ The **Browser** tab controls browser actions and page reading across all workspa
 
 Installing the browser extension alone is not enough. Complete these four steps to pair Kimi WebBridge:
 
-1. In the **Kimi WebBridge** card, open **Install and pairing guide** and install the Kimi WebBridge browser extension in Chrome or Edge.
+1. Expand **Details** on the **Kimi WebBridge** row, open **Install and pairing guide**, and install the Kimi WebBridge browser extension in Chrome or Edge.
 2. Run the command from the guide in your local terminal (macOS / Linux or Windows PowerShell) to start the local WebBridge service.
 3. Open Chrome or Edge and follow the extension popup to complete pairing.
 4. Return to Archer and click **Refresh status**. You can use Kimi WebBridge once its status becomes `Available`.
@@ -38,7 +38,7 @@ Installing the browser extension alone is not enough. Complete these four steps 
 
 ## Retrieval { #retrieval }
 
-The **Retrieval** tab configures platform-wide web search and public page reading providers.
+On the **Retrieval** tab, **Enable web search** at the top applies across the entire platform, while the **Workspace · `<name>`** section below configures web search and public page reading providers for the active workspace.
 
 ![Web capabilities Retrieval settings page](../../assets/user-guide/settings/web-capabilities-retrieval.png)
 
@@ -46,15 +46,15 @@ The **Retrieval** tab configures platform-wide web search and public page readin
 
 1. Open **Settings → Web capabilities → Retrieval**.
 2. Turn on **Enable web search** (applies across the platform).
-3. Choose a **Search provider**:
-    - **Bing HTML (Built-in)**: Uses built-in Bing web search, including time-sensitive queries, with no extra API key.
+3. Under the workspace card, choose a **Search provider**:
+    - **Bing HTML**: Uses built-in Bing web search, including time-sensitive queries, with no extra API key.
     - **DeepSeek Search API**: Sends search queries to DeepSeek's official search API. Usage may incur charges.
 4. Choose a **Public page reader**:
-    - **Direct public fetch**: Reads public HTML directly. Use browser capabilities for pages that require sign-in or complex JavaScript rendering.
+    - **Direct public fetch**: Reads public HTML directly through Archer's configured network policy, automatically retries transient fetch errors, validates redirects, and extracts article text from structured metadata. Use browser capabilities for pages that require sign-in or complex JavaScript rendering.
     - **DeepSeek Fetch API**: Sends public URLs to DeepSeek through Archer's network policy. Usage may incur charges.
-5. Set **Max results per search** to a whole number from `1` to `50`, or click **Use default**.
-6. If you selected **DeepSeek Search API** or **DeepSeek Fetch API**, choose a provider under **DeepSeek API key from Models** with an official DeepSeek API key. If none exists yet, click **Open Models** to add one (see [Model Configuration](../models.md)).
-7. Click **Save**.
+5. Set **Max results per search** to a whole number from `1` to `50` (default `10`), or click **Use default**.
+6. If you selected **DeepSeek Search API** or **DeepSeek Fetch API**, choose a provider under **DeepSeek API key from Models** with an official DeepSeek API key. Auto-save waits until a key is chosen ("Choose an API key to save automatically."). If none exists yet, click **Open Models** to add one; Archer preserves your Retrieval draft and refreshes key status when you return (see [Model Configuration](../models.md)).
+7. Changes save automatically ("Changes save automatically and apply to new searches and page reads.").
 
 !!! note
-    When page reading depends on browser access and **Enable browser access** is off on the **Browser** tab, new runs cannot read those pages. Click **Open Browser settings** in the notice to turn it on.
+    Page reading requires Browser access. When **Enable browser access** is off on the **Browser** tab, new runs cannot read pages; click **Open Browser settings** in the notice to turn it on.

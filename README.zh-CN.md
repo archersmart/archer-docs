@@ -38,14 +38,14 @@
 ### 常用命令
 
 ```sh
-make install        # 使用 uv 安装锁定依赖
+make install        # 使用 uv 安装锁定依赖并注册 lefthook Git 钩子
 make serve          # 在 http://127.0.0.1:8001/ 启动中文实时预览
 make serve LANG=en  # 在 http://127.0.0.1:8001/ 启动英文实时预览
 make serve-all      # 构建并在本地预览完整多语言/多版本站点（验证自动语言跳转与切换器）
 make check-pairing  # 校验中英文页面、显式锚点与导航一一对应
 make build          # 执行配对校验、中英文严格构建与图片完整性校验（输出到 site/）
-make images-check   # 只读检查大于 1 MB 的 PNG 是否可无损压缩
-make images-fix     # 原地无损压缩大于 1 MB 的 PNG
+make images-check   # 只读检查大于 30 KB 的 PNG 截图是否可压缩
+make images-fix     # 原地压缩大于 30 KB 的 PNG 截图（幂等 256 色 Pillow PNG）
 make clean          # 清理生成的 site/ 与 .build/ 目录
 ```
 
@@ -82,20 +82,17 @@ make clean          # 清理生成的 site/ 与 .build/ 目录
 
 ### 检查和压缩截图
 
-安装 [Oxipng 10.2.1](https://github.com/oxipng/oxipng/releases/tag/v10.2.1) 并加入 `PATH`：
+截图压缩通过 `uv.lock` 锁定的 Pillow 完成（无需额外安装外部二进制工具）。配置 [`lefthook.yml`](lefthook.yml) 后，每次 `git commit` 会自动压缩暂存区中大于 30 KB 的真彩 PNG 并重新暂存，CI 也会对 PR 变更图片做增量门禁校验：
 
 ```sh
-make images-check   # 只读检查；可继续无损缩小的图片会让检查失败
-make images-fix     # 仅替换确实缩小的 PNG
+make install        # 安装锁定依赖并注册 lefthook 钩子
+make images-check   # 只读检查；存在未压缩的大截图（>30 KB）时检查失败
+make images-fix     # 原地压缩 PNG（幂等 256 色 Median-Cut PNG）
 ```
 
-默认仅扫描 `docs/assets/` 下大于 1,000,000 字节的真 PNG，不改变尺寸或路径。每个克隆启用一次 Git Hook 即可：
-
-```sh
-git config --local core.hooksPath .githooks
-```
+已是索引色的 PNG 以及小于等于 30 KB 的小图标会自动跳过，重复提交不会二次掉质。
 
 ## CI/CD 与发布
 
-- **构建检查**（[`.github/workflows/pr-check.yml`](.github/workflows/pr-check.yml)）：在非草稿 Pull Request 及推送到 `main` 时运行 `make build`（包含配对校验、中英文严格构建与图片校验）。
+- **构建检查**（[`.github/workflows/pr-check.yml`](.github/workflows/pr-check.yml)）：在非草稿 Pull Request 上增量检查本次变更的 PNG 截图是否已压缩，并在非草稿 PR 及推送到 `main` 时运行 `make build`（包含配对校验、中英文严格构建与图片校验）。
 - **线上发布**（[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)）：合并到 `main`（或在 `main` 上手动触发 `workflow_dispatch`）时运行 `ALL_VERSIONS=1 make build`，通过 GCP Workload Identity Federation（OIDC）自动部署 `site/` 到 **Firebase Hosting**（`archersmart-user-docs`），发布至 [https://docs.archersmart.ai/](https://docs.archersmart.ai/)。

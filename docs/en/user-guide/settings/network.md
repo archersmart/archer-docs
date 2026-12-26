@@ -6,10 +6,13 @@ Open **Settings → Network** to configure proxy connections, bypass rules, and 
 
 ## Scope and Permissions { #scope }
 
-Network settings use two scopes depending on how Archer runs:
+Only **platform administrators** (`admin`) and **owners** (`owner`) see and manage **Network** in the Settings sidebar. Standard members do not see this entry.
 
-- **Desktop proxy (Local network)**: Applies to the desktop app and its embedded service on this computer. It does not change remote server proxy settings. You can edit it directly in local mode.
-- **Server proxy (Server network)**: Applies to outbound requests from the connected Archer server. The proxy URL must be reachable from that server's network. Only **platform administrators** and **owners** can edit, test, or refresh server network settings.
+The form shown depends on how Archer runs:
+
+- **Local desktop app (Desktop proxy)**: Displays **Proxy settings**, which apply to the desktop app and its embedded service on this computer without affecting remote server proxy settings.
+- **Team web app or desktop connected to a remote server (Server proxy)**: Displays **Server proxy** only, which applies to outbound requests from the connected Archer server (the proxy URL must be reachable from that server's network). If a web browser connects to a local server managed by the desktop app, the page displays "This server is managed by the desktop. Configure it locally." with no form.
+- **Local desktop app connected to a server-managed backend**: Displays **Server proxy** together with a collapsible **Desktop proxy** section.
 
 !!! note
     Proxy and connection mode settings have fixed exceptions. Wiki web fetches and passwordless private models use restricted direct connections. Tool subprocess environments stay unchanged. PAC and WPAD automatic proxy scripts are unsupported.
@@ -18,26 +21,24 @@ Network settings use two scopes depending on how Archer runs:
 
 1. Open **Settings → Network**.
 2. Under **Connection mode**, select one of three modes:
-    - **System**: Uses proxy settings from the operating system or environment variables. Click **Refresh system proxy** to reload the latest system settings.
+    - **System** (default): Uses proxy settings from the operating system or environment variables. Click **Refresh system proxy** to reload the latest system settings.
     - **Direct**: Connects all managed requests directly without a proxy.
     - **Custom proxy**: Specifies a manual proxy URL and optional settings:
-        - **Proxy URL**: Enter the full address with scheme and port, such as `http://proxy.example.internal:8080`.
-        - **Bypass rules (one per line)**: Enter domain suffixes or CIDR blocks that skip the proxy, such as `.example.com` or `10.0.0.0/8`.
-        - **Also use proxy for remote MCP**: Toggle as needed. When off, remote MCP requests connect directly and other requests stay unchanged.
-        - **Proxy authentication (optional)**: If your proxy requires authentication, enter **Username** and **Password** (up to 255 characters each). Archer never shows the saved password again. Click **Clear saved credentials** to remove saved credentials.
-3. Click **Save**.
-
-After you save, the page shows **Saved version**, **Effective version**, and **Apply status** (`Active`, `Pending`, or `Could not apply`). It also shows the status for each managed component (`Desktop network`, `Embedded service`, and `Backend services`).
+        - **Proxy URL**: Enter the full address with scheme and port (`http`, `https`, `socks5`, or `socks5h`; port `1–65535`, such as `http://127.0.0.1:7890`). Do not embed a username or password in the URL.
+        - **Bypass rules (one per line)**: Enter `*`, domain suffixes, IPs, or CIDR blocks that skip the proxy, such as `.example.com` or `10.0.0.0/8`.
+        - **Proxy authentication (optional)**: If your proxy requires authentication, enter both **Username** and **Password** (each up to 255 characters; leave both blank if unused). After saving, Archer notes "Credentials are saved; the password is never displayed." Check **Clear saved credentials** and save to remove them.
+3. Adjust **Also use proxy for remote MCP** as needed (on by default; applies to **System** and **Custom proxy** modes and is disabled in **Direct** mode). When off, remote MCP requests connect directly while other requests remain unchanged.
+4. Click **Save**. Archer shows "Settings saved. Check the connection status." and **automatically runs a connection test**.
 
 ## Test Connection and Advanced Diagnostics { #diagnostics }
 
-1. Click **Test connection** after saving your settings. Click **Cancel test** at any time to stop the check.
-2. Check the **Test result** card to confirm whether the test passed. Review **Execution location** (`This device` or `Server`), **Route** (`Proxy connection`, `Direct`, or `Proxy bypass`), **Source**, and **Duration (ms)**.
-3. If the test fails, expand **Advanced diagnostics** to inspect **Failure stage** (`Address resolution`, `Proxy authentication`, `Proxy tunnel`, `TLS handshake`, `Proxy connection`, `Target response`, or `Connection timeout`), **HTTP status**, and **Message**.
+- **Test unsaved drafts anytime**: Click **Test connection** to validate the current form draft even before saving (click **Cancel test** at any time to stop; editing any field cancels an active test).
+- **Review the test result card**: Once the test completes, the result card displays pass/fail status, duration (`ms`), **Execution location** (`This device` or `Server`), **Route** (`Proxy connection`, `Direct`, or `Proxy bypass`), and **Source**, along with **Tested provider**, **HTTP status**, **Failure stage** (`Address resolution`, `Cancelled`, `Connection timeout`, `Proxy authentication`, `Proxy tunnel`, `TLS handshake`, `Proxy connection`, or `Target response`), and the error message when applicable.
+- **Inspect policy status and Advanced diagnostics**: The policy status row below the form shows `Active`, `Pending`, or `Could not apply`. Expand **Advanced diagnostics** to inspect **Effective route sources**, **Saved version**, **Effective version**, **Pending components**, **Applied components** (`Desktop network`, `Embedded service`, `Embedded service policy`, `Backend services`, `Managed services`), and fixed exceptions.
 
 ## Common Issues and Recovery { #troubleshooting }
 
 - **Local network settings file cannot be read**: Archer blocks network requests by default to prevent policy bypass. Click **Preserve file and use direct connection** to restore direct access without deleting the file.
 - **Saved proxy credentials cannot be read**: Click **Clear credentials and use direct connection**, or enter the proxy username and password again and save.
 - **Concurrent edit conflict**: If someone else updated settings while you edited, Archer keeps your local draft. Click **Reload** to fetch the latest settings before saving.
-- **PAC or WPAD warning**: When the system uses PAC or WPAD scripts, destinations without an environment proxy or bypass rule cannot connect. Switch to **Custom proxy** and enter an explicit proxy URL, or click **Use direct connection**.
+- **PAC/WPAD or unreadable system proxy warning**: When the system uses PAC/WPAD scripts or system proxy settings cannot be read, destinations without an environment proxy or bypass rule cannot connect. Switch to **Custom proxy** and enter an explicit proxy URL, or click **Use direct connection**.

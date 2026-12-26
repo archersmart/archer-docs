@@ -47,7 +47,10 @@ Hover over a project name, click `...`, and select an action:
 | Default agent profile | Choose a default [Agent profile](settings/agent-profiles.md) for new sessions in this project, or follow the global default. |
 | Archive project | Remove the project from the active sidebar list while keeping its files and session history. Restore it later from [Recovery](archive-and-recovery.md). |
 
-Next to the **Projects** heading, use the search button to filter projects and sessions by name. Click **View options** to change sorting and grouping.
+Next to the **Projects** heading, use the search button to filter projects and sessions by name. Click **View options** to change sorting and grouping. Even when projects are sorted by name, sessions inside each project remain ordered by most recent activity, and up to `5` pinned projects stay visible before collapsing. On the home screen, the project and Agent profile pickers also support keyword search.
+
+!!! note "Messaging channel failure alerts"
+    If a messaging channel bot in the current workspace fails to connect, a red alert icon appears at the bottom of the left sidebar. Click it to jump straight to that channel's settings.
 
 ## Manage Sessions
 
