@@ -53,7 +53,7 @@
     docker compose exec archer docker-entrypoint.sh agentd bootstrap-password
     ```
 
-    5. 在浏览器中打开团队的 HTTPS 地址（内置网关默认使用 `https://localhost/`），填写 `admin` 与初始密码点击「登录」，并按提示设置至少 8 位的新密码。
+    5. 在浏览器中打开部署时配置的 Archer 地址。若启用了内置 HTTPS 网关，本机地址通常是 `https://localhost/`。用 `admin` 和初始密码登录，按提示设置至少 8 个字符的新密码。
 
     ![登录 Archer](assets/user-guide/login/login-page.png)
 

@@ -53,7 +53,7 @@ Choose one method below to start Archer:
     docker compose exec archer docker-entrypoint.sh agentd bootstrap-password
     ```
 
-    5. Open the team HTTPS address in your browser (the bundled gateway defaults to `https://localhost/`), enter `admin` and the initial password, and click **Sign in**. Set a new password of at least 8 characters when prompted.
+    5. Open the Archer address you configured during deployment. With the bundled HTTPS gateway, the local address defaults to `https://localhost/`. Sign in with `admin` and the initial password. Set a new password of at least 8 characters when prompted.
 
     ![Sign in to Archer](assets/user-guide/login/login-page.png)
 

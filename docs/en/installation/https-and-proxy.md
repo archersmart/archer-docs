@@ -161,5 +161,7 @@ The gateway passes encrypted traffic straight through to Caddy port `443` on the
 
 Open the new `https://` URL in a browser, **sign in, and send a test message**.
 
+To enable Feishu or GitHub, open **Users & auth → Sign-in methods**. Follow the [sign-in guide](../user-guide/access/sign-in-methods.md) to configure and verify employee access.
+
 - If sign-in succeeds and the reply streams smoothly word by word, the setup is complete.
 - If the page loads but **Sign in** returns `403`, check that `ARCHERSMART_TRUSTED_HTTP_HOSTS` in `.env` includes the exact URL and port, and verify that your reverse proxy preserves the `Host` header with its port.
