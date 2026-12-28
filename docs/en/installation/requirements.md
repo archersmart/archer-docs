@@ -9,7 +9,7 @@ Before installing Archer, choose the deployment mode that fits your use case, th
 | Best for | Individual use on your own computer, or connecting to a hosted team server | Shared team access, 24/7 availability, centralized accounts and permissions |
 | How it runs | Download the installer on macOS, Windows, or Linux and launch directly | Deploy on a Linux server and access through a web browser |
 | Database | No separate installation needed. Data is stored locally on your machine. | Includes a bundled PostgreSQL 16 database, or connects to an existing database |
-| Sign-in | Use locally right away, or switch to a team server | Requires username and password sign-in |
+| Sign-in | Use locally right away, or switch to a team server | Password or [external sign-in](../user-guide/settings/account.md#external-sign-in), subject to platform policy |
 | Setup guide | [Desktop Installation](desktop.md) | [Docker Deployment](docker.md) |
 
 ## Desktop Requirements { #desktop-requirements }

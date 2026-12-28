@@ -1,13 +1,24 @@
 # Audit Log
 
-The audit log records administrative actions. It helps administrators see who acted, when they acted, which resource they affected, and whether the action succeeded.
+If a member loses workspace access, a platform Owner or Admin can check the audit log. Compare the time of the policy change with the time Archer denied access.
 
-## Query audit records
+## Query administrative activity { #query }
 
-1. Open **Access & permissions → Audit log**. By default, the page queries administrative records in the `admin.` category.
-2. Enter **Category** and **Actor** as needed, and set **Limit** for the number of returned records. For example, enter `admin.auth` in **Category** to query authentication actions.
-3. Click **Query**. Review **Actor**, **Action**, **Subject**, **Result**, **Raw time**, and relative **Time** in the results. Click a column header to sort by that column.
+1. Open **Users & auth → Audit log**. Archer selects **All admin activity** by default. The initial **Category** is `admin.` and **Limit** is 100.
+2. Enter the start of an action name in **Category**. For example, enter `admin.auth.policy.` to find sign-in policy events.
+3. To see one person’s actions, enter their username in **Actor**. Adjust **Limit** as needed and select **Query**.
+4. Select a column heading to sort. Check **Raw time** for the exact time. Then compare **Actor**, **Action**, **Subject** and **Result**.
 
-![Audit log query filters and results](../../assets/user-guide/access/audit-list.png)
+![Audit records showing alex applying a policy and sam later being denied access to Quality](../../assets/en/user-guide/access/audit-list.png)
 
-**Category** filters a group of actions. **Actor** is the account that ran the action. **Subject** is the affected resource. **Result** shows whether the action succeeded or failed. If no records appear, check your filters, **Limit**, and your account's viewing permissions.
+## Decide what to check next { #interpret }
+
+In the example, `alex` applied a sign-in policy at 5:43 PM. At 5:50 PM, Archer denied `sam` access to `quality`. Timing alone does not establish the cause. Check the methods the [platform sign-in policy](sign-in-methods.md#policy) allows. Ask Sam to sign in again with a linked, allowed method.
+
+| Activity | Category prefix |
+| --- | --- |
+| Previewing or applying a sign-in policy, or a denial under that policy | `admin.auth.policy.` |
+| Linking or unlinking one's own external identity | `admin.auth.identity.` |
+| Creating, updating or deleting a platform user | `admin.user.` |
+
+If a record is missing, clear **Actor**. Select **All admin activity**, increase **Limit** and run the query again. **Actor** identifies who performed the action. **Subject** may identify the affected user. Select **Wiki** to review knowledge base changes.

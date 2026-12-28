@@ -18,8 +18,8 @@ The Settings sidebar groups pages into **General**, **Account**, **Features**, a
 
 | Settings page | Purpose | Required permission |
 | --- | --- | --- |
-| [Account](account.md) | View your signed-in account and platform role. Change your password and sign out all other device sessions automatically. | Team web app or desktop remote server sign-in |
-| [Credentials](credentials.md) | View, search, filter, and revoke your own login sessions. Create and revoke personal API keys. | All signed-in users (platform-wide management: [Access & Permissions → Credentials](../access/credentials.md)) |
+| [Account](account.md) | Link an external account in the web app and view your identity and role. Change your password and sign out all other device sessions automatically. | Team web app or desktop remote server sign-in |
+| [Credentials](credentials.md) | View, search, filter, and revoke your own login sessions. Create and revoke personal API keys. | All signed-in users (platform-wide management: [Users & auth → Sessions & API keys](../access/credentials.md)) |
 | [Branding](branding.md) | Customize the product name and logo shown in the deployment. | Platform administrator (`admin` / `owner`) to edit |
 
 ### Features

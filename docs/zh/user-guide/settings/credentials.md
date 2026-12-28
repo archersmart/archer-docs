@@ -5,7 +5,7 @@
 ![凭据设置页](../../assets/user-guide/settings/credentials.png)
 
 !!! tip
-    如果你是平台管理员，需要按用户筛选并统一审计或撤销全平台成员的凭据，请使用[访问与权限 → 凭据](../access/credentials.md)。
+    如果你是平台管理员，需要按用户筛选并统一审计或撤销全平台成员的凭据，请使用[用户与认证 → 会话与 API Key](../access/credentials.md)。
 
 ## 筛选与查看凭据 { #types }
 

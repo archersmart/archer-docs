@@ -53,9 +53,11 @@
     docker compose exec archer docker-entrypoint.sh agentd bootstrap-password
     ```
 
-    5. 在浏览器中打开 `http://127.0.0.1:17888`，填写 `admin` 与初始密码点击「登录」，并按提示设置至少 8 位的新密码。
+    5. 在浏览器中打开团队的 HTTPS 地址（内置网关默认使用 `https://localhost/`），填写 `admin` 与初始密码点击「登录」，并按提示设置至少 8 位的新密码。
 
     ![登录 Archer](assets/user-guide/login/login-page.png)
+
+    平台管理员可[配置飞书或 GitHub 登录](user-guide/access/sign-in-methods.md)。成员首次使用前，请先确认[该直接登录还是先绑定已有账号](user-guide/settings/account.md#external-sign-in)。
 
     !!! note
         团队跨机访问前，请配置 [HTTPS 与反向代理](installation/https-and-proxy.md)。完整部署选项见[使用 Docker 安装](installation/docker.md)与[登录与连接服务器](installation/web.md)。
@@ -116,5 +118,5 @@ Archer 本身不包含大模型，发起对话前需要至少一个状态为「�
 ## 下一步 { #next-steps }
 
 - **跟着带附件的完整范例演练**：完成[整理交接班记录教程](tutorials/shift-handover.md)，练习上传附件并核对输出结果。
-- **配置团队协作与安全边界**：阅读[访问与权限](user-guide/access/index.md)、[会话权限与操作审批](user-guide/session-permissions.md)与[数据安全与备份恢复](installation/backup-and-recovery.md)。
+- **配置团队协作与安全边界**：阅读[用户与认证](user-guide/access/index.md)、[会话权限与操作审批](user-guide/session-permissions.md)与[数据安全与备份恢复](installation/backup-and-recovery.md)。
 - **探索高频能力**：了解[RSI 自进化](user-guide/rsi-self-improvement.md)、[项目记忆](user-guide/project-memory.md)、[Skills 技能](user-guide/skills.md)与[系统设置](user-guide/settings/index.md)。

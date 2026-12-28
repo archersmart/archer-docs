@@ -10,7 +10,7 @@ After initial deployment, the built-in administrator username is `admin`. The in
 
 ## What if I forget my password?
 
-Ask your administrator to reset your password in **Access & permissions → Users**. If the administrator password is lost, contact your deployment operator.
+Ask your administrator to reset your password in **Users & auth → Users**. If the administrator password is lost, contact your deployment operator.
 
 ## What if I cannot find a previous session?
 

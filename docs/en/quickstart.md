@@ -53,9 +53,11 @@ Choose one method below to start Archer:
     docker compose exec archer docker-entrypoint.sh agentd bootstrap-password
     ```
 
-    5. Open `http://127.0.0.1:17888` in your browser, enter `admin` and the initial password, and click **Sign in**. Set a new password of at least 8 characters when prompted.
+    5. Open the team HTTPS address in your browser (the bundled gateway defaults to `https://localhost/`), enter `admin` and the initial password, and click **Sign in**. Set a new password of at least 8 characters when prompted.
 
     ![Sign in to Archer](assets/user-guide/login/login-page.png)
+
+    Platform administrators can [set up Feishu or GitHub](user-guide/access/sign-in-methods.md). Members should [check whether to sign in directly or link an existing account](user-guide/settings/account.md#external-sign-in).
 
     !!! note
         Configure [HTTPS & Reverse Proxy](installation/https-and-proxy.md) before opening access to your team across machines. See [Docker Deployment](installation/docker.md) and [Sign In & Connect to Server](installation/web.md) for full setup options.
@@ -116,5 +118,5 @@ After your first conversation, connect your business data, documents, and messag
 ## Next Steps { #next-steps }
 
 - **Walk through a full example with attachments**: Complete the [Shift Handover Walkthrough](tutorials/shift-handover.md) to practice uploading files and verifying outputs.
-- **Set up team collaboration and security boundaries**: Read [Access & Permissions](user-guide/access/index.md), [Session Permissions & Approvals](user-guide/session-permissions.md), and [Data Security, Backup & Recovery](installation/backup-and-recovery.md).
+- **Set up team collaboration and security boundaries**: Read [Users & auth](user-guide/access/index.md), [Session Permissions & Approvals](user-guide/session-permissions.md), and [Data Security, Backup & Recovery](installation/backup-and-recovery.md).
 - **Explore core capabilities**: Learn about [RSI Self-Improvement](user-guide/rsi-self-improvement.md), [Project Memory](user-guide/project-memory.md), [Skills](user-guide/skills.md), and [Settings](user-guide/settings/index.md).

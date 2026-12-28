@@ -87,12 +87,13 @@ nav:
           - Schedule & Session: user-guide/automation/schedule-and-session.md
           - Manage Tasks: user-guide/automation/manage.md
           - Deliver to Channels: user-guide/automation/deliver-to-channel.md
-      - Access & Permissions:
+      - Users & auth:
           - Overview: user-guide/access/index.md
-          - Users: user-guide/access/users.md
           - Workspaces & Members: user-guide/access/workspaces.md
-          - Credentials: user-guide/access/credentials.md
+          - Users: user-guide/access/users.md
           - Roles & Permissions: user-guide/access/roles.md
+          - Sign-in methods: user-guide/access/sign-in-methods.md
+          - Sessions & API keys: user-guide/access/credentials.md
           - Audit Log: user-guide/access/audit.md
       - Tutorials:
           - Shift Handover Walkthrough: tutorials/shift-handover.md

@@ -2,6 +2,7 @@
 
 ## 打不开网页版或无法登录 { #web-access }
 
+- 看不到飞书或 GitHub 按钮、授权后仍不能登录，或进入了不同的账号？请按[外部登录排查](user-guide/settings/account.md#sign-in-help)核对。
 - 网页打不开时，核对管理员发给你的完整网址。如果团队要求使用内网或 VPN，连接后再试。
 - 提示用户名或密码错误时，核对管理员提供的用户名和密码；如忘记密码，请联系管理员重置，详见[登录与连接服务器](installation/web.md)。
 - 通过 HTTPS 或 WireGuard 访问时能打开页面但点登录报 `403`，请管理员核对受信任访问地址配置，详见[HTTPS 与反向代理](installation/https-and-proxy.md#trusted-hosts)。

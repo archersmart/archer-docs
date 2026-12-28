@@ -87,12 +87,13 @@ nav:
           - 时间与会话: user-guide/automation/schedule-and-session.md
           - 任务管理: user-guide/automation/manage.md
           - 结果推送: user-guide/automation/deliver-to-channel.md
-      - 访问与权限:
+      - 用户与认证:
           - 概览: user-guide/access/index.md
-          - 用户管理: user-guide/access/users.md
           - 工作区与成员: user-guide/access/workspaces.md
-          - 凭据: user-guide/access/credentials.md
+          - 用户管理: user-guide/access/users.md
           - 角色与权限: user-guide/access/roles.md
+          - 登录方式: user-guide/access/sign-in-methods.md
+          - 会话与 API Key: user-guide/access/credentials.md
           - 审计日志: user-guide/access/audit.md
       - 教程:
           - 整理交接班记录: tutorials/shift-handover.md

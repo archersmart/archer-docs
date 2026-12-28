@@ -26,7 +26,7 @@ Archer organizes shortcuts into four groups: **Navigation**, **Right panel**, **
 | Navigation | Toggle left sidebar | `⌘ + B` | `⌘ + B` |
 | Navigation | Switch to Home menu | `⌘ + 1` | Desktop only |
 | Navigation | Switch to Industry Workbenches menu | `⌘ + 2` | Desktop only |
-| Navigation | Switch to Access and Permissions menu | `⌘ + 3` | Desktop only |
+| Navigation | Switch to Users & auth menu | `⌘ + 3` | Desktop only |
 | Right panel | Open workspace files | `⌘ + P` | `⌥ + ⌘ + P` |
 | Right panel | New terminal | `Ctrl + \`` | `Ctrl + \`` |
 | Right panel | Reload page | `⌘ + R` | `⌥ + ⌘ + R` |

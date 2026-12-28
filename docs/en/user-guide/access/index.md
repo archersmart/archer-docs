@@ -1,23 +1,26 @@
-# Access & Permissions
+# Users & auth
 
-**Access & permissions** manages Archer accounts, tenant scopes, permissions, and audit records. Click the shield icon in the left navigation bar and select a menu item.
+Select **Users & auth** at the bottom of the main sidebar. Platform Owners and Admins manage accounts and sign-in methods across the platform. Workspace admins manage members only in the workspaces they administer.
 
-| Menu | Purpose |
+![Users & auth at the bottom of the sidebar with the Organization & permissions, Sign-in & security and Audit groups](../../assets/en/user-guide/access/access-menu.png){ width="400" }
+
+## Choose a task { #tasks }
+
+| I want to… | Open |
 | --- | --- |
-| [Users](users.md) | Create and manage platform accounts, platform roles, and account status. |
-| [Workspaces](workspaces.md) | Create tenant workspaces and manage workspace members and permissions. |
-| [Credentials](credentials.md) | View login sessions, and create or revoke API keys. |
-| [Roles & permissions](roles.md) | View capability scopes for platform roles and workspace roles. |
-| [Audit log](audit.md) | Query administrative records to see who ran an action, when, and the result. |
+| Separate team data, add members or grant access to industry workbenches | [Workspaces](workspaces.md#members) |
+| Create a user, check linked providers, reset a password or disable an account | [Users](users.md) |
+| Check who can manage teams, configure models or read audit records | [Roles & permissions](roles.md) |
+| Set up Feishu or GitHub and restrict which methods members can use | [Sign-in methods](sign-in-methods.md) |
+| Sign a device out or revoke a key used by a program | [Sessions & API keys](credentials.md) |
+| Find out who changed a sign-in policy or investigate denied access | [Audit log](audit.md) |
 
-## Key terms
+To link your external account, open [Settings → Account](../settings/account.md#external-sign-in). To manage your login sessions and API keys, open [Settings → Credentials](../settings/credentials.md).
 
-- **Platform role**: An account's role across the platform. It controls which administration features the account can use.
-- **Workspace membership**: Controls which tenant workspaces a user can enter and whether they act as a workspace admin or a member.
-- **Credentials**: Login sessions or API keys used to verify identity. Programs use API keys to call Archer APIs.
-- **Audit log**: Records the actor, action, subject, result, and timestamp for later review.
+## Onboard a new employee { #onboard }
 
-!!! note
-    In this section, **Workspace** refers to a tenant workspace, which maps to a namespace in Archer. **Workspace files** inside a session refer to files in a project folder. See [Projects & Sessions](../projects-and-sessions.md).
+1. **Check whether the employee has an Archer account.** Ask existing users to [link their external account](../settings/account.md#link-account). For new users, check [when Archer creates an account automatically](sign-in-methods.md#choose).
+2. **Assign workspaces.** When Archer creates an account through Feishu, it adds the user to the default workspace. For inspection projects, add the employee to the Quality workspace. Grant access to the industry workbenches they need.
+3. **Verify access.** Ask the employee to sign in again and switch to the target workspace. Have them check for the expected projects. If projects are missing, check the selected workspace and membership.
 
-Your account permissions determine which menus and actions appear. If you cannot see an entry or button, contact your administrator to check your permissions.
+A workspace determines which team data a member can access. In a conversation, **Workspace files** are files in a [project folder](../projects-and-sessions.md).

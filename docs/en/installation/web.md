@@ -1,8 +1,10 @@
 # Sign In & Connect to Server { #_1 }
 
-To use a team-hosted Archer server, open the server URL in a web browser or connect from the Archer desktop app. Archer does not allow self-registration. Administrators create all user accounts.
+To use a team-hosted Archer server, open the server URL in a web browser or connect from the Archer desktop app. The browser also supports external sign-in methods enabled by your administrator.
 
 ## Sign In to Your Account { #sign-in }
+
+If you see Feishu or GitHub buttons, check [First sign-in and account linking](../user-guide/settings/account.md#external-sign-in). Existing users should expand **Sign in with password** first. Administrators can [configure sign-in methods](../user-guide/access/sign-in-methods.md).
 
 1. Open the Archer URL from your administrator in a browser, or confirm the target server on the desktop app sign-in screen.
 2. Enter the **Username** and **Password** assigned by your administrator. Select **Remember username** if you want the field pre-filled next time.
@@ -48,10 +50,10 @@ On first sign-in as `admin`, Archer requires you to set a new password of at lea
 
 - **Change password**: Open **Settings → Account**, click **Change password**, and enter your current and new passwords.
 - **Sign out**: Open the account menu at the bottom of the sidebar and select **Sign out**.
-- **Forgot password**: Ask your administrator to reset your password under **Access & permissions → Users**.
+- **Forgot password**: Ask your administrator to reset your password under **Users & auth → Users**.
 
 ## Select a Workspace { #select-workspace }
 
-If your account belongs to multiple workspaces, click the workspace name in the top bar or sidebar and choose the target workspace from **Select workspace**. Visible projects, data sources, Wiki knowledge bases, and models switch with the workspace. If a workspace is missing, ask your administrator to check your membership under **Access & permissions → Workspaces**.
+If your account belongs to multiple workspaces, click the workspace name in the top bar or sidebar and choose the target workspace from **Select workspace**. Visible projects, data sources, Wiki knowledge bases, and models switch with the workspace. If a workspace is missing, ask your administrator to check your membership under **Users & auth → Workspaces**.
 
 Once inside your workspace, follow [Quickstart](../quickstart.md) to send your first message.

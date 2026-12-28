@@ -5,7 +5,7 @@ Open **Settings → Credentials** to manage the **login sessions** and **API key
 ![Credentials settings page](../../assets/user-guide/settings/credentials.png)
 
 !!! tip
-    If you are a platform administrator and need to filter, audit, or revoke credentials across all users, use [Access & Permissions → Credentials](../access/credentials.md).
+    If you are a platform administrator and need to filter, audit, or revoke credentials across all users, use [Users & auth → Sessions & API keys](../access/credentials.md).
 
 ## Filter and Inspect Credentials { #types }
 

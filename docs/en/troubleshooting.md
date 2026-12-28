@@ -2,6 +2,7 @@
 
 ## Cannot Open the Web App or Sign In { #web-access }
 
+- Missing a provider button, unable to enter after authorization, or signed in to the wrong account? See [Troubleshoot external sign-in](user-guide/settings/account.md#sign-in-help).
 - If the page does not load, check the full URL from your administrator. If your team requires an intranet or VPN connection, connect first and retry.
 - If you see an invalid username or password error, verify your credentials with your administrator. If you forgot your password, ask your administrator to reset it. See [Sign In & Connect to Server](installation/web.md).
 - If the page loads over HTTPS or WireGuard but clicking **Sign in** returns `403`, ask your administrator to check the trusted hosts setting. See [HTTPS & Reverse Proxy](installation/https-and-proxy.md#trusted-hosts).

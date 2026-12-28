@@ -16,6 +16,15 @@ _Avoid_: 业务插件、垂类模块 / business plugin, vertical module
 
 ### Organization & Collaboration / 组织与日常协同
 
+**登录方式 / Sign-in method**:
+A way to sign in to Archer with a password or an external account. Each configured external application can appear as a separate choice.
+
+**账号绑定 / Account linking**:
+Connecting an external identity to an existing Archer account so the member can sign in with the same roles and workspace memberships.
+
+**平台登录策略 / Platform sign-in policy**:
+The rule that determines which sign-in methods regular members may use to enter any workspace. Platform Owners and Admins retain password access.
+
 **工作区 / Workspace**:
 Tenant-level isolation boundary that separates members, **项目** (`Projects`), **数据源** (`Data Sources`), **语义模型** (`Semantic models`), **Wiki 知识库** (`Wiki`), and model credentials.
 _Avoid_: 空间、租户、本地工作目录（指代文件夹时使用 **项目**） / space, local folder (use **Project** for folders)

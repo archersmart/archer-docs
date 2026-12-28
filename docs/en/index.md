@@ -47,7 +47,7 @@ Archer builds a unified foundation of facts and knowledge first, then lets every
   <span class="archer-card__title">Sovereign AI and enterprise governance</span>
 </div>
 <div class="archer-card__body" markdown="1">
-Build autonomous, controllable **sovereign AI** with desktop and air-gapped Docker Compose deployments. All data, Industrial Ontology, Wiki knowledge, and project memory stay inside your network. Built-in multi-workspace isolation, role-based permissions, action approvals, and audit logs protect daily work. [Docker Deployment](installation/docker.md) · [Access & Permissions](user-guide/access/index.md)
+Build autonomous, controllable **sovereign AI** with desktop and air-gapped Docker Compose deployments. All data, Industrial Ontology, Wiki knowledge, and project memory stay inside your network. Built-in multi-workspace isolation, role-based permissions, action approvals, and audit logs protect daily work. [Docker Deployment](installation/docker.md) · [Users & auth](user-guide/access/index.md)
 </div>
 </div>
 
@@ -150,7 +150,7 @@ See [Projects & Sessions](user-guide/projects-and-sessions.md), [Messages & Repl
 
 ## Multi-Workspace Isolation and Model Governance { #enterprise-governance }
 
-For multi-department or multi-plant teams, administrators create separate workspaces in **Access & permissions**. Members, projects, data sources, Wiki knowledge bases, and model credentials stay isolated per workspace. Platform roles and workspace roles work together to control access. Administrators can connect multiple model providers in one workspace and manage default models and audit logs centrally.
+For multi-department or multi-plant teams, administrators create separate workspaces in **Users & auth**. Members, projects, data sources, Wiki knowledge bases, and model credentials stay isolated per workspace. Platform roles and workspace roles work together to control access. Administrators can connect multiple model providers in one workspace and manage default models and audit logs centrally.
 
 <div class="archer-showcase-figure" markdown="1">
 ![Multi-workspace management interface](assets/user-guide/access/workspaces.png)

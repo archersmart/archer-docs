@@ -47,7 +47,7 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
   <span class="archer-card__title">主权 AI 与企业治理</span>
 </div>
 <div class="archer-card__body" markdown="1">
-构建自主可控的**主权 AI**，支持桌面版与 Docker Compose 纯内网部署。数据、工业本体、知识库与项目记忆全部留存企业内部。内置多工作区隔离、角色权限、操作审批与审计日志。[使用 Docker 安装](installation/docker.md) · [访问与权限](user-guide/access/index.md)
+构建自主可控的**主权 AI**，支持桌面版与 Docker Compose 纯内网部署。数据、工业本体、知识库与项目记忆全部留存企业内部。内置多工作区隔离、角色权限、操作审批与审计日志。[使用 Docker 安装](installation/docker.md) · [用户与认证](user-guide/access/index.md)
 </div>
 </div>
 
@@ -150,7 +150,7 @@ Archer 采用三层解耦架构。底座先对齐企业事实与业务口径，�
 
 ## 多工作区隔离与模型治理 { #enterprise-governance }
 
-面向多部门或多厂区协作，管理员在「访问与权限」中创建独立工作区。各工作区的成员、项目、数据源、Wiki 知识库与模型凭据彼此隔离。平台角色与工作区角色共同控制访问权限。管理员可在同一工作区接入多家模型服务商，统一管理默认模型与审计记录。
+面向多部门或多厂区协作，管理员在「用户与认证」中创建独立工作区。各工作区的成员、项目、数据源、Wiki 知识库与模型凭据彼此隔离。平台角色与工作区角色共同控制访问权限。管理员可在同一工作区接入多家模型服务商，统一管理默认模型与审计记录。
 
 <div class="archer-showcase-figure" markdown="1">
 ![多工作区管理界面](assets/user-guide/access/workspaces.png)
