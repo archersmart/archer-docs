@@ -22,7 +22,7 @@
 | **数据与语义建模** | [数据库接入](docs/zh/user-guide/data-sources/index.md) · [语义建模](docs/zh/user-guide/semantic-modeling/index.md) · [API 接入](docs/zh/user-guide/api/index.md) | [Databases](docs/en/user-guide/data-sources/index.md) · [Semantic Modeling](docs/en/user-guide/semantic-modeling/index.md) · [API](docs/en/user-guide/api/index.md) |
 | **Wiki 知识库** | [Wiki 概览](docs/zh/user-guide/wiki/index.md) · [使用示例](docs/zh/user-guide/wiki/example.md) | [Wiki Overview](docs/en/user-guide/wiki/index.md) · [Walkthrough](docs/en/user-guide/wiki/example.md) |
 | **消息渠道与自动化** | [消息渠道](docs/zh/user-guide/channels/index.md) · [自动化任务](docs/zh/user-guide/automation/index.md) | [Messaging Channels](docs/en/user-guide/channels/index.md) · [Automation Tasks](docs/en/user-guide/automation/index.md) |
-| **访问与权限** | [访问与权限](docs/zh/user-guide/access/index.md) · [审计日志](docs/zh/user-guide/access/audit.md) | [Access & Permissions](docs/en/user-guide/access/index.md) · [Audit Log](docs/en/user-guide/access/audit.md) |
+| **用户与认证** | [用户与认证](docs/zh/user-guide/access/index.md) · [登录方式](docs/zh/user-guide/access/sign-in-methods.md) · [绑定已有账号](docs/zh/user-guide/settings/account.md#link-account) · [审计日志](docs/zh/user-guide/access/audit.md) | [Users & auth](docs/en/user-guide/access/index.md) · [Sign-in methods](docs/en/user-guide/access/sign-in-methods.md) · [Link an account](docs/en/user-guide/settings/account.md#link-account) · [Audit log](docs/en/user-guide/access/audit.md) |
 | **教程与帮助** | [整理交接班记录](docs/zh/tutorials/shift-handover.md) · [常见问题](docs/zh/faq.md) · [故障排查](docs/zh/troubleshooting.md) · [版本说明](docs/zh/release-notes.md) | [Shift Handover](docs/en/tutorials/shift-handover.md) · [FAQ](docs/en/faq.md) · [Troubleshooting](docs/en/troubleshooting.md) · [Release Notes](docs/en/release-notes.md) |
 
 ## 本地开发
@@ -38,18 +38,21 @@
 ### 常用命令
 
 ```sh
-make install        # 使用 uv 安装锁定依赖并注册 lefthook Git 钩子
-make serve          # 在 http://127.0.0.1:8001/ 启动中文实时预览
-make serve LANG=en  # 在 http://127.0.0.1:8001/ 启动英文实时预览
-make serve-all      # 构建并在本地预览完整多语言/多版本站点（验证自动语言跳转与切换器）
-make check-pairing  # 校验中英文页面、显式锚点与导航一一对应
-make build          # 执行配对校验、中英文严格构建与图片完整性校验（输出到 site/）
-make images-check   # 只读检查大于 30 KB 的 PNG 截图是否可压缩
-make images-fix     # 原地压缩大于 30 KB 的 PNG 截图（幂等 256 色 Pillow PNG）
-make clean          # 清理生成的 site/ 与 .build/ 目录
+make help                 # 查看分组命令和本地预览地址
+make install              # 安装锁定依赖，已安装 lefthook 时注册 Git 钩子
+make serve                # 中文实时预览，默认 http://127.0.0.1:8001/
+make serve DOCS_LANG=en   # 英文实时预览
+make serve-all            # 构建并预览双语站点，检查语言和版本切换
+make preview              # 直接预览已有 site/，跳过构建
+make check-pairing        # 快速核对中英文页面、锚点和导航
+make check                # 检查本地改动的截图，再构建双语站点
+make build                # 构建双语站点，校验配对和图片引用
+make clean                # 清理 site/ 和 .build/
 ```
 
-可通过 `HOST` 和 `PORT` 覆盖预览地址和端口，例如 `make serve LANG=en PORT=8080`。设置 `ALL_VERSIONS=1 make build` 可聚合构建 [`versions.json`](versions.json) 中登记的历史版本。
+可通过 `HOST` 和 `PORT` 覆盖预览地址和端口，例如 `make serve DOCS_LANG=en PORT=8080`。设置 `ALL_VERSIONS=1 make build` 可聚合构建 [`versions.json`](versions.json) 中登记的历史版本。
+
+运行 `make serve-all` 后可直接打开[管理员登录方式](http://127.0.0.1:8001/latest/zh/user-guide/access/sign-in-methods/)或[成员首次登录与绑定](http://127.0.0.1:8001/latest/zh/user-guide/settings/account/#external-sign-in)。
 
 ## 目录结构
 
@@ -85,9 +88,11 @@ make clean          # 清理生成的 site/ 与 .build/ 目录
 截图压缩通过 `uv.lock` 锁定的 Pillow 完成（无需额外安装外部二进制工具）。配置 [`lefthook.yml`](lefthook.yml) 后，每次 `git commit` 会自动压缩暂存区中大于 30 KB 的真彩 PNG 并重新暂存，CI 也会对 PR 变更图片做增量门禁校验：
 
 ```sh
-make install        # 安装锁定依赖并注册 lefthook 钩子
-make images-check   # 只读检查；存在未压缩的大截图（>30 KB）时检查失败
-make images-fix     # 原地压缩 PNG（幂等 256 色 Median-Cut PNG）
+make images-check BASE=HEAD    # 只检查本地变更，包含暂存和未跟踪截图
+make images-fix BASE=HEAD      # 仅压缩这批截图
+make check BASE=upstream/main  # 包含当前分支自共同祖先以来的改动，再构建双语站点
+make images-check              # 全库检查，可能发现历史遗留图片
+make images-fix                # 原地压缩全库截图
 ```
 
 已是索引色的 PNG 以及小于等于 30 KB 的小图标会自动跳过，重复提交不会二次掉质。

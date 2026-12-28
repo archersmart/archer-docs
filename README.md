@@ -22,7 +22,7 @@ This repository hosts the bilingual (**English** and **Simplified Chinese**), ve
 | **Data & Semantic Modeling** | [Databases](docs/en/user-guide/data-sources/index.md) · [Semantic Modeling](docs/en/user-guide/semantic-modeling/index.md) · [API](docs/en/user-guide/api/index.md) | [数据库接入](docs/zh/user-guide/data-sources/index.md) · [语义建模](docs/zh/user-guide/semantic-modeling/index.md) · [API 接入](docs/zh/user-guide/api/index.md) |
 | **Wiki Knowledge Base** | [Wiki Overview](docs/en/user-guide/wiki/index.md) · [Walkthrough](docs/en/user-guide/wiki/example.md) | [Wiki 概览](docs/zh/user-guide/wiki/index.md) · [使用示例](docs/zh/user-guide/wiki/example.md) |
 | **Channels & Automation** | [Messaging Channels](docs/en/user-guide/channels/index.md) · [Automation Tasks](docs/en/user-guide/automation/index.md) | [消息渠道](docs/zh/user-guide/channels/index.md) · [自动化任务](docs/zh/user-guide/automation/index.md) |
-| **Access & Administration** | [Access & Permissions](docs/en/user-guide/access/index.md) · [Audit Log](docs/en/user-guide/access/audit.md) | [访问与权限](docs/zh/user-guide/access/index.md) · [审计日志](docs/zh/user-guide/access/audit.md) |
+| **Users & auth** | [Users & auth](docs/en/user-guide/access/index.md) · [Sign-in methods](docs/en/user-guide/access/sign-in-methods.md) · [Link an account](docs/en/user-guide/settings/account.md#link-account) · [Audit log](docs/en/user-guide/access/audit.md) | [用户与认证](docs/zh/user-guide/access/index.md) · [登录方式](docs/zh/user-guide/access/sign-in-methods.md) · [绑定已有账号](docs/zh/user-guide/settings/account.md#link-account) · [审计日志](docs/zh/user-guide/access/audit.md) |
 | **Tutorials & Help** | [Shift Handover](docs/en/tutorials/shift-handover.md) · [FAQ](docs/en/faq.md) · [Troubleshooting](docs/en/troubleshooting.md) · [Release Notes](docs/en/release-notes.md) | [整理交接班记录](docs/zh/tutorials/shift-handover.md) · [常见问题](docs/zh/faq.md) · [故障排查](docs/zh/troubleshooting.md) · [版本说明](docs/zh/release-notes.md) |
 
 ## Local Development
@@ -38,18 +38,21 @@ The site is built with [Zensical](https://zensical.org/) using the shared [`mkdo
 ### Common Commands
 
 ```sh
-make install        # Install locked dependencies with uv and register lefthook git hooks
-make serve          # Start live Chinese preview at http://127.0.0.1:8001/
-make serve LANG=en  # Start live English preview at http://127.0.0.1:8001/
-make serve-all      # Build and serve full /<version>/<lang>/ site locally (test switchers & auto-redirect)
-make check-pairing  # Verify zh/en page, explicit anchor, and navigation parity
-make build          # Run pairing check, strict zh & en builds, and image check into site/
-make images-check   # Check PNG screenshots (>30 KB) for compression savings without modifying files
-make images-fix     # Optimize PNG screenshots (>30 KB) in place (idempotent Pillow PNG)
-make clean          # Remove generated site/ and .build/ directories
+make help                 # List grouped commands and the local preview URL
+make install              # Install locked dependencies and register hooks if lefthook is available
+make serve                # Live Chinese preview at http://127.0.0.1:8001/
+make serve DOCS_LANG=en   # Live English preview
+make serve-all            # Build and preview the bilingual site with language and version switching
+make preview              # Serve an existing site/ without rebuilding
+make check-pairing        # Quickly check pages, anchors and navigation in both languages
+make check                # Check local screenshot changes and build both languages
+make build                # Build both languages, verify pairing and check image references
+make clean                # Remove site/ and .build/
 ```
 
-Override the preview host or port with `HOST` and `PORT`, for example `make serve LANG=en PORT=8080`. Set `ALL_VERSIONS=1 make build` to build archived Git refs listed in [`versions.json`](versions.json).
+Override the preview host or port with `HOST` and `PORT`, for example `make serve DOCS_LANG=en PORT=8080`. Set `ALL_VERSIONS=1 make build` to build archived Git refs listed in [`versions.json`](versions.json).
+
+After `make serve-all`, open [Sign-in methods for admins](http://127.0.0.1:8001/latest/en/user-guide/access/sign-in-methods/) or [First sign-in and account linking for members](http://127.0.0.1:8001/latest/en/user-guide/settings/account/#external-sign-in).
 
 ## Repository Layout
 
@@ -85,9 +88,11 @@ See [AGENTS.md](AGENTS.md) and [GLOSSARY.md](GLOSSARY.md) for documentation work
 Screenshot compression uses Pillow locked in `uv.lock` (no external binaries required). Staged PNGs under `docs/assets/` (>30 KB) are automatically compressed on `git commit` via [`lefthook.yml`](lefthook.yml), and PRs are verified incrementally in CI:
 
 ```sh
-make install        # Installs locked uv dependencies and registers lefthook hooks
-make images-check   # Read-only; fails if compressible truecolor PNGs (>30 KB) are found
-make images-fix     # Compresses PNGs in place (idempotent 256-color Median-Cut PNG)
+make images-check BASE=HEAD    # Check local changes, including staged and untracked screenshots
+make images-fix BASE=HEAD      # Optimize just those screenshots
+make check BASE=upstream/main  # Include branch changes since the merge base, then build both languages
+make images-check              # Audit all screenshots, including older ones
+make images-fix                # Optimize all screenshots in place
 ```
 
 Already palette-indexed PNGs and small icons (≤30 KB) are skipped automatically so repeated commits never degrade image quality.

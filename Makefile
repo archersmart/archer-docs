@@ -3,40 +3,63 @@
 UV ?= uv
 HOST ?= 127.0.0.1
 PORT ?= 8001
-LANG ?= zh
+# LANG is normally a system locale (e.g. C.UTF-8). Keep make serve LANG=en working.
+ifeq ($(origin LANG),command line)
+DOCS_LANG ?= $(LANG)
+else
+DOCS_LANG ?= $(or $(filter zh en,$(LANG)),zh)
+endif
 ALL_VERSIONS ?= 0
-SITE_DIR ?= site
-BUILD_DIR ?= .build
 PNG_MIN_BYTES ?= 30000
 FILES ?=
+BASE ?=
 
-.PHONY: help install serve serve-all build check-pairing images-check images-fix clean
+PYTHON := $(UV) run --locked python
+SITE := $(PYTHON) scripts/build-site.py
+ADDRESS = --host "$(HOST)" --port "$(PORT)"
+IMAGES := $(PYTHON) scripts/optimize-screenshots.py
+IMAGE_ARGS = --min-bytes "$(PNG_MIN_BYTES)" $(if $(BASE),--changed-since "$(BASE)") $(FILES)
 
-help: ## Show available commands
-	@awk 'BEGIN { FS = ":.*## "; printf "Usage: make <target>\n\n" } \
-	/^[a-zA-Z0-9_-]+:.*## / { printf "  %-14s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+.PHONY: help install serve serve-all preview check check-pairing build images-check images-fix clean
 
-install: ## Install locked dependencies with uv and register lefthook git hooks
+help: ## Show commands and common options
+	@awk 'BEGIN { FS = ":.*## "; print "Usage: make <target> [NAME=value]" } \
+	/^##@ / { printf "\n%s\n", substr($$0, 5) } \
+	/^[a-zA-Z0-9_-]+:.*## / { printf "  %-15s %s\n", $$1, $$2 }' $(MAKEFILE_LIST)
+	@printf '\nPreview: http://%s:%s/  (override HOST and PORT)\n' "$(HOST)" "$(PORT)"
+
+##@ Local preview
+
+install: ## Install locked dependencies and register Git hooks if lefthook is available
 	$(UV) sync --locked
 	@if command -v lefthook >/dev/null 2>&1; then lefthook install; fi
 
-serve: ## Start live preview for one locale (LANG=zh|en, HOST, PORT)
-	$(UV) run --locked python scripts/build-site.py serve --lang "$(LANG)" --host "$(HOST)" --port "$(PORT)"
+serve: ## Live preview in Chinese (DOCS_LANG=en for English)
+	$(SITE) serve --lang "$(DOCS_LANG)" $(ADDRESS)
 
-serve-all: ## Build and serve the full multi-language/versioned site locally
-	$(UV) run --locked python scripts/build-site.py serve-all --host "$(HOST)" --port "$(PORT)"
+serve-all: build ## Build and serve the bilingual site with version and language switching
+preview: ## Serve the existing site/ without rebuilding
+serve-all preview:
+	$(SITE) serve-all --no-build $(ADDRESS)
 
-check-pairing: ## Verify zh/en page, anchor, and navigation parity
-	$(UV) run --locked python scripts/build-site.py check-pairing
+##@ Validation and build
 
-build: ## Build bilingual versioned site (set ALL_VERSIONS=1 to include archived refs)
-	$(UV) run --locked python scripts/build-site.py build $(if $(filter 1 true,$(ALL_VERSIONS)),--all-versions,)
+check: override BASE := $(or $(BASE),HEAD)
+check: images-check build ## Check local PNG changes and build both languages (BASE=upstream/main for a branch)
 
-images-check: ## Check PNG screenshots (>30 KB) for compression savings without changing files
-	$(UV) run --locked python scripts/optimize-screenshots.py check --min-bytes "$(PNG_MIN_BYTES)" $(FILES)
+check-pairing: ## Check page, anchor and navigation parity without building
+	$(SITE) check-pairing
 
-images-fix: ## Optimize PNG screenshots (>30 KB) in place (idempotent 256-color Pillow PNG)
-	$(UV) run --locked python scripts/optimize-screenshots.py fix --min-bytes "$(PNG_MIN_BYTES)" $(FILES)
+build: ## Build both languages and verify images (ALL_VERSIONS=1 includes archived refs)
+	$(SITE) build $(if $(filter 1 true,$(ALL_VERSIONS)),--all-versions)
 
-clean: ## Remove generated site and staging directories
-	rm -rf $(SITE_DIR) $(BUILD_DIR)
+clean: ## Remove only generated site/ and .build/ directories
+	rm -rf -- site .build
+
+##@ Screenshots (all PNGs over 30 KB by default, narrow with BASE=HEAD or FILES=...)
+
+images-check: ## Report compression opportunities without modifying files
+	$(IMAGES) check $(IMAGE_ARGS)
+
+images-fix: ## Optimize selected screenshots in place
+	$(IMAGES) fix $(IMAGE_ARGS)

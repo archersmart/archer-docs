@@ -15,6 +15,7 @@ import io
 import os
 from pathlib import Path
 import shutil
+import subprocess
 import tempfile
 from typing import Iterable
 
@@ -24,8 +25,23 @@ ASSETS = Path("docs/assets")
 PNG_SIGNATURE = b"\x89PNG\r\n\x1a\n"
 
 
-def iter_png_paths(inputs: list[str]) -> Iterable[Path]:
-    if inputs:
+def changed_paths(base: str) -> list[str]:
+    """Include committed, staged, unstaged and untracked assets, even with spaces."""
+
+    def git(*args: str) -> bytes:
+        return subprocess.check_output(["git", *args])
+
+    ancestor = git("merge-base", "--", base, "HEAD").strip().decode("ascii")
+    tracked = git(
+        "diff", "--name-only", "-z", "--no-renames", "--diff-filter=ACM",
+        ancestor, "--", str(ASSETS),
+    )
+    new = git("ls-files", "--others", "--exclude-standard", "-z", "--", str(ASSETS))
+    return [os.fsdecode(name) for name in (tracked + new).split(b"\0") if name]
+
+
+def iter_png_paths(inputs: list[str] | None) -> Iterable[Path]:
+    if inputs is not None:
         seen: set[Path] = set()
         for raw in inputs:
             p = Path(raw)
@@ -84,6 +100,11 @@ def main() -> int:
         help="Optional PNG file paths to inspect (defaults to all PNGs under docs/assets)",
     )
     parser.add_argument(
+        "--changed-since",
+        metavar="REF",
+        help="Only inspect working-tree PNGs changed since the merge base of REF and HEAD",
+    )
+    parser.add_argument(
         "--min-bytes",
         type=int,
         default=30_000,
@@ -108,7 +129,15 @@ def main() -> int:
         parser.error("--colors must be between 2 and 256")
 
     checked = savings = improvements = errors = 0
-    for path in iter_png_paths(args.paths):
+    paths = args.paths or None
+    if args.changed_since is not None:
+        if paths:
+            parser.error("specify either --changed-since or explicit PNG paths")
+        try:
+            paths = changed_paths(args.changed_since)
+        except (FileNotFoundError, subprocess.CalledProcessError):
+            parser.error(f"cannot compare with {args.changed_since!r}. Check the Git ref and history.")
+    for path in iter_png_paths(paths):
         original = path.stat().st_size
         if original <= args.min_bytes:
             continue
@@ -155,7 +184,12 @@ def main() -> int:
         f"Checked {checked} PNG(s). {verb}: {savings:,} bytes across {improvements} file(s)."
     )
     if args.mode == "check" and improvements:
-        print("Run `make images-fix` (or enable lefthook) and commit the compressed screenshots.")
+        if args.changed_since is not None:
+            print(f"Run `make images-fix BASE={args.changed_since}` to optimize the changed screenshots.")
+        elif paths:
+            print("Run `make images-fix` with the same FILES selection to optimize these screenshots.")
+        else:
+            print("Run `make images-fix` to optimize all screenshots.")
     return int(bool(errors or (args.mode == "check" and improvements)))
 
 
