@@ -24,7 +24,8 @@ If the page fails to open or sign-in fails, see [Web Access and Sign-In Troubles
 - **Switch servers from the sign-in screen**: Click **Connect to another server** below the sign-in button (shown as **Switch server** when the desktop app is already connected to a remote server). Enter a new address or pick one from **Recent servers**.
 
 !!! note
-    Connecting to an unencrypted `http://` address shows a security warning. Configure [HTTPS & Reverse Proxy](https-and-proxy.md) before production use.
+    - Connecting to an unencrypted `http://` address shows a security warning. Keep built-in HTTPS enabled or configure an external reverse proxy before production use; see [HTTPS & Reverse Proxy](https-and-proxy.md).
+    - If your team intranet server uses built-in internal HTTPS, install the root CA (`archer-ca.crt`) provided by your administrator into your operating system's trusted root store so both browsers and the desktop app verify the connection.
 
 ## First Sign-In (Administrator) { #first-login }
 

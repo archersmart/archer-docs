@@ -17,8 +17,8 @@ Open the [Archer Releases page](https://github.com/archersmart/release/releases)
 
 ## First Launch { #first-launch }
 
-- **Use locally on your computer**: Open Archer and follow [Quickstart](../quickstart.md) to pick a project folder and send your first message. All local data stays on your computer.
-- **Connect to a team server**: If your team already hosts an Archer server, click **Connect to another server** on the welcome or sign-in screen and enter the address from your administrator. See [Sign In & Connect to Server](web.md).
+- **Use locally on your computer**: Open Archer and follow [Quickstart](../quickstart.md) to pick a project folder and send your first message. All local data stays on your computer over loopback HTTP with no certificates or sign-in required.
+- **Connect to a team server**: If your team already hosts an Archer server, click **Connect to another server** on the welcome or sign-in screen and enter the `https://` address from your administrator. See [Sign In & Connect to Server](web.md). If the server uses built-in internal HTTPS, install the administrator's root CA (`archer-ca.crt`) into your OS trusted root store once so both browsers and the Archer desktop app trust it.
 
 ## Update to a New Version { #update }
 

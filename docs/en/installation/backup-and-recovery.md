@@ -4,33 +4,34 @@ This guide explains where Docker deployments store data, how to prevent accident
 
 ## Where Data Lives and Whether Deleting Containers Loses It { #storage-boundaries }
 
-Think of Archer's persistent storage as two separate drawers:
+The default deployment uses a database volume and a file volume. If you use bundled Caddy, also protect its certificate volume.
 
 | Storage | Default volume name | Contents |
 | --- | --- | --- |
 | Database volume | `archer_postgres-data` | Accounts, workspaces, permissions, configured models, encrypted API keys, data sources, Wiki catalogs, automation tasks, and audit logs. |
 | File volume | `archer_archer-data` | Complete chat history, uploaded attachments, original Wiki files, project files, project memory, and the encryption key file (`storage_dek`). |
+| Certificate volume (bundled Caddy) | `archer_caddy-data` | Internal CA and its private key (`internal`) or automatically issued certificates and keys (`acme`). In `custom` mode, back up mounted certificates and keys separately. |
 
 ### Does removing containers delete my data?
 
-- **Routine upgrades, restarts, and `docker compose down`**: These actions stop or replace only the application containers. **Both data volumes stay intact**, and running `docker compose up -d` resumes normal operation. For server upgrades, use [Upgrade with Docker](../upgrade/docker.md) for pre-upgrade snapshots and automatic rollback.
-- **Running `docker compose down -v`**: The `-v` flag deletes unlocked volumes and **destroys your data**. Lock your volumes with the steps below so even an accidental `-v` leaves your data untouched.
+- **Routine upgrades, restarts, and `docker compose down`**: These actions stop or replace only the application containers. **Named volumes stay intact**, and running `docker compose up -d` resumes normal operation. For server upgrades, use [Upgrade with Docker](../upgrade/docker.md) for pre-upgrade snapshots and automatic rollback.
+- **Avoid `docker compose down -v`.** It removes named volumes managed by Compose. Volumes marked as external remain intact.
 
 !!! note
     If you upgraded from an earlier SQLite-based Docker deployment, current Docker deployments use PostgreSQL only. Any leftover `archer.db` inside the volume is ignored and never deleted automatically. Archer logs a reminder on startup.
 
 ## Protect Volumes from Accidental Deletion (Strongly Recommended) { #volume-protection }
 
-In `.env.example`, `COMPOSE_PROJECT_NAME=archer` is enabled by default, while `ARCHER_DATA_VOLUME_EXTERNAL=true` and `ARCHER_POSTGRES_VOLUME_EXTERNAL=true` remain commented out.
+The examples use the default project name `archer`. Set `*_EXTERNAL=true` only for volumes you use. Skip the PostgreSQL volume for an external database. Skip the certificate volume without bundled Caddy.
 
-If you enable those flags before the volumes exist, the first `docker compose up -d` fails because Docker cannot find the external volumes. Create the volumes first, then lock them.
+Create the volumes before marking them as external. Otherwise, Compose cannot find them at startup. External volumes still need backups. The database and file backup commands below omit `caddy-data`. Back up and restore that volume securely to preserve your internal CA.
 
 ### Existing servers: lock in 3 steps
 
-1. List both volumes and note their exact names:
+1. List the volumes in use and note their exact names.
 
 ```sh
-docker volume ls | grep -E 'archer-data|postgres-data'
+docker volume ls
 ```
 
 2. Open `.env` and uncomment these lines (match the exact volume names from step 1):
@@ -41,24 +42,28 @@ ARCHER_DATA_VOLUME=archer_archer-data
 ARCHER_DATA_VOLUME_EXTERNAL=true
 ARCHER_POSTGRES_VOLUME=archer_postgres-data
 ARCHER_POSTGRES_VOLUME_EXTERNAL=true
+# When using built-in Caddy HTTPS, lock the certificate volume too so the local root CA is preserved
+ARCHER_CADDY_DATA_VOLUME=archer_caddy-data
+ARCHER_CADDY_DATA_VOLUME_EXTERNAL=true
 ```
 
-3. Validate the Compose config. No errors means volume protection is active:
+3. Check the resolved configuration. Verify the expected `name` and `external: true` for each volume you want to protect.
 
 ```sh
-docker compose config | grep -A3 -E 'archer-data:|postgres-data:'
+docker compose config | grep -A3 -E '^  (archer-data|postgres-data|caddy-data):'
 ```
 
 ### Fresh servers: lock before first startup
 
-Create both empty volumes manually:
+Create the volumes your deployment needs.
 
 ```sh
 docker volume create archer_archer-data
 docker volume create archer_postgres-data
+docker volume create archer_caddy-data
 ```
 
-Uncomment both `*_EXTERNAL=true` lines in `.env`, then run `docker compose up -d`. Once locked, even an accidental `docker compose down -v` keeps both volumes intact.
+Set the corresponding `*_EXTERNAL=true` flags in `.env` for the volumes you created. Verify their names and external flags as above. Then run `docker compose up -d`.
 
 ## Back Up the Encryption Key Separately { #key-escrow }
 

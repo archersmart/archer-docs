@@ -12,6 +12,9 @@ git clone https://github.com/archersmart/release.git
 cd release/docker
 ```
 
+!!! note "Check your deployment files first"
+    The built-in HTTPS steps require `Caddyfile.internal`, `Caddyfile.acme` and `Caddyfile.custom`. Check that `.env.example` also includes `ARCHER_TLS_MODE`. If you have only `Caddyfile.example`, follow the instructions for that release or obtain the matching updated deployment files.
+
 ## Option 1: Default One-Command Deployment (Bundled Database, Recommended) { #bundled-postgres }
 
 This option starts Archer and its bundled PostgreSQL database automatically in 4 steps.
@@ -31,8 +34,15 @@ Open `.env` and paste the generated password after `ARCHER_DB_PASSWORD=`:
 # Pin the project name so moving the deployment folder never loses data
 COMPOSE_PROJECT_NAME=archer
 
+# Enable built-in Caddy HTTPS by default (set to docker-compose.yml if Nginx already uses 80/443)
+COMPOSE_FILE=docker-compose.yml:docker-compose.tls.yml
+
 # Required: paste the generated random password here (startup fails if left blank)
 ARCHER_DB_PASSWORD=YOUR_GENERATED_PASSWORD
+
+# Public/LAN hostname or IP (keep localhost for local evaluation)
+ARCHER_TLS_MODE=internal
+ARCHER_TLS_HOST=localhost
 ```
 
 The password can contain any letters, numbers, or special characters. Archer handles encoding automatically.
@@ -52,7 +62,7 @@ docker compose ps
 curl -fsS http://127.0.0.1:17888/api/readyz
 ```
 
-When both services show `healthy` and the second command returns `ok`, Archer and the database are ready.
+When `postgres` and `archer` show `healthy`, `caddy` is running, and the second command returns `ok`, the stack is ready.
 
 ### Step 4: Get the initial password and sign in
 
@@ -62,10 +72,10 @@ On first startup, Archer creates a built-in `admin` account and prints its initi
 docker compose exec archer docker-entrypoint.sh agentd bootstrap-password
 ```
 
-Follow [Sign In & Connect to Server](web.md) to sign in as `admin` and change the password right away.
+Open `https://<your ARCHER_TLS_HOST>/` (for example `https://localhost/` locally) and follow [Sign In & Connect to Server](web.md) to sign in as `admin` and change the password right away.
 
 !!! note
-    For security, Archer listens only on localhost (`127.0.0.1:17888`) by default. To let teammates connect from other machines, configure [HTTPS & Reverse Proxy](https-and-proxy.md).
+    Built-in internal HTTPS (`ARCHER_TLS_MODE=internal`) is enabled by default, so browsers show a self-signed warning on first visit. Export the root CA once to trust it on team devices, or switch to automatic public ACME or corporate certificates in [HTTPS & Reverse Proxy](https-and-proxy.md#caddy-tls).
 
 ## Option 2: Connect to an Existing PostgreSQL Database { #external-postgres }
 
@@ -80,13 +90,16 @@ cp .env.example .env
 
 ```dotenv
 COMPOSE_PROJECT_NAME=archer
+COMPOSE_FILE=docker-compose.external-db.yml:docker-compose.tls.yml
 ARCHERSMART_DATABASE_URL=postgres://archer:YOUR_DB_PASSWORD@pg.example.internal:5432/archer?sslmode=require
+ARCHER_TLS_MODE=internal
+ARCHER_TLS_HOST=archer.internal
 ```
 
 3. Start Archer and confirm that the readiness check returns `ok`:
 
 ```sh
-docker compose -f docker-compose.external-db.yml up -d
+docker compose up -d
 curl -fsS http://127.0.0.1:17888/api/readyz
 ```
 
@@ -100,10 +113,14 @@ curl -fsS http://127.0.0.1:17888/api/readyz
           - ./ca.crt:/etc/archer/ca.crt:ro
     ```
 
-    Append `?sslmode=verify-full&sslrootcert=/etc/archer/ca.crt` to `ARCHERSMART_DATABASE_URL`, then start with both Compose files:
+    Replace `?sslmode=require` in the database URL with `?sslmode=verify-full&sslrootcert=/etc/archer/ca.crt`. Update `COMPOSE_FILE` in `.env` to keep both HTTPS and the database CA mount.
+
+    ```dotenv
+    COMPOSE_FILE=docker-compose.external-db.yml:docker-compose.tls.yml:docker-compose.pg-tls.yml
+    ```
 
     ```sh
-    docker compose -f docker-compose.external-db.yml -f docker-compose.pg-tls.yml up -d
+    docker compose up -d
     ```
 
 ## Common Configuration Options { #env-reference }
@@ -115,8 +132,10 @@ Most deployments only need to adjust the settings below (see `.env.example` for 
 | `ARCHER_DB_PASSWORD` | Required for bundled database | Password for the bundled database. Startup fails if blank. |
 | `ARCHERSMART_DATABASE_URL` | Required for external database | Connection URL for an existing PostgreSQL 16+ database. |
 | `COMPOSE_PROJECT_NAME` | Running multiple stacks | Defaults to `archer` so moving the deployment directory never disconnects existing volumes. |
-| `ARCHER_PORT` | Changing port or LAN binding | Defaults to `127.0.0.1:17888` (localhost only). Include the bind address when changing the port. |
-| `ARCHERSMART_TRUSTED_HTTP_HOSTS` | Required behind HTTPS proxy | Comma-separated hostnames or IPs users open in the browser (include non-443 ports). See [HTTPS & Reverse Proxy](https-and-proxy.md#trusted-hosts). |
+| `COMPOSE_FILE` | Switching DB or disabling Caddy | Defaults to `docker-compose.yml:docker-compose.tls.yml` (built-in HTTPS). Set to `docker-compose.yml` when using an external Nginx/load balancer. |
+| `ARCHER_TLS_MODE` / `ARCHER_TLS_HOST` | Built-in HTTPS setup | Defaults to `internal` and `localhost`; supports `internal` (local CA), `acme` (public automatic cert), and `custom` (corporate cert). See [HTTPS & Reverse Proxy](https-and-proxy.md#caddy-tls). |
+| `ARCHER_PORT` | Changing internal port or LAN bind | Defaults to `127.0.0.1:17888` (localhost only). Include the bind address when changing the port. |
+| `ARCHERSMART_TRUSTED_HTTP_HOSTS` | External proxy or multiple hosts | Derived automatically from `ARCHER_TLS_HOST` with bundled Caddy; list browser hostnames/IPs when using an external proxy. See [HTTPS & Reverse Proxy](https-and-proxy.md#trusted-hosts). |
 | `ARCHER_VERSION` | Pinning or upgrading versions | Defaults to `latest`. Set a specific version tag to pin. |
 | `ARCHER_DATA_VOLUME_EXTERNAL` / `ARCHER_POSTGRES_VOLUME_EXTERNAL` | Production data protection | Set to `true` after initial volume creation to block accidental deletion. See [Protect Volumes from Accidental Deletion](backup-and-recovery.md#volume-protection). |
 
@@ -140,7 +159,7 @@ If the server cannot pull directly from Docker Hub, package the images on a conn
 ```sh
 docker pull --platform linux/amd64 archersmart/archer:latest
 docker pull --platform linux/amd64 postgres:16
-# Include Caddy if you plan to enable HTTPS with the bundled Caddy template
+# Built-in Caddy HTTPS is enabled by default, so include the Caddy image
 docker pull --platform linux/amd64 caddy:2-alpine
 
 docker save archersmart/archer:latest postgres:16 caddy:2-alpine | gzip > archer-images.tar.gz

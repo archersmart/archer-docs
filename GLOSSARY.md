@@ -117,6 +117,24 @@ _Avoid_: 画图工具、文生图插件 / drawing tool, image plugin
 External messaging platforms integrated with **Archer** (Feishu, Slack, WeCom, DingTalk, QQ, WeChat, Telegram, Discord, WhatsApp) for chat interaction and **自动化任务** (`Automation task`) delivery.
 _Avoid_: 聊天工具、外部 IM / chat app
 
+### Deployment & HTTPS / 部署与 HTTPS
+
+**内置自签 HTTPS / Built-in internal HTTPS**:
+The default Docker HTTPS mode where the bundled Caddy gateway maintains a persistent local root CA and automatically renews certificates for internal hostnames or IPs.
+_Avoid_: 手动自签证书、跳过证书校验 / manual OpenSSL self-signing, skipping TLS verification
+
+**自动公信 HTTPS / Automatic ACME HTTPS**:
+The Docker HTTPS mode where the bundled Caddy gateway automatically obtains and renews publicly trusted certificates for a public domain.
+_Avoid_: 手工上传公网证书 / manual public cert renewal
+
+**自定义证书 HTTPS / Custom-certificate HTTPS**:
+The Docker HTTPS mode where an administrator supplies existing certificate and private key files to the bundled Caddy gateway.
+_Avoid_: 内置自签 HTTPS / built-in internal HTTPS
+
+**外置反向代理 / External reverse proxy**:
+Disabling the bundled Caddy gateway and terminating HTTPS at an organization's existing Nginx, load balancer, or cluster ingress.
+_Avoid_: 内置 HTTPS 网关 / bundled HTTPS gateway
+
 ### Documentation Platform / 文档站版本与多语言
 
 **文档版本 / Doc version**:

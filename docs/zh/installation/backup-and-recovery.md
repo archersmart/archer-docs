@@ -4,33 +4,34 @@
 
 ## 数据存在哪里？删容器会丢吗？ { #storage-boundaries }
 
-你可以把 Archer 的持久化数据理解成两个独立的“抽屉”：
+默认部署使用数据库卷和文件卷。如果启用了内置 Caddy，还要保护证书卷。
 
-| 抽屉 | 默认数据卷名 | 里面放了什么 |
+| 用途 | 默认数据卷名 | 里面放了什么 |
 | --- | --- | --- |
-| 数据库抽屉 | `archer_postgres-data` | 账号、工作区、权限、配置好的模型与加密后的 API Key、数据源、Wiki 目录、定时任务和审计日志。 |
-| 文件抽屉 | `archer_archer-data` | 完整聊天记录、上传的附件、Wiki 原始文件、项目里的文件、项目记忆，以及用来加解密敏感信息的密钥文件（`storage_dek`）。 |
+| 数据库卷 | `archer_postgres-data` | 账号、工作区、权限、配置好的模型与加密后的 API Key、数据源、Wiki 目录、定时任务和审计日志。 |
+| 文件卷 | `archer_archer-data` | 完整聊天记录、上传的附件、Wiki 原始文件、项目里的文件、项目记忆，以及用来加解密敏感信息的密钥文件（`storage_dek`）。 |
+| 证书卷（内置 Caddy） | `archer_caddy-data` | 内部 CA 及其私钥（`internal`）或自动签发的证书和密钥（`acme`）。使用 `custom` 时，请单独备份挂载的证书和私钥。 |
 
 ### 删除容器后，数据还在吗？
 
-- **日常升级、重启、执行 `docker compose down`**：只是把程序容器停掉或换新，**两个抽屉里的数据都还在**，重新 `up -d` 就一切如常。服务端升级推荐使用带升级前快照与自动回滚的[使用 Docker 升级](../upgrade/docker.md)流程。
-- **执行 `docker compose down -v`**：加了 `-v` 会顺带清空未加锁的数据卷，**非常危险**。给数据卷加上下面的防误删锁后，就算手滑敲了 `-v` 也不会删掉数据。
+- **日常升级、重启、执行 `docker compose down`**：只是把程序容器停掉或换新，**命名卷中的数据仍然保留**，重新 `up -d` 就一切如常。服务端升级推荐使用带升级前快照与自动回滚的[使用 Docker 升级](../upgrade/docker.md)流程。
+- **不要运行 `docker compose down -v`**。该命令会删除 Compose 管理的命名卷。标记为外部的卷会保留。
 
 !!! note
     如果你是从早期 SQLite 版 Docker 部署升级而来：新版 Docker 部署默认只使用 PostgreSQL。旧卷里残留的 `archer.db` 不会被读取，也不会被自动删除，启动时只会给一条提醒。
 
 ## 防止误删数据（强烈推荐） { #volume-protection }
 
-在 `.env.example` 里，我们默认固定了 `COMPOSE_PROJECT_NAME=archer`，但故意把 `ARCHER_DATA_VOLUME_EXTERNAL=true` 和 `ARCHER_POSTGRES_VOLUME_EXTERNAL=true` 保持注释状态。
+以下示例使用默认项目名 `archer`。只为实际使用的卷设置 `*_EXTERNAL=true`。使用外部数据库时跳过 PostgreSQL 卷。未启用内置 Caddy 时跳过证书卷。
 
-原因很简单：如果数据卷还没建好就把开关打开，第一次运行 `docker compose up -d` 会因为“找不到已存在的卷”而报错。所以正确做法是**先让卷建出来，再给它上锁**。
+先创建卷，再将其标记为外部卷。否则 Compose 启动时找不到对应的卷。外部卷仍需备份。下方的数据库和文件备份命令不包含 `caddy-data`。要保留内部 CA，请另行安全备份并恢复该卷。
 
 ### 已经启动过的服务器：3 步上锁
 
-1. 确认两个数据卷都在，记下准确名字：
+1. 列出实际使用的卷，记下准确的卷名。
 
 ```sh
-docker volume ls | grep -E 'archer-data|postgres-data'
+docker volume ls
 ```
 
 2. 打开 `.env`，取消下面几行的注释（确保卷名和上面查到的一致）：
@@ -41,24 +42,28 @@ ARCHER_DATA_VOLUME=archer_archer-data
 ARCHER_DATA_VOLUME_EXTERNAL=true
 ARCHER_POSTGRES_VOLUME=archer_postgres-data
 ARCHER_POSTGRES_VOLUME_EXTERNAL=true
+# 如果启用了内置 Caddy HTTPS，建议同时锁定证书卷，避免重建后丢失私有根 CA
+ARCHER_CADDY_DATA_VOLUME=archer_caddy-data
+ARCHER_CADDY_DATA_VOLUME_EXTERNAL=true
 ```
 
-3. 运行一下检查，没有报错就说明上锁生效了：
+3. 检查生成的配置。确认每个需保护的卷都显示正确的 `name` 和 `external: true`。
 
 ```sh
-docker compose config | grep -A3 -E 'archer-data:|postgres-data:'
+docker compose config | grep -A3 -E '^  (archer-data|postgres-data|caddy-data):'
 ```
 
 ### 全新服务器：启动前直接上锁
 
-先手动建好两个空卷：
+按部署方式创建所需的空卷。
 
 ```sh
 docker volume create archer_archer-data
 docker volume create archer_postgres-data
+docker volume create archer_caddy-data
 ```
 
-然后在 `.env` 里取消上面两个 `*_EXTERNAL=true` 开关的注释，再执行 `docker compose up -d`。上锁之后，即使误操作执行 `docker compose down -v`，数据卷也会原封不动保留下来。
+在 `.env` 中为已创建的卷设置对应的 `*_EXTERNAL=true`。按上面的步骤核对卷名和外部卷标记，再运行 `docker compose up -d`。
 
 ## 单独备份加密密钥（丢了就解不开） { #key-escrow }
 

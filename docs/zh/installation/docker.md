@@ -12,6 +12,9 @@ git clone https://github.com/archersmart/release.git
 cd release/docker
 ```
 
+!!! note "先检查部署文件"
+    本文的内置 HTTPS 步骤适用于同时包含 `Caddyfile.internal`、`Caddyfile.acme` 和 `Caddyfile.custom` 的部署包。请确认 `.env.example` 也包含 `ARCHER_TLS_MODE`。如果只有 `Caddyfile.example`，请沿用该版本的配置，或先获取配套的新版部署文件。
+
 ## 方式一：默认一键部署（自带数据库，推荐） { #bundled-postgres }
 
 这套方式会自动启动 Archer 和配套的 PostgreSQL 数据库，只需 4 步。
@@ -31,8 +34,15 @@ openssl rand -hex 24
 # 固定项目名，以后移动部署文件夹也不会丢数据
 COMPOSE_PROJECT_NAME=archer
 
+# 默认启用内置 Caddy HTTPS（如果服务器已有 Nginx 占用 80/443，改为 docker-compose.yml）
+COMPOSE_FILE=docker-compose.yml:docker-compose.tls.yml
+
 # 必填：把上面生成的随机密码粘贴到这里（留空无法启动）
 ARCHER_DB_PASSWORD=YOUR_GENERATED_PASSWORD
+
+# 对外访问的域名或服务器 IP（仅本机体验保持 localhost；团队访问填实际 IP 或域名）
+ARCHER_TLS_MODE=internal
+ARCHER_TLS_HOST=localhost
 ```
 
 密码里可以包含任意字母、数字或特殊符号，系统会自动处理。
@@ -52,7 +62,7 @@ docker compose ps
 curl -fsS http://127.0.0.1:17888/api/readyz
 ```
 
-看到两个服务都是 `healthy`，且第二条命令返回 `ok`，就说明 Archer 和数据库都准备好了。
+看到 `postgres` 和 `archer` 为 `healthy`、`caddy` 为 `running`，且第二条命令返回 `ok`，就说明服务已准备就绪。
 
 ### 第 4 步：拿初始密码并登录
 
@@ -62,10 +72,10 @@ curl -fsS http://127.0.0.1:17888/api/readyz
 docker compose exec archer docker-entrypoint.sh agentd bootstrap-password
 ```
 
-拿到初始密码后，按[登录与连接服务器](web.md)登录 `admin` 并立刻改成自己的新密码。
+拿到初始密码后，打开 `https://<你的 ARCHER_TLS_HOST>/`（例如本机 `https://localhost/`），按[登录与连接服务器](web.md)登录 `admin` 并立刻改成自己的新密码。
 
 !!! note
-    为了安全，Archer 默认只能从服务器本机（`127.0.0.1:17888`）访问。想让团队同事从其他电脑打开，请接着配置[HTTPS 与反向代理](https-and-proxy.md)。
+    默认使用内置自签 HTTPS（`ARCHER_TLS_MODE=internal`），首次在浏览器打开会有自签证书提示。导出一次根证书安装到设备即可消除警告（也可切换为公网自动证书或企业已有证书），详见[HTTPS 与反向代理](https-and-proxy.md#caddy-tls)。
 
 ## 方式二：接入公司已有的 PostgreSQL { #external-postgres }
 
@@ -80,13 +90,16 @@ cp .env.example .env
 
 ```dotenv
 COMPOSE_PROJECT_NAME=archer
+COMPOSE_FILE=docker-compose.external-db.yml:docker-compose.tls.yml
 ARCHERSMART_DATABASE_URL=postgres://archer:YOUR_DB_PASSWORD@pg.example.internal:5432/archer?sslmode=require
+ARCHER_TLS_MODE=internal
+ARCHER_TLS_HOST=archer.internal
 ```
 
 3. 启动并确认返回 `ok`：
 
 ```sh
-docker compose -f docker-compose.external-db.yml up -d
+docker compose up -d
 curl -fsS http://127.0.0.1:17888/api/readyz
 ```
 
@@ -100,10 +113,14 @@ curl -fsS http://127.0.0.1:17888/api/readyz
           - ./ca.crt:/etc/archer/ca.crt:ro
     ```
 
-    在 `ARCHERSMART_DATABASE_URL` 末尾加上 `?sslmode=verify-full&sslrootcert=/etc/archer/ca.crt`，然后一起启动：
+    将连接地址中的 `?sslmode=require` 替换为 `?sslmode=verify-full&sslrootcert=/etc/archer/ca.crt`。在 `.env` 中更新 `COMPOSE_FILE`，保留内置 HTTPS 和数据库证书挂载。
+
+    ```dotenv
+    COMPOSE_FILE=docker-compose.external-db.yml:docker-compose.tls.yml:docker-compose.pg-tls.yml
+    ```
 
     ```sh
-    docker compose -f docker-compose.external-db.yml -f docker-compose.pg-tls.yml up -d
+    docker compose up -d
     ```
 
 ## 常用配置项说明 { #env-reference }
@@ -115,8 +132,10 @@ curl -fsS http://127.0.0.1:17888/api/readyz
 | `ARCHER_DB_PASSWORD` | 默认部署必填 | 自带数据库的密码，留空时无法启动。 |
 | `ARCHERSMART_DATABASE_URL` | 外接数据库必填 | 已有 PostgreSQL 16+ 的连接地址。 |
 | `COMPOSE_PROJECT_NAME` | 多套部署时修改 | 默认固定为 `archer`，防止以后移动部署目录时找不到旧数据。 |
-| `ARCHER_PORT` | 更换端口或开放内网时 | 默认 `127.0.0.1:17888`（只允许本机连）。改端口时建议把前面的地址一起写上。 |
-| `ARCHERSMART_TRUSTED_HTTP_HOSTS` | 开启 HTTPS 代理时必填 | 填用户实际访问的域名或 IP（非 443 端口要带端口），多个用逗号隔开。详见[HTTPS 与反向代理](https-and-proxy.md#trusted-hosts)。 |
+| `COMPOSE_FILE` | 切换数据库或关闭内置 Caddy 时 | 默认 `docker-compose.yml:docker-compose.tls.yml`（开箱带 HTTPS）；已有公司 Nginx 时改为 `docker-compose.yml`。 |
+| `ARCHER_TLS_MODE` / `ARCHER_TLS_HOST` | 开启内置 HTTPS 时 | 默认 `internal` 与 `localhost`；支持 `internal`（内网自签）、`acme`（公网自动证书）、`custom`（自有证书）。详见[HTTPS 与反向代理](https-and-proxy.md#caddy-tls)。 |
+| `ARCHER_PORT` | 更换内部端口或开放内网时 | 默认 `127.0.0.1:17888`（只允许本机连）。改端口时建议把前面的地址一起写上。 |
+| `ARCHERSMART_TRUSTED_HTTP_HOSTS` | 使用外置代理或多域名时 | 内置 Caddy 模式自动按 `ARCHER_TLS_HOST` 推导；外置反代时填浏览器访问的域名或 IP。详见[HTTPS 与反向代理](https-and-proxy.md#trusted-hosts)。 |
 | `ARCHER_VERSION` | 指定或升级版本时 | 默认 `latest`，可改为具体版本号。 |
 | `ARCHER_DATA_VOLUME_EXTERNAL` / `ARCHER_POSTGRES_VOLUME_EXTERNAL` | 生产环境防误删时 | 首次建好卷后再打开为 `true`，可防止误删数据，见[防止误删数据](backup-and-recovery.md#volume-protection)。 |
 
@@ -140,7 +159,7 @@ curl -fsS http://127.0.0.1:17888/api/readyz
 ```sh
 docker pull --platform linux/amd64 archersmart/archer:latest
 docker pull --platform linux/amd64 postgres:16
-# 如果打算用内置 Caddy 开 HTTPS，顺便把 caddy 也带上
+# 默认启用内置 Caddy HTTPS，请一并带上 caddy 镜像
 docker pull --platform linux/amd64 caddy:2-alpine
 
 docker save archersmart/archer:latest postgres:16 caddy:2-alpine | gzip > archer-images.tar.gz
