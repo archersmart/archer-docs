@@ -87,6 +87,26 @@ nav:
           - 时间与会话: user-guide/automation/schedule-and-session.md
           - 任务管理: user-guide/automation/manage.md
           - 结果推送: user-guide/automation/deliver-to-channel.md
+      - 行业工作台:
+          - 行业工作台概览: user-guide/workbenches/index.md
+          - 智能研发:
+              - 智能研发概览: user-guide/workbenches/research/index.md
+              - 创建、导入与草图起稿: user-guide/workbenches/research/projects-and-sketch.md
+              - 项目概览、3D 预览与导出: user-guide/workbenches/research/cad-and-overview.md
+              - CAD 工具箱与自定义技能: user-guide/workbenches/research/toolbox-and-skills.md
+          - 智能销售 · 销售订单:
+              - 销售订单概览: user-guide/workbenches/sales-orders/index.md
+              - 起步配置: user-guide/workbenches/sales-orders/setup.md
+              - 智能录单: user-guide/workbenches/sales-orders/enter-orders.md
+              - 订单历史: user-guide/workbenches/sales-orders/order-history.md
+              - 表单设置: user-guide/workbenches/sales-orders/form-settings.md
+              - 记忆管理: user-guide/workbenches/sales-orders/memory-management.md
+          - 设备管理:
+              - 设备管理概览: user-guide/workbenches/equipment/index.md
+              - 起步配置: user-guide/workbenches/equipment/setup.md
+              - 设备档案: user-guide/workbenches/equipment/devices.md
+              - 告警与分析: user-guide/workbenches/equipment/alerts-and-analysis.md
+              - 智能巡检: user-guide/workbenches/equipment/inspections.md
       - 用户与认证:
           - 概览: user-guide/access/index.md
           - 工作区与成员: user-guide/access/workspaces.md
@@ -102,5 +122,8 @@ nav:
           - Wiki 常见问题: help/wiki-faq.md
           - 消息渠道常见问题: help/channels-faq.md
           - 自动化任务常见问题: help/automation-faq.md
+          - 销售订单常见问题: help/sales-orders-faq.md
+          - 智能研发常见问题: help/research-faq.md
+          - 设备管理常见问题: help/equipment-faq.md
       - 故障排查: troubleshooting.md
       - 版本说明: release-notes.md

@@ -87,6 +87,26 @@ nav:
           - Schedule & Session: user-guide/automation/schedule-and-session.md
           - Manage Tasks: user-guide/automation/manage.md
           - Deliver to Channels: user-guide/automation/deliver-to-channel.md
+      - Industry Workbenches:
+          - Industry Workbenches Overview: user-guide/workbenches/index.md
+          - Smart R&D:
+              - Smart R&D Overview: user-guide/workbenches/research/index.md
+              - Create, Import & Sketch: user-guide/workbenches/research/projects-and-sketch.md
+              - Project Overview, CAD Viewer & Export: user-guide/workbenches/research/cad-and-overview.md
+              - CAD Toolbox & Custom Skills: user-guide/workbenches/research/toolbox-and-skills.md
+          - Smart Sales · Sales Orders:
+              - Sales Orders Overview: user-guide/workbenches/sales-orders/index.md
+              - Setup: user-guide/workbenches/sales-orders/setup.md
+              - Order Entry: user-guide/workbenches/sales-orders/enter-orders.md
+              - Order History: user-guide/workbenches/sales-orders/order-history.md
+              - Form Settings: user-guide/workbenches/sales-orders/form-settings.md
+              - Memory Management: user-guide/workbenches/sales-orders/memory-management.md
+          - Equipment Management:
+              - Equipment Management Overview: user-guide/workbenches/equipment/index.md
+              - Setup: user-guide/workbenches/equipment/setup.md
+              - Device Registry: user-guide/workbenches/equipment/devices.md
+              - Alerts and Analysis: user-guide/workbenches/equipment/alerts-and-analysis.md
+              - Smart Inspections: user-guide/workbenches/equipment/inspections.md
       - Users & auth:
           - Overview: user-guide/access/index.md
           - Workspaces & Members: user-guide/access/workspaces.md
@@ -102,5 +122,8 @@ nav:
           - Wiki FAQ: help/wiki-faq.md
           - Channels FAQ: help/channels-faq.md
           - Automation FAQ: help/automation-faq.md
+          - Sales Orders FAQ: help/sales-orders-faq.md
+          - Smart R&D FAQ: help/research-faq.md
+          - Equipment Management FAQ: help/equipment-faq.md
       - Troubleshooting: troubleshooting.md
       - Release Notes: release-notes.md

@@ -59,3 +59,4 @@
 - 了解长期记忆如何与 Wiki 知识库、Skills 技能和智能体配置协同：[RSI 自进化](rsi-self-improvement.md)
 - 将可跨项目共享的文档与有效回答沉淀到团队知识库：[Wiki 概览](wiki/index.md)
 - 把高频验证过的操作步骤固化为可复用技能：[Skills 技能](skills.md)
+- 在智能销售工作台中以表格与图谱管理客户简称与归属绑定：[记忆管理](workbenches/sales-orders/memory-management.md)

@@ -14,6 +14,62 @@ _Avoid_: Archer 助手、个人 AI 助手、本系统 / Archer Assistant, person
 Manufacturing-specific workspaces built on the **Archer** foundation: 「智能研发」(`Smart R&D`), 「APS 协同」(`APS collaboration`), 「智能供应链」(`Smart supply chain`), 「智能销售」(`Smart sales`), and 「设备管理」(`Equipment management`).
 _Avoid_: 业务插件、垂类模块 / business plugin, vertical module
 
+**销售订单工作台 / Sales orders workbench**:
+The order-entry and tracking workspace under 「智能销售 → 销售订单」(`Smart sales → Sales orders`), comprising 「概览」(`Overview`), 「录单」(`Order entry`), 「订单历史」(`Order history`), and admin-only 「表单设置」(`Form settings`) and 「记忆管理」(`Memory management`).
+_Avoid_: 订单管理模块、录单插件 / order management plugin
+
+**起步配置 / Setup**:
+The three-step administrator wizard under 「销售订单 · 起步配置」(`Sales orders · Setup`) that connects ERP API **数据源** (`Data sources`), selects 「订单操作」(`Order actions`), and binds a 「录单表单」(`Order form`) per ERP.
+_Avoid_: 初始化向导、全局数据配置 / initialization wizard
+
+**录单表单 / Order form**:
+A reusable field template managed in 「表单设置」(`Form settings`) that defines field keys, localized display names, visibility, required/read-only rules, and AI extraction guidance for order confirmation cards and order details.
+_Avoid_: 订单模板、草稿表单 / draft form
+
+**订单草稿 / Order draft**:
+An order entry instance prepared by the assistant in a 「录单」(`Order entry`) session for operator review and editing before human approval and ERP submission. Tied to a single target ERP and regenerated whenever the target ERP changes.
+_Avoid_: 录单表单、已提交订单 / submitted order
+
+**订单历史 / Order history**:
+The audit and follow-up view under 「销售订单 → 订单历史」(`Sales orders → Order history`) offering 「订单台账」(`Order ledger`, one row per order grouped by ERP source and order number) and 「操作流水」(`Individual writes`, one row per external write attempt).
+_Avoid_: 订单管理、操作日志 / order management, generic audit log
+
+**免修改提交率 / Submitted without edits**:
+The overview metric measuring the share of reviewed orders submitted directly from confirmation cards without manual edits to fields such as quantity or delivery date (「直接提交」`Without edits` vs 「修改后提交」`With edits`).
+_Avoid_: 识别准确率、自动通过率 / OCR accuracy
+
+**记忆规则 / Memory rule**:
+A structured convention managed in 「记忆管理」(`Memory management`) on top of the sales **项目记忆** (`Project memory`), divided into 「字段映射」(`Field mapping`, spoken shorthand to target value) and 「归属绑定」(`Binding`, subject relation to target value), viewable as a table or knowledge graph.
+_Avoid_: 业务词典、硬编码映射表 / static dictionary
+
+**研发设计项目 / Design project**:
+An isolated personal CAD project created under 「智能研发」(`Smart R&D`) with its own files, **项目概览** (`Overview`), checks, exports, and **会话** (`Sessions`), kept separate from regular sidebar project trees and visible to workspace admins in 「只读审阅」(`Read-only review`) mode.
+_Avoid_: 普通项目、CAD 文件夹 / regular project, local CAD folder
+
+**CAD 工具箱 / CAD Toolbox**:
+The categorized catalog of 42 built-in mechanical, checking, manufacturing, and documentation workflows plus workspace 「我的技能」(`My skills`) inside 「智能研发」(`Smart R&D`), hidden from the general Skills catalog and standard chat profiles.
+_Avoid_: 通用技能页、CAD 插件商店 / general Skills page, plugin store
+
+**工作概览 / Work overview**:
+The default operations dashboard under 「设备管理」(`Equipment management`) showing workspace equipment KPIs, monitoring health, 「每日简报」(`Daily briefing`), 「Agent 发现」(`Agent findings`) with inline trends, and personal tasks.
+_Avoid_: 设备首页、监控大屏 / generic dashboard
+
+**设备档案 / Device registry**:
+The workspace asset register under 「设备管理 → 设备档案」(`Equipment → Device registry`) populated by Excel or data-source import, linking each asset code to online telemetry/alarm sources, OEE/utilization trends, external repair history, and priority Wiki manuals.
+_Avoid_: 资产库、静态设备表 / static asset sheet
+
+**监控规则 / Monitoring rule**:
+An administrator-configured rule in 「设备管理」(`Equipment management`) binding a mapped data source and selected devices to alarm codes and/or trend measurements, optional decision model screening, notification targets, shift contacts, and escalation schedules.
+_Avoid_: 告警阈值、定时巡检任务 / standalone threshold
+
+**恢复条件 / Recovery criteria**:
+Administrator-confirmed continuous telemetry thresholds (metric, unit, operating condition, bounds, duration, and sample gap) used under 「维修与复查」(`Repair and verification`) to verify whether a device returned to normal readings. Confirming recovery never authorizes 「复产许可」(`Production release`).
+_Avoid_: 复产许可、自动复机条件 / production release sign-off
+
+**智能巡检策略 / Smart inspection policy**:
+A governed reading-check rule under 「设备管理 → 智能巡检」(`Equipment → Smart inspections`) over devices and measurements from an enabled **监控规则** (`Monitoring rule`), supporting daily, risk-triggered, and post-repair checks, non-notifying 「试运行」(`Trial run`), and admin authorization.
+_Avoid_: 定时任务、人工点检表 / generic cron job, paper checklist
+
 ### Organization & Collaboration / 组织与日常协同
 
 **登录方式 / Sign-in method**:
@@ -76,7 +132,7 @@ _Avoid_: 只读模式、工作区写入、完全访问
 ### Data, Knowledge & Self-Improvement / 数据、知识与自进化底座
 
 **数据源 / Data source**:
-Read-only connection to an external business database (MySQL, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB, Redis) or REST/Swagger API managed under 「数据接入」(`Data Ingestion`).
+Connection to an external business database (MySQL, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB, Redis — strictly read-only) or a REST/Swagger API (read queries plus controlled write actions guarded by draft confirmation and human approval) managed under 「数据接入」(`Data Ingestion`).
 _Avoid_: 外部库、数据连接器 / external DB, data connector
 
 **工业本体 / Industrial Ontology**:

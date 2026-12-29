@@ -163,9 +163,9 @@ Archer 采用三层解耦架构。底座先对齐企业事实与业务口径，�
 在通用项目工作台之外，Archer 内置 5 个制造行业工作台。各工作台共享底层的数据接入、工业本体与 Wiki 知识库。管理员按工作区与角色按需分配，避免重复建设信息孤岛：
 
 <div class="archer-workbench-grid" markdown="1">
-<div class="archer-workbench-tile">
+<div class="archer-workbench-tile" markdown="1">
   <div class="archer-workbench-tile__title">智能研发</div>
-  <p class="archer-workbench-tile__desc">解析图纸资料，检索工艺规范，结合 Wiki 知识库沉淀设计经验。</p>
+  <p class="archer-workbench-tile__desc">支持独立研发设计项目、草图起稿、42 项 CAD 工具箱、3D / 工程图交互与一键导出。[查看智能研发指南](user-guide/workbenches/research/index.md)</p>
 </div>
 <div class="archer-workbench-tile">
   <div class="archer-workbench-tile__title">APS 协同</div>
@@ -175,13 +175,13 @@ Archer 采用三层解耦架构。底座先对齐企业事实与业务口径，�
   <div class="archer-workbench-tile__title">智能供应链</div>
   <p class="archer-workbench-tile__desc">围绕库存状态、物料齐套与采购异常，开展跨部门数据核对与协同分析。</p>
 </div>
-<div class="archer-workbench-tile">
+<div class="archer-workbench-tile" markdown="1">
   <div class="archer-workbench-tile__title">智能销售</div>
-  <p class="archer-workbench-tile__desc">支持经营分析、订单跟进与客户资料协同，确保产销使用同一套指标口径。</p>
+  <p class="archer-workbench-tile__desc">提供销售订单概览、多模态智能录单、审批写入 ERP、交期提醒与订单历史追踪。[查看销售订单指南](user-guide/workbenches/sales-orders/index.md)</p>
 </div>
-<div class="archer-workbench-tile">
+<div class="archer-workbench-tile" markdown="1">
   <div class="archer-workbench-tile__title">设备管理</div>
-  <p class="archer-workbench-tile__desc">关联设备台账、运行记录与运维手册，辅助故障溯源与班次巡检协同。</p>
+  <p class="archer-workbench-tile__desc">整合设备档案、在线测点与告警监控、Agent 根因分析、智能巡检与维修复查。[查看设备管理指南](user-guide/workbenches/equipment/index.md)</p>
 </div>
 </div>
 
@@ -245,5 +245,6 @@ Archer 兼容制造企业常见的业务数据源、消息平台、模型类型�
 | 了解长期记忆、Wiki 与 Skills 组合自进化 | [RSI 自进化](user-guide/rsi-self-improvement.md) · [项目记忆](user-guide/project-memory.md) · [Skills 技能](user-guide/skills.md) |
 | 搭建可溯源的设备手册与文档知识库 | [Wiki 概览](user-guide/wiki/index.md) |
 | 在飞书或 Slack 中使用并配置定时推送 | [渠道概览](user-guide/channels/index.md) · [自动化任务概览](user-guide/automation/index.md) |
+| 使用行业工作台（智能研发、智能销售、设备管理） | [行业工作台概览](user-guide/workbenches/index.md) · [智能研发](user-guide/workbenches/research/index.md) · [销售订单](user-guide/workbenches/sales-orders/index.md) · [设备管理](user-guide/workbenches/equipment/index.md) |
 | 跟着带附件的完整示例演练一次 | [整理交接班记录教程](tutorials/shift-handover.md) |
 | 排查登录、模型或连接异常 | [故障排查](troubleshooting.md) · [平台常见问题](faq.md) |

@@ -59,3 +59,4 @@ Archer enforces four safeguards to prevent wrong guesses or sensitive data from 
 - See how long-term memory works with Wiki, Skills, and Agent Profiles: [RSI Self-Improvement](rsi-self-improvement.md)
 - Store shared documents and verified replies in a team knowledge base: [Wiki Overview](wiki/index.md)
 - Turn verified recurring steps into reusable Skills: [Skills](skills.md)
+- Manage customer shorthands and entity bindings as a table or graph in Smart sales: [Memory management](workbenches/sales-orders/memory-management.md)

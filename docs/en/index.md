@@ -163,9 +163,9 @@ See [Workspaces & Members](user-guide/access/workspaces.md), [Roles & Permission
 Beyond the general project workbench, Archer includes 5 built-in manufacturing workbenches. All workbenches share the same data ingestion, Industrial Ontology, and Wiki foundation. Administrators assign them by workspace and role to prevent duplicate information silos:
 
 <div class="archer-workbench-grid" markdown="1">
-<div class="archer-workbench-tile">
+<div class="archer-workbench-tile" markdown="1">
   <div class="archer-workbench-tile__title">Smart R&D</div>
-  <p class="archer-workbench-tile__desc">Parse engineering drawings, search process specifications, and capture design experience with Wiki.</p>
+  <p class="archer-workbench-tile__desc">Isolated design projects, 2D sketching, 42-tool CAD Toolbox, 3D/drawing Viewer, and one-click export. [View Smart R&D Guide](user-guide/workbenches/research/index.md)</p>
 </div>
 <div class="archer-workbench-tile">
   <div class="archer-workbench-tile__title">APS collaboration</div>
@@ -175,13 +175,13 @@ Beyond the general project workbench, Archer includes 5 built-in manufacturing w
   <div class="archer-workbench-tile__title">Smart supply chain</div>
   <p class="archer-workbench-tile__desc">Run cross-department data checks and analysis on inventory status, material readiness, and purchasing exceptions.</p>
 </div>
-<div class="archer-workbench-tile">
+<div class="archer-workbench-tile" markdown="1">
   <div class="archer-workbench-tile__title">Smart sales</div>
-  <p class="archer-workbench-tile__desc">Support business analysis, order tracking, and customer documentation so production and sales share one set of metrics.</p>
+  <p class="archer-workbench-tile__desc">Sales orders overview, multimodal order entry, approval-gated ERP writes, delivery reminders, and order history tracking. [View Sales Orders Guide](user-guide/workbenches/sales-orders/index.md)</p>
 </div>
-<div class="archer-workbench-tile">
+<div class="archer-workbench-tile" markdown="1">
   <div class="archer-workbench-tile__title">Equipment management</div>
-  <p class="archer-workbench-tile__desc">Connect equipment registers, operating logs, and maintenance manuals for fault tracing and shift inspections.</p>
+  <p class="archer-workbench-tile__desc">Device registry, live telemetry and alarm monitoring, Agent root-cause analysis, smart inspections, and repair verification. [View Equipment Guide](user-guide/workbenches/equipment/index.md)</p>
 </div>
 </div>
 
@@ -245,5 +245,6 @@ For hardware, software, and network requirements, see [Requirements](installatio
 | Learn how long-term memory, Wiki, and Skills evolve together | [RSI Self-Improvement](user-guide/rsi-self-improvement.md) · [Project Memory](user-guide/project-memory.md) · [Skills](user-guide/skills.md) |
 | Build a source-cited knowledge base for manuals and documents | [Wiki Overview](user-guide/wiki/index.md) |
 | Collaborate in Feishu or Slack and schedule delivery | [Channels Overview](user-guide/channels/index.md) · [Automation Tasks Overview](user-guide/automation/index.md) |
+| Explore industry workbenches (Smart R&D, Smart sales, Equipment) | [Workbenches Overview](user-guide/workbenches/index.md) · [Smart R&D](user-guide/workbenches/research/index.md) · [Sales Orders](user-guide/workbenches/sales-orders/index.md) · [Equipment](user-guide/workbenches/equipment/index.md) |
 | Walk through a full example with file attachments | [Shift Handover Walkthrough](tutorials/shift-handover.md) |
 | Fix sign-in, model, or connection issues | [Troubleshooting](troubleshooting.md) · [General FAQ](faq.md) |
