@@ -111,7 +111,7 @@ After your first conversation, connect your business data, documents, and messag
 
 | Goal | Quick path | Documentation |
 | --- | --- | --- |
-| Query business data with unified metric definitions | Add a read-only database or API data source in **Data Management → Data Ingestion**, then define columns, measures, and joins in **Semantic models** | [Databases Overview](user-guide/data-sources/index.md) · [Semantic Modeling Overview](user-guide/semantic-modeling/index.md) |
+| Query business data with unified metric definitions | Seamlessly connect a business database or API data source in **Data Management → Data Ingestion**, then define columns, measures, and joins in **Semantic models** | [Databases Overview](user-guide/data-sources/index.md) · [Semantic Modeling Overview](user-guide/semantic-modeling/index.md) |
 | Cite equipment manuals and SOPs in chats | Open **Wiki** in the sidebar, create a knowledge base, import PDF, Office, or web sources, link it to a project, and query with `@Wiki` | [Wiki Overview](user-guide/wiki/index.md) |
 | Collaborate in Feishu and schedule report delivery | Open **Settings → Messaging platforms** to connect a Feishu bot by QR code, then create an automation task to deliver shift or line briefings to groups or direct chats | [Connect Feishu](user-guide/channels/connect-feishu.md) · [Create Task](user-guide/automation/create.md) |
 

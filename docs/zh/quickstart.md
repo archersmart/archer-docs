@@ -111,7 +111,7 @@ Archer 本身不包含大模型，发起对话前需要至少一个状态为「�
 
 | 扩展目标 | 快速路径 | 对应文档 |
 | --- | --- | --- |
-| 让团队按统一口径查询业务数据 | 在「数据管理 → 数据接入」添加只读数据库或 API 数据源，并在「语义模型」中定义列、度量与表间关系 | [数据库概览](user-guide/data-sources/index.md) · [语义建模概览](user-guide/semantic-modeling/index.md) |
+| 让团队按统一口径查询业务数据 | 在「数据管理 → 数据接入」无缝接入业务数据库或 API 数据源，并在「语义模型」中定义列、度量与表间关系 | [数据库概览](user-guide/data-sources/index.md) · [语义建模概览](user-guide/semantic-modeling/index.md) |
 | 让对话引用设备手册与操作规程 | 在左侧进入「Wiki」创建知识库并导入 PDF / Office / 网页资料，关联项目后在会话中用 `@Wiki` 提问 | [Wiki 概览](user-guide/wiki/index.md) |
 | 在飞书等聊天工具中使用并定时推送 | 在「设置 → 消息平台」扫码接入飞书机器人，再创建自动化任务将交接班或产线简报定时推到群聊/私聊 | [接入飞书](user-guide/channels/connect-feishu.md) · [创建自动化任务](user-guide/automation/create.md) |
 

@@ -1,6 +1,6 @@
 # 概览 { #overview }
 
-**Archer** 是面向制造企业的工业 AI 平台（工业 AI Harness 底座）。它只读接入既有数据库与业务接口，用**工业本体（Ontology）**统一全厂业务概念、指标口径与规则。团队还可以组合**长期记忆**、**Wiki 知识库**、**Skills 技能**与**智能体配置**实现 [RSI 自进化](user-guide/rsi-self-improvement.md)，让全厂在桌面端、网页版与消息群中基于同一份受控事实协同工作。
+**Archer** 是面向制造企业的工业 AI 平台（工业 AI Harness 底座）。它无缝接入既有数据库与业务接口，用**工业本体（Ontology）**统一全厂业务概念、指标口径与规则。团队还可以组合**长期记忆**、**Wiki 知识库**、**Skills 技能**与**智能体配置**实现 [RSI 自进化](user-guide/rsi-self-improvement.md)，让全厂在桌面端、网页版与消息群中基于同一份受控事实协同工作。
 
 ## 谁适合使用 Archer { #target-customers }
 
@@ -20,7 +20,7 @@ Archer 面向跨部门协作密集、数据安全要求高的制造企业。典�
 <div class="archer-audience-card">
   <span class="archer-audience-card__tag">IT 与运维</span>
   <div class="archer-audience-card__title">企业 IT 与平台管理员</div>
-  <p class="archer-audience-card__desc">零改造只读接入既有 ERP、MES、WMS 与 EAM 系统。在纯内网环境中统一管理模型服务商、工作区权限与审计日志。</p>
+  <p class="archer-audience-card__desc">零改造无缝接入既有 ERP、MES、WMS 与 EAM 系统。在纯内网环境中统一管理模型服务商、工作区权限与审计日志。</p>
 </div>
 </div>
 
@@ -33,7 +33,7 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
 | 常见做法 | 落地痛点 | Archer 的做法 |
 | --- | --- | --- |
 | 各岗位独立使用个人 AI 工具 | 表格和提示词散落在个人电脑，同一指标各算各的账。员工离职后，一线经验随即流失。 | 先用**数据源**与**工业本体**统一全厂概念、口径和规则。再通过 **Wiki 知识库**、**项目记忆**与 **RSI 自进化**将经验沉淀为企业资产。 |
-| 传统工业软件重度定制 | 实施周期长，必须配合软件改造业务流程。规则写死在代码里，交付后难以随业务调整。 | 零改造只读直连既有数据库与接口，先从单个高痛点场景上线。沉淀的**工业本体**、**Skills 技能**与 **RSI 经验**可持续演进，并跨工作区和跨厂区复用。 |
+| 传统工业软件重度定制 | 实施周期长，必须配合软件改造业务流程。规则写死在代码里，交付后难以随业务调整。 | 零改造无缝接入既有数据库与接口，先从单个高痛点场景上线。沉淀的**工业本体**、**Skills 技能**与 **RSI 经验**可持续演进，并跨工作区和跨厂区复用。 |
 | 绑定单一模型厂商、缺乏护栏 | 业务受限于单一厂商，无法按任务或安全级别选用公有云与私有模型。缺乏隔离与审批约束，数据外泄和误写生产库风险高。 | 坚持**模型中立**，同一工作区可并行接入公有云与内网私有模型，并按会话或智能体配置灵活切换。支持 **Docker** 私有部署，底层只读拦截写库，执行全程可追踪、可解释、可溯源。 |
 
 ## 核心产品优势 { #advantages }
@@ -59,7 +59,7 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
   <span class="archer-card__title">数据安全与执行可溯源</span>
 </div>
 <div class="archer-card__body" markdown="1">
-零改造只读接入既有数据库与 API，底层强制拦截写库，关键操作须经人工审批。Agent 每次执行均留存轨迹、工具调用与审计日志，回答附原文与口径溯源，全程可追踪、可解释、可核验。[会话权限](user-guide/session-permissions.md) · [审计日志](user-guide/access/audit.md) · [数据接入](user-guide/data-sources/index.md)
+零改造无缝接入既有数据库与 API，关键操作须经草稿核对与人工审批。Agent 每次执行均留存轨迹、工具调用与审计日志，回答附原文与口径溯源，全程可追踪、可解释、可核验。[会话权限](user-guide/session-permissions.md) · [审计日志](user-guide/access/audit.md) · [数据接入](user-guide/data-sources/index.md)
 </div>
 </div>
 
@@ -116,8 +116,8 @@ Archer 先建统一的事实与知识底座，再让各岗位协同使用 AI。�
 
 Archer 采用三层解耦架构。底座先对齐企业事实与业务口径，再向上承接通用协同入口与行业工作台：
 
-- **基础生态层**：只读对接企业既有 ERP、MES、WMS、EAM 数据库与接口，导入非结构化工业文档。底层坚持**模型中立**，可按需接入公有云或企业内网私有模型服务。
-- **Archer 核心底座层**：整合只读数据接入、工业本体（含语义模型）、Wiki 知识库、工业 RSI 递归自进化、自动化任务与多工作区治理。不同岗位始终读取同一份受控事实，经验在人工审核下持续进化。
+- **基础生态层**：无缝接入企业既有 ERP、MES、WMS、EAM 数据库与接口，导入非结构化工业文档。底层坚持**模型中立**，可按需接入公有云或企业内网私有模型服务。
+- **Archer 核心底座层**：整合无缝数据接入、工业本体（含语义模型）、Wiki 知识库、工业 RSI 递归自进化、自动化任务与多工作区治理。不同岗位始终读取同一份受控事实，经验在人工审核下持续进化。
 - **应用与协同层**：提供桌面版、团队网页版、9 大消息渠道与内置行业工作台。各角色按授权范围在日常工作流中协作。
 
 <div class="archer-diagram-wrap archer-only-light" markdown="1">
@@ -164,7 +164,7 @@ Archer 采用三层解耦架构。底座先对齐企业事实与业务口径，�
 
 <div class="archer-workbench-grid" markdown="1">
 <div class="archer-workbench-tile" markdown="1">
-  <div class="archer-workbench-tile__title">智能研发</div>
+  <div class="archer-workbench-tile__title">智能研发（Experimental）</div>
   <p class="archer-workbench-tile__desc">支持独立研发设计项目、草图起稿、42 项 CAD 工具箱、3D / 工程图交互与一键导出。[查看智能研发指南](user-guide/workbenches/research/index.md)</p>
 </div>
 <div class="archer-workbench-tile">
@@ -191,7 +191,7 @@ Archer 兼容制造企业常见的业务数据源、消息平台、模型类型�
 
 <div class="archer-eco-groups" markdown="1">
 <div class="archer-eco-group" markdown="1">
-<div class="archer-eco-group__label">业务数据源（只读直连）</div>
+<div class="archer-eco-group__label">业务数据源（无缝接入）</div>
 <div class="archer-eco-pills" markdown="1">
 [MySQL](user-guide/data-sources/mysql.md){ .archer-eco-pill }
 [PostgreSQL](user-guide/data-sources/postgresql.md){ .archer-eco-pill }

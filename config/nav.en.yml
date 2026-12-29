@@ -89,7 +89,7 @@ nav:
           - Deliver to Channels: user-guide/automation/deliver-to-channel.md
       - Industry Workbenches:
           - Industry Workbenches Overview: user-guide/workbenches/index.md
-          - Smart R&D:
+          - Smart R&D (Experimental):
               - Smart R&D Overview: user-guide/workbenches/research/index.md
               - Create, Import & Sketch: user-guide/workbenches/research/projects-and-sketch.md
               - Project Overview, CAD Viewer & Export: user-guide/workbenches/research/cad-and-overview.md

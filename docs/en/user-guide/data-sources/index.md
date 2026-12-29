@@ -1,6 +1,6 @@
 # Databases Overview { #_1 }
 
-The **Data Ingestion** page under **Data Management > Data Ingestion** connects your business databases to Archer. Archer accesses these databases in read-only mode. It reads table schemas, builds semantic models, and answers data questions without writing to or changing your business data.
+The **Data Ingestion** page under **Data Management > Data Ingestion** connects your business databases seamlessly to Archer. Once connected, you can inspect table schemas, build semantic models, and answer data questions with consistent business definitions.
 
 Main capabilities:
 

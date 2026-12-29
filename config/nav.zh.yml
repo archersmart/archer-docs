@@ -89,7 +89,7 @@ nav:
           - 结果推送: user-guide/automation/deliver-to-channel.md
       - 行业工作台:
           - 行业工作台概览: user-guide/workbenches/index.md
-          - 智能研发:
+          - 智能研发（Experimental）:
               - 智能研发概览: user-guide/workbenches/research/index.md
               - 创建、导入与草图起稿: user-guide/workbenches/research/projects-and-sketch.md
               - 项目概览、3D 预览与导出: user-guide/workbenches/research/cad-and-overview.md

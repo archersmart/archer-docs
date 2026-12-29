@@ -1,5 +1,8 @@
 # Smart R&D Overview { #research-overview }
 
+!!! info "Experimental feature"
+    The **Smart R&D** CAD workbench is currently **Experimental**. Workflows, CAD runtime dependencies, and platform support are actively evolving.
+
 The **Smart R&D** workbench lives under **Industry Workbenches → Smart R&D**. Built for mechanical, electronics, and manufacturing design engineers, it combines isolated **Design projects**, 2D sketch drafting and templates, embedded 3D CAD and engineering drawing views, a 42-tool **CAD Toolbox**, and one-click supplier package export without running an LLM turn.
 
 ## How Smart R&D Differs From the General Project Workbench { #vs-general-workbench }

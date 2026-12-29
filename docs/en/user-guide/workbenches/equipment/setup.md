@@ -5,7 +5,7 @@ This guide walks workspace admins through **Equipment → Setup** to complete **
 ## Prerequisites { #prerequisites }
 
 - **Workspace admin** or **Platform admin** permissions for the current workspace.
-- An equipment list (`.xlsx` spreadsheet, or a connected database / read-only API data source with a semantic model).
+- An equipment list (`.xlsx` spreadsheet, or a connected database / API data source with a semantic model).
 - For live telemetry and alarms, assign your SCADA, time-series, or operational data source to **Equipment management** under **Data Ingestion** and model the relevant tables or endpoints; see [Databases Overview](../../data-sources/index.md) and [Semantic Modeling Overview](../../semantic-modeling/index.md).
 - To deliver alert notifications to Feishu, DingTalk, WeCom, or Slack chats, connect the channel bot first and send a message from the target chat; see [Channels Overview](../../channels/index.md).
 

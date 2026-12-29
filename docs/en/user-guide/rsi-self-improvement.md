@@ -35,7 +35,7 @@ Archer structures self-improvement into two loops: **in-task (session-level)** a
 ### 1. In-Task Loop: Continuous Correction and Continuation Inside a Session
 
 1. **Inject live context**: Before each turn, Archer loads the active [Agent profile](settings/agent-profiles.md) and its guardrails. It injects [Industrial Ontology](semantic-modeling/index.md) definitions, adds [Project memory](project-memory.md) within budget, and exposes enabled [Skills](skills.md).
-2. **Execute with controls and evidence**: Archer runs read-only business queries using Industrial Ontology definitions and searches SOPs with `@Wiki` to cite source passages. Sensitive actions require human confirmation under [Session Permissions & Approvals](session-permissions.md), and full traces stay auditable.
+2. **Execute with controls and evidence**: Archer queries business data using Industrial Ontology definitions and searches SOPs with `@Wiki` to cite source passages. Sensitive actions require human confirmation under [Session Permissions & Approvals](session-permissions.md), and full traces stay auditable.
 3. **Update session memory automatically**: When a completed turn produces confirmed progress or decisions, Archer updates the session memory note under the project folder. Both manual notes and automated summaries are preserved so long tasks resume accurately in later turns.
 
 ### 2. Cross-Task Loop: Distill Experience and Feed It Back to the Team

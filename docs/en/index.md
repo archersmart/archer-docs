@@ -1,6 +1,6 @@
 # Overview { #overview }
 
-**Archer** is an industrial AI platform (industrial AI Harness foundation) for manufacturing enterprises. It connects read-only to existing databases and business APIs, and uses the **Industrial Ontology** to unify plant-wide business concepts, metric definitions, and business rules. Teams also combine **long-term memory**, **Wiki**, **Skills**, and **Agent profiles** to enable [RSI Self-Improvement](user-guide/rsi-self-improvement.md). Every user collaborates on the same governed facts across the desktop app, web app, and messaging channels.
+**Archer** is an industrial AI platform (industrial AI Harness foundation) for manufacturing enterprises. It connects seamlessly to existing databases and business APIs, and uses the **Industrial Ontology** to unify plant-wide business concepts, metric definitions, and business rules. Teams also combine **long-term memory**, **Wiki**, **Skills**, and **Agent profiles** to enable [RSI Self-Improvement](user-guide/rsi-self-improvement.md). Every user collaborates on the same governed facts across the desktop app, web app, and messaging channels.
 
 ## Who Archer Is Built For { #target-customers }
 
@@ -20,7 +20,7 @@ Archer serves manufacturing enterprises with intensive cross-department collabor
 <div class="archer-audience-card">
   <span class="archer-audience-card__tag">IT & Operations</span>
   <div class="archer-audience-card__title">Enterprise IT and platform administrators</div>
-  <p class="archer-audience-card__desc">Connect read-only to existing ERP, MES, WMS, and EAM systems with zero changes to source systems. Manage model providers, workspace permissions, and audit logs centrally inside private networks.</p>
+  <p class="archer-audience-card__desc">Connect seamlessly to existing ERP, MES, WMS, and EAM systems with zero changes to source systems. Manage model providers, workspace permissions, and audit logs centrally inside private networks.</p>
 </div>
 </div>
 
@@ -33,7 +33,7 @@ Archer builds a unified foundation of facts and knowledge first, then lets every
 | Common approach | Operational pain points | How Archer works |
 | --- | --- | --- |
 | Standalone personal AI tools per role | Spreadsheets and prompts scatter across personal computers. Different teams calculate the same metric in different ways. Frontline experience disappears when staff leave. | Unify plant-wide concepts, metric definitions, and rules first with **Data Sources** and **Industrial Ontology**. Turn experience into enterprise assets through **Wiki**, **Project memory**, and **Industrial RSI**. |
-| Heavy customization of legacy industrial software | Implementation takes months and forces workflows to fit the software. Rules sit hardcoded in code and are hard to adjust after go-live. | Connect read-only to existing databases and APIs with zero changes to source systems. Start with one high-pain workflow. Evolve your **Industrial Ontology**, **Skills**, and **RSI** assets over time, and reuse them across workspaces and plants. |
+| Heavy customization of legacy industrial software | Implementation takes months and forces workflows to fit the software. Rules sit hardcoded in code and are hard to adjust after go-live. | Connect seamlessly to existing databases and APIs with zero changes to source systems. Start with one high-pain workflow. Evolve your **Industrial Ontology**, **Skills**, and **RSI** assets over time, and reuse them across workspaces and plants. |
 | Single model vendor lock-in without guardrails | Teams cannot choose cloud or private models by task or security level. Weak isolation and missing approvals raise the risk of data leaks and accidental writes to production databases. | Stay **model-neutral**. Connect cloud and on-premises private models in the same workspace and switch models per session or Agent profile. Deploy privately with **Docker**, block database writes at the platform layer, and keep every run traceable, explainable, and verifiable. |
 
 ## Core Product Strengths { #advantages }
@@ -59,7 +59,7 @@ Build autonomous, controllable **sovereign AI** with desktop and air-gapped Dock
   <span class="archer-card__title">Data security and traceable execution</span>
 </div>
 <div class="archer-card__body" markdown="1">
-Connect read-only to existing databases and APIs with zero changes to source systems. Archer blocks database writes at the core layer and requires human approval for sensitive actions. Every Agent run records trajectories, tool calls, and audit logs, with source citations and metric definitions for full verification. [Session Permissions](user-guide/session-permissions.md) · [Audit Log](user-guide/access/audit.md) · [Data Ingestion](user-guide/data-sources/index.md)
+Connect seamlessly to existing databases and APIs with zero changes to source systems. Sensitive actions require draft verification and human approval. Every Agent run records trajectories, tool calls, and audit logs, with source citations and metric definitions for full verification. [Session Permissions](user-guide/session-permissions.md) · [Audit Log](user-guide/access/audit.md) · [Data Ingestion](user-guide/data-sources/index.md)
 </div>
 </div>
 
@@ -116,8 +116,8 @@ Connect 9 messaging channels, including Feishu, WeCom, DingTalk, and Slack, to a
 
 Archer uses a three-layer decoupled architecture. The foundation aligns enterprise facts and business definitions first, then powers shared collaboration tools and industry workbenches:
 
-- **Base Ecosystem Layer**: Connects read-only to existing ERP, MES, WMS, and EAM databases and APIs, and imports unstructured industrial documents. Stays **model-neutral** so you can connect cloud or on-premises private model services on demand.
-- **Archer Core Foundation Layer**: Combines read-only data ingestion, Industrial Ontology (including semantic models), Wiki, Industrial RSI self-improvement, automation tasks, and multi-workspace governance. Every role reads the same governed facts, and team experience improves under human review.
+- **Base Ecosystem Layer**: Connects seamlessly to existing ERP, MES, WMS, and EAM databases and APIs, and imports unstructured industrial documents. Stays **model-neutral** so you can connect cloud or on-premises private model services on demand.
+- **Archer Core Foundation Layer**: Combines seamless data ingestion, Industrial Ontology (including semantic models), Wiki, Industrial RSI self-improvement, automation tasks, and multi-workspace governance. Every role reads the same governed facts, and team experience improves under human review.
 - **Application & Collaboration Layer**: Delivers the desktop app, team web app, 9 messaging channels, and built-in industry workbenches. Each role collaborates within its authorized scope in daily work.
 
 <div class="archer-diagram-wrap archer-only-light" markdown="1">
@@ -164,7 +164,7 @@ Beyond the general project workbench, Archer includes 5 built-in manufacturing w
 
 <div class="archer-workbench-grid" markdown="1">
 <div class="archer-workbench-tile" markdown="1">
-  <div class="archer-workbench-tile__title">Smart R&D</div>
+  <div class="archer-workbench-tile__title">Smart R&D (Experimental)</div>
   <p class="archer-workbench-tile__desc">Isolated design projects, 2D sketching, 42-tool CAD Toolbox, 3D/drawing Viewer, and one-click export. [View Smart R&D Guide](user-guide/workbenches/research/index.md)</p>
 </div>
 <div class="archer-workbench-tile">
@@ -191,7 +191,7 @@ Archer works with common manufacturing data sources, messaging platforms, model 
 
 <div class="archer-eco-groups" markdown="1">
 <div class="archer-eco-group" markdown="1">
-<div class="archer-eco-group__label">Business Data Sources (Read-Only Direct Connection)</div>
+<div class="archer-eco-group__label">Business Data Sources (Seamless Integration)</div>
 <div class="archer-eco-pills" markdown="1">
 [MySQL](user-guide/data-sources/mysql.md){ .archer-eco-pill }
 [PostgreSQL](user-guide/data-sources/postgresql.md){ .archer-eco-pill }

@@ -43,11 +43,11 @@ A structured convention managed in 「记忆管理」(`Memory management`) on to
 _Avoid_: 业务词典、硬编码映射表 / static dictionary
 
 **研发设计项目 / Design project**:
-An isolated personal CAD project created under 「智能研发」(`Smart R&D`) with its own files, **项目概览** (`Overview`), checks, exports, and **会话** (`Sessions`), kept separate from regular sidebar project trees and visible to workspace admins in 「只读审阅」(`Read-only review`) mode.
+An isolated personal CAD project created under 「智能研发（Experimental）」(`Smart R&D (Experimental)`) with its own files, **项目概览** (`Overview`), checks, exports, and **会话** (`Sessions`), kept separate from regular sidebar project trees and visible to workspace admins in 「只读审阅」(`Read-only review`) mode.
 _Avoid_: 普通项目、CAD 文件夹 / regular project, local CAD folder
 
 **CAD 工具箱 / CAD Toolbox**:
-The categorized catalog of 42 built-in mechanical, checking, manufacturing, and documentation workflows plus workspace 「我的技能」(`My skills`) inside 「智能研发」(`Smart R&D`), hidden from the general Skills catalog and standard chat profiles.
+The categorized catalog of 42 built-in mechanical, checking, manufacturing, and documentation workflows plus workspace 「我的技能」(`My skills`) inside 「智能研发（Experimental）」(`Smart R&D (Experimental)`), hidden from the general Skills catalog and standard chat profiles.
 _Avoid_: 通用技能页、CAD 插件商店 / general Skills page, plugin store
 
 **工作概览 / Work overview**:
@@ -132,7 +132,7 @@ _Avoid_: 只读模式、工作区写入、完全访问
 ### Data, Knowledge & Self-Improvement / 数据、知识与自进化底座
 
 **数据源 / Data source**:
-Connection to an external business database (MySQL, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB, Redis — strictly read-only) or a REST/Swagger API (read queries plus controlled write actions guarded by draft confirmation and human approval) managed under 「数据接入」(`Data Ingestion`).
+Seamless connection to an external business database (MySQL, PostgreSQL, SQL Server, SQLite, ClickHouse, MongoDB, Redis) or a REST/Swagger API managed under 「数据接入」(`Data Ingestion`), supporting unified queries and controlled write actions guarded by draft confirmation and human approval.
 _Avoid_: 外部库、数据连接器 / external DB, data connector
 
 **工业本体 / Industrial Ontology**:
