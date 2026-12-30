@@ -1,55 +1,52 @@
 # Projects & Chat { #_1 }
 
-## 1. Link projects
+Several projects can share a knowledge base. Once an administrator links a project, members with [read access](members-and-management.md) can look up information and check sources in project conversations.
 
-Linking projects requires administrator permissions. The knowledge base and the project must belong to the same workspace.
+## Link a knowledge base to a project
 
-You can also click **...** next to a project name in the sidebar. Select **Project Wiki** to view and manage its knowledge sources.
+Platform and workspace administrators can link a knowledge base and a project in the same workspace.
 
-1. Open the knowledge base and select **Linked projects** in the left sidebar.
-2. Click **Link project**, choose the target project from the list, and confirm.
-3. Return to the linked projects list and check the automatic retrieval status for that project. Use the switch to turn automatic retrieval on or off as needed.
+1. Open **Wiki** in the sidebar. On the **Book Club Wiki** card, click the project count at the bottom right, for example **0 linked projects**.
 
-You can also click **Project associations** on a knowledge base card in the Wiki list to open the linked projects dialog.
+    ![Linked project count on the knowledge base card](../../assets/wiki/library-project-entry.png){ width="420" }
 
-![Open project associations from the knowledge base list](../../assets/wiki/library-project-entry.png)
+2. Select **Weekend Book Club** from the project list and click **Link project**.
 
-![Select a project to link](../../assets/wiki/select-project.png)
+    ![Selecting Weekend Book Club in Linked projects](../../assets/wiki/select-project.png){ width="640" }
 
-One knowledge base can link to multiple projects so everyone uses the same shared content. Updates to the knowledge base appear in every linked project. Project associations define available knowledge sources, but members still need Read access to the knowledge base.
+3. Check that **Weekend Book Club** appears in the list with **Automatic retrieval enabled**.
 
-Turning off automatic retrieval for one project affects only that project. Removing an association stops future retrieval in that project while keeping the knowledge base sources and historical citations.
+If the knowledge base is already open, go to **Overview**, click **Manage** next to **Linked projects**, then click **Link project**. You can also open **… → Knowledge base settings → Linked projects** from the top right.
 
-## 2. Use Wiki in project conversations
+## Manage a project’s knowledge sources
 
-1. Open a project that has a linked knowledge base. Open an existing session or start a new one.
-2. Check the **Wiki** toggle near the input box. When it is on, Archer can retrieve from enabled, unarchived knowledge bases linked to the project that you have permission to read.
-3. Ask a specific question, such as: "Based on the Equipment Maintenance Knowledge Base, summarize the pre-start inspection steps and list the sources."
-4. Review the Wiki sources or citations in the answer and open the original document to verify them.
+Click **… → Project Wiki** next to the project in the sidebar to open **Project knowledge sources**. You can also click the project name under **Linked projects** on **Overview**. Administrators can choose **Manage association** in the **Linked projects** dialog.
 
-The toggle applies to all subsequent messages. If Archer shows **Wiki unavailable**, check that the project has a linked knowledge base, that automatic retrieval is on, and that you have Read access.
+- Click **Associate Wiki**, select the knowledge bases and click **Associate Wiki** to save. To create a new one, click **Create and associate**.
+- Toggle **Project automatic retrieval** for a knowledge base. The change applies from the next turn and affects only this project.
+- Click **Unlink** next to a knowledge base and confirm to stop retrieval from it. The knowledge base and previous citations remain available.
 
-### Override Wiki for a single message
+![Automatic retrieval enabled for Book Club Wiki in Project knowledge sources](../../assets/wiki/project-retrieval.png)
 
-Type `@` in the input box. When **Wiki · Search Wiki** appears, click it or press Tab to select it.
+## Look up knowledge in chat
 
-![Search Wiki suggestion after typing @](../../assets/wiki/wiki-mention-menu.png)
+1. Open or start a conversation in **Weekend Book Club**.
+2. Check the Wiki toggle next to the message box. With **Wiki on**, Archer can search linked knowledge bases where retrieval is enabled and you have read access. Switch to **Wiki off** to disable automatic retrieval for this conversation.
+3. To require a search for one message, start it with `@wiki` and a space. Try `@wiki When does book club registration close? Please cite the source.`
+4. Click a citation in the answer. Check the passage under **Wiki sources** and click **View original file** to verify it.
 
-After you select it, type your question. For example:
+![Wiki on and a question starting with @wiki in project chat](../../assets/wiki/wiki-mention-example.png)
 
-![Asking a question with @wiki](../../assets/wiki/wiki-mention-example.png)
+Use `@wiki off` before a message to skip Wiki for that turn. Neither command changes the conversation’s saved preference.
 
-- Type `@wiki What should I check before starting the equipment?` to require Wiki search for this turn.
-- Type `@wiki off Polish this paragraph...` to turn off Wiki for this turn.
+If you see only a crossed-out book icon, click it to check project links and retrieval settings. Confirm that the knowledge base is active and you have read access.
 
-Both commands apply only to the current message. `@wiki` requires an available project knowledge base. If Archer lacks enough evidence, check the notice and refine your question or add more sources.
+## Save an answer to Wiki
 
-## 3. Save an answer back to Wiki
+1. Check the answer, then click the **Save to Wiki** bookmark below it.
+2. Choose an active knowledge base linked to the project where you have contribution access. Check who can read the saved answer before sharing it.
+3. Click **Save to Wiki**. When the operation finishes, the tooltip changes to **Saved**. If it shows **Conflict pending**, go to **Overview → Processing & to-dos** in the destination knowledge base and click **Review** to [resolve the conflict](read-and-explore.md#conflicts).
 
-1. Click the **Save to Wiki** icon below a useful answer.
-2. In the dialog, choose a target knowledge base where you have write access. Review the visible linked projects and sharing scope, then click **Save to Wiki** to submit.
-3. Check the capture status. If the answer conflicts with existing knowledge, Archer does not overwrite it directly. Go to **Needs attention** / **Review proposals** on the Wiki **Overview** page to compare and confirm the change.
+![Choosing a destination in Save to Wiki](../../assets/wiki/capture-to-wiki.png){ width="480" }
 
-![Save answer to Wiki dialog](../../assets/wiki/capture-to-wiki.png)
-
-Capturing an answer saves only the reply text. It does not copy original files or grant access to source libraries. The saved content follows the target knowledge base permissions. You can also ask Archer in chat to save knowledge. If multiple writable knowledge bases exist, follow Archer's prompt to choose a destination. To learn how Wiki feedback combines with long-term memory and Skills for organizational self-improvement, see [RSI Self-Improvement](../rsi-self-improvement.md).
+Archer saves only the answer. The original files stay in the source knowledge base and require separate access. You can also ask Archer to save knowledge in chat. If several destinations are available, choose one when prompted. See [RSI Self-Improvement](../rsi-self-improvement.md) for how saved answers work with memory and Skills.

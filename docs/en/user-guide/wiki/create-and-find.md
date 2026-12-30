@@ -1,38 +1,35 @@
 # Create & Find { #_1 }
 
-## 1. Open Wiki
+Click **Wiki** in the left navigation bar. If the shortcut is hidden, open **More → Wiki**. Check the current workspace in the upper-right corner. The list shows the knowledge bases you can access.
 
-Select **Wiki** in the left navigation bar of Archer to open the knowledge base list for the current workspace. The list shows all knowledge bases you have permission to access. Check the top-right corner first to confirm that you are in the right workspace.
+![Wiki cards, filters and the New Wiki button](../../assets/wiki/library-list.png)
 
-![Knowledge base list](../../assets/wiki/library-list.png)
+## Create a knowledge base
 
-## 2. Create a knowledge base
+Platform and workspace administrators can create knowledge bases.
 
-Creating a knowledge base requires administrator permissions.
+1. Confirm the workspace and click **New Wiki** in the upper-right corner.
+2. Enter a **Knowledge library name**, such as `Book Club Wiki`. Use **Description** to explain what the knowledge base contains.
+3. Click **Create knowledge library**. When the new card appears, click its name to open it.
 
-1. Click **New Wiki** in the top-right corner of the Wiki list.
-2. Enter a **Knowledge library name**, such as "Equipment Maintenance Knowledge Base".
-3. Enter a **Description**, such as "Stores equipment operating procedures, maintenance logs, and troubleshooting guides".
-4. Click **Create knowledge library**. After creation succeeds, open the knowledge base from the list.
+![Name and description for the Book Club Wiki](../../assets/wiki/create-library.png){ width="624" }
 
-![Create knowledge library](../../assets/wiki/create-library.png)
+You can use a knowledge base on its own. To search it in project conversations, [link a project](use-in-projects.md). Administrators can also open **… → Project Wiki** next to a project and click **Create and associate** to create and link a knowledge base in one step.
 
-A knowledge base belongs to the current workspace. You can maintain it on its own and link it to projects later. If you create one from a project entry point, the dialog may also offer to link it to that project. Follow the dialog prompts.
+## Find and switch knowledge bases
 
-## 3. Find existing knowledge bases
+- Search by name or description. Use the menu on the right to sort by **Recently updated**, **Date created** or **Name**.
+- **Shared across projects** shows knowledge bases linked to multiple projects. **Editable by me** shows the ones you can edit. Select **Archived** to find archived knowledge bases.
+- The badge on each card shows your access level (**Read only**, **Contribute**, **Edit** or **Manage**). If a knowledge base is missing, clear the search, select **All** and check the workspace and your [member permissions](members-and-management.md).
 
-- **Search**: Enter keywords from the knowledge base name or description in the search box.
-- **Filter**: Use **All**, **Shared across projects**, or **Editable by me** to narrow the list.
-- **Sort**: Sort by **Recently updated**, **Date created**, or **Name**.
-- **Archived**: Switch to the **Archived** list to view archived knowledge bases.
-- **Access badges**: Each card shows your current access level: **Read only**, **Contribute**, **Edit**, or **Manage**.
+Inside a knowledge base, click its name in the upper-left corner to switch to another one. Click **All wikis** to return to the list.
 
-If you cannot find a knowledge base, clear the filters and check the active workspace. If it still does not appear, ask an administrator to check your permissions.
+## Open the management menu
 
-## 4. Understand the knowledge base overview
+When you open a knowledge base, the [overview](index.md) shows its main topics and pending tasks.
 
-Open a knowledge base to view **Overview**. It shows source counts, knowledge page counts, linked projects, processing status, pending items, and recent updates. The left sidebar provides navigation to **Resources**, **Knowledge**, **Graph**, **Linked projects**, and **Members and permissions**.
+Open **… → Knowledge base settings** in the upper-right corner to view **Linked projects** or **Members and permissions**. Administrators can also open **Wiki settings** to change the model and parser for this knowledge base.
 
-![Knowledge base overview](../../assets/wiki/library-overview.png)
+![Linked projects, member permissions and Wiki settings in the knowledge base menu](../../assets/wiki/library-menu.png){ width="337" }
 
-Next: [Manage Sources](import-and-manage-sources.md).
+Next, [import files or public web pages](import-and-manage-sources.md).

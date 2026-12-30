@@ -1,41 +1,55 @@
 # Walkthrough Example { #_1 }
 
-## Scenario: Build an equipment maintenance knowledge base
+Import a registration notice for the Weekend Book Club, ask about the deadline in a project conversation, then open the citation to verify the answer.
 
-An equipment maintenance team wants to store equipment manuals, daily maintenance logs, and fault handling guides in one place. They also want project conversations to search those records and cite the source.
+## Prepare the registration notice
 
-### Step 1: Configure models
+For this walkthrough, use an administrator account. [Configure a knowledge maintenance model](configure-models-and-parsing.md) and [create a project](../projects-and-sessions.md) called `Weekend Book Club` in the current workspace.
 
-An administrator adds and verifies a model in **Settings → Models**. Next, open **Settings → Wiki** and choose a provider and a **Knowledge maintenance model**. Select **Built-in parsing** as the parsing method and click **Save general settings**. If the team needs MinerU later, add a MinerU connection based on your environment.
+Save the following text as `Book Club Registration.md`.
 
-### Step 2: Create the knowledge base and folders
+```markdown
+# Book Club Registration
 
-Open **Wiki → New Wiki** and enter:
+The Weekend Book Club meets twice a month. Each session has 20 places.
+Look for a confirmation email after you register.
 
-- **Knowledge library name**: `Equipment Maintenance Knowledge Base`
-- **Description**: `Equipment operating procedures, maintenance logs, and troubleshooting guides`
+## How to register
 
-After creation, open **Resources** and create three folders: "Equipment Manuals", "Maintenance Logs", and "Fault Cases".
+1. Choose a session from this month’s reading list.
+2. Enter your nickname and email address and submit the form.
+3. Show the registration code from the confirmation email at check-in.
 
-### Step 3: Import sources and review results
+## Time and place
 
-1. Click **Import source**, select an equipment manual PDF, and set **Destination folder** to "Equipment Manuals".
-2. Check task status under **Source processing** on the **Overview** page and wait for processing to finish.
-3. Open the source and inspect **Parsed text**. If **Linked** view is available, compare the original pages against the parsed text.
-4. Open the generated pages under **Knowledge** to verify equipment details, procedures, and source citations.
+- Saturdays from 2 pm to 4 pm
+- Second-floor reading area at Qinghe Bookstore
+- Registration closes at 6 pm on the day before the event.
 
-### Step 4: Grant permissions and link a project
+## Cancellations and the waitlist
 
-In **Members and permissions**, assign **Reader** to reference users and **Contributor** to members who upload sources. Assign **Editor** to members who maintain content. Next, in **Linked projects**, select "Equipment Maintenance Project" and confirm that automatic retrieval is on.
+To cancel, use the link in your confirmation email.
+We offer open places to people in waitlist order.
+```
 
-### Step 5: Ask questions in chat
+## Create the knowledge base and import the file
 
-Open "Equipment Maintenance Project", turn on the **Wiki** toggle near the input box, and send:
+1. Open **Wiki → New Wiki**, enter `Book Club Wiki` and click **Create knowledge library**.
+2. Open the new knowledge base and select **Resources**. Click the folder icon with a plus sign next to **Folders**, enter `Event Schedule` and click **Create folder**.
+3. Click **Import source** at the top right. Check that **Destination folder** is **Event Schedule**, upload `Book Club Registration.md` and click **Start import**.
 
-> `@wiki Based on the Equipment Maintenance Knowledge Base, what items must be checked before starting the equipment? List the sources.`
+## Check the generated page
 
-Check the citations in the reply and open the original manual to verify them. If Archer finds no evidence, verify that source processing finished, that the project link is active, and that you have Read access. Then include a more specific equipment name or import additional sources.
+1. Open **Overview → Processing & to-dos → All tasks** and click the file name. When **Parsing details** shows **Completed**, check that the **Save pages** row says **Searchable**.
+2. Under **Generated knowledge pages**, open the page about registration. Click the notice under **Sources** and check the deadline.
 
-### Step 6: Maintain over time
+If the status is **Parsed**, follow the steps in [Processing Status](tasks-and-troubleshooting.md) to generate knowledge pages.
 
-Import new manuals and maintenance logs into their matching folders as they arrive. Review **Needs attention**, failed tasks, and member permissions on **Overview** regularly. When a project no longer needs the knowledge base, turn off automatic retrieval for that project or remove the project association.
+## Ask a question in the project
+
+1. Return to **Overview**. Click **Manage** next to **Linked projects**, then click **Link project**.
+2. Select **Weekend Book Club** and click **Link project**. Check that the project shows **Automatic retrieval enabled**.
+3. Start a conversation in **Weekend Book Club** and send `@wiki When does book club registration close? Please cite the source.`
+4. Check that the answer says **6 pm on the day before the event**. Open the citation and verify it against **Time and place** in `Book Club Registration.md`.
+
+To share the knowledge base, grant other members at least read access in [Members & Permissions](members-and-management.md). If the answer lacks supporting evidence, use the [Wiki FAQ](../../help/wiki-faq.md) to check the project link, retrieval settings and document status.

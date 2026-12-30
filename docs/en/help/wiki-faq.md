@@ -1,34 +1,47 @@
 # Wiki FAQ
 
+## Why can’t I find a knowledge base or an action?
 
-## Model not found or model unavailable
+Check the workspace at the top right. Clear the search box in **Wiki** and select **All**. Look under **Archived** for archived knowledge bases. If you still cannot find it, ask an administrator to check [your access](../user-guide/wiki/members-and-management.md).
 
-Open **Settings → Models** and verify that the provider, API Key, and model are added, enabled, and verified. Next, open **Settings → Wiki**, select that provider and knowledge maintenance model, and save. You can also test the connection in the Wiki list runtime settings.
+The label on each card shows your access level. Importing sources requires contribution access. Editing pages requires edit access. Only administrators can delete sources or manage permissions.
 
-## Parsing failed or document text is missing
+## What if the Wiki maintenance model is missing?
 
-Check the document parsing error in the job details first. Confirm that the file is intact and in a supported format, or that the web page is publicly accessible. Check your active parsing method, network connection, and MinerU service address and token. For scanned files or complex layouts, inspect the parsed text and side-by-side comparison. Adjust the source file or parsing method if needed, then retry from the interface.
+Click **Runtime** in the Wiki list to check the general settings. If only one knowledge base reports a problem, ask an administrator to open **… → Knowledge base settings** on its card and check for a custom model. Verify that the model is enabled and has passed validation, then [select the knowledge maintenance model and save](../user-guide/wiki/configure-models-and-parsing.md).
 
-## Parsing finished, but no knowledge pages were generated
+## Why did parsing fail or miss some content?
 
-Open the job details and check the model connection, quota, and error message for the knowledge generation stage. Once parsing succeeds, regenerating knowledge reuses the existing parsed output. Fix the issue and follow the on-screen option to retry or generate knowledge.
+1. Open **Overview → Processing & to-dos → All tasks** and click the file name. Check the error in **Parsing details**. Make sure the file opens normally or the web page is publicly accessible.
+2. For MinerU, ask an administrator to verify the service address, API token and connection. If the status is **Waiting to retrieve parsing results**, click **Retrieve results again**.
+3. If a PDF is missing scanned pages or charts, open it in **Resources** and click **View parsed text**. Use **Linked** when available to compare the text with the PDF. If the PDF needs image recognition, ask an administrator to check [multimodal processing](../user-guide/wiki/configure-models-and-parsing.md).
 
-## Knowledge pages have content, but search cannot find them
+After fixing the settings, click **Reparse** for a document that failed to parse. For a document that already has knowledge pages, an editor can choose **Rebuild knowledge**.
 
-Confirm that you are searching the right knowledge base with the right keywords, and check whether index updates failed. If you have edit permission, click **Rebuild index** on the Overview page. Rebuilding the index does not regenerate knowledge pages.
+## Why are there no knowledge pages after parsing?
 
-## Chat is not using the Wiki knowledge base
+**Parsed** means Archer has extracted the text. Ask an editor to open **Parsing details** and click **Generate knowledge**. If the status is **Knowledge generation failed**, check the model connection and quota, then click **Retry knowledge generation**. If only some pages failed, you can [retry just those pages](../user-guide/wiki/tasks-and-troubleshooting.md).
 
-Confirm that the conversation belongs to a project linked to the target knowledge base with automatic retrieval enabled. Also confirm that you have read permission, the knowledge base is not archived, and Wiki is toggled on in the input box. To force retrieval for a single turn, prefix your question with `@wiki` and inspect the cited sources or notice.
+## Why can’t I find a generated page in search?
 
-## Knowledge base is invisible or action buttons are missing
+Check the knowledge base, click the magnifying glass at the top and enter a keyword. Choose **All** and clear any file type filter. If you still cannot find the page, check the document under **Overview → Processing & to-dos → All tasks**. If the index update failed, an editor can select **… → Reindex** at the top right. Existing page content stays intact.
 
-Check the active workspace in the top-right corner, list filters, and archive status. The list shows only knowledge bases you have permission to access. Uploading, editing, sharing, and management each require specific permissions. Contact an administrator to adjust access.
+## Why isn’t chat using Wiki?
 
-## Content conflict or pending review proposals appear
+Check which project the conversation belongs to. Click **… → Project Wiki** next to the project name. Make sure the knowledge base is linked, **Project automatic retrieval** is on and the knowledge base is active. Check that you have read access and that the message box shows **Wiki on**.
 
-Check the notice under **Needs attention** on the Overview page and open **Review proposals**. Compare the existing content with the proposed changes, then approve or reject accordingly. For complex recovery steps, back up affected content as instructed on screen and contact an administrator.
+To require a search for this turn, type `@wiki` and a space before the question. If the answer still lacks evidence, search the knowledge base directly and check the matching documents and pages. See [Projects & Chat](../user-guide/wiki/use-in-projects.md).
+
+## What if two sources disagree?
+
+Open **Overview → Processing & to-dos** and click **Review** next to **Conflicts**. Click **Review** on the relevant item to compare both excerpts. Editors can accept, edit or reject the suggestion. Archer updates related pages in the background after acceptance. See [Review knowledge conflicts](../user-guide/wiki/read-and-explore.md#conflicts) to check progress or retry failed updates.
+
+## Can I get back an earlier version?
+
+Open the page and click **Version history** at the top right to see retained versions. Editors can [compare and restore versions](../user-guide/wiki/read-and-explore.md#history). Deleting the page or its last source also deletes its history.
+
+Deleting a document folder also deletes the documents inside it. To reorganize them, use [Move to folder](../user-guide/wiki/import-and-manage-sources.md).
 
 ## Can I still use an archived knowledge base?
 
-After archival, users with access can still view retained content, while project retrieval and new contributions pause. Administrators can restore it from the **Archived** list. Any aborted jobs must be retried manually.
+Members can still read content their permissions allow. Archiving stops ongoing processing and project retrieval. Members cannot import new sources or save chat answers while the knowledge base is archived. An administrator can [restore the knowledge base](../user-guide/wiki/members-and-management.md) from **Archived**. Retry interrupted tasks manually.

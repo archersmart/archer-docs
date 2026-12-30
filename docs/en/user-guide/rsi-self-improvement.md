@@ -53,7 +53,7 @@ Without strict boundaries, self-improvement can write wrong definitions, unverif
 - **Human approval for ontology suggestions**: AI-generated descriptions and dashed join suggestions never overwrite manual settings. Business owners must confirm them before they take effect.
 - **Propose-commit separation**: Neither the chat model nor the background distillation model can write memory files directly. Models propose line-level changes, and deterministic application code validates source evidence, secret denylists, sharing scope, deduplication, and byte budgets before writing to disk.
 - **Memory is data, not instructions**: Project memory is injected as low-priority reference data. It never enters the system prompt and never grants extra tool or file permissions. Declarative rules stay in [Agent Profiles](settings/agent-profiles.md).
-- **Human gate for knowledge conflicts**: When **Save to Wiki** conflicts with existing Wiki knowledge, Archer never overwrites silently. It routes the conflict to **Needs attention / Review proposals** for maintainer review.
+- If a saved answer **conflicts with existing knowledge**, editors can go to **Overview → Processing & to-dos** in the destination knowledge base and click **Review** to [compare both versions and resolve the conflict](wiki/read-and-explore.md#conflicts).
 - **Full visibility, editing, pause, and reset**: You can edit raw text or clear all entries in the **Project memory** dialog. You can also pause learning at any time with **Learn from this project** or **Learn from this conversation** in the session menu.
 
 ## Run a Complete Self-Improvement Cycle { #walkthrough }
@@ -80,7 +80,7 @@ To exclude a temporary discussion or test from project memory, open **More sessi
 
 After completing a root-cause investigation or analysis in a Wiki-linked project, click the **Save to Wiki** icon below the reply. Choose the target knowledge base, confirm its linked projects and sharing scope, and click **Save to Wiki**. Archer compiles the entry into the knowledge graph and directs any conflicts to **Review proposals**.
 
-![Save to Wiki dialog](../assets/wiki/capture-to-wiki.png)
+![Save to Wiki dialog](../assets/wiki/capture-to-wiki.png){ width="480" }
 
 ### Step 4: Turn Recurring Procedures into Skills
 

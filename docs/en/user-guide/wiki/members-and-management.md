@@ -1,46 +1,56 @@
 # Members & Permissions { #_1 }
 
-## 1. View members and permissions
+Inside a knowledge base, open **… → Knowledge base settings → Members and permissions** in the upper-right corner to see your access. Platform and workspace administrators can also review member permissions, manage the knowledge base and link projects.
 
-Open a knowledge base and select **Members and permissions** in the left sidebar. The page shows current grants for that knowledge base. Available controls depend on your account permissions.
+![Member permissions and the Manage permissions button for administrators](../../assets/wiki/members.png)
 
-![Members and permissions](../../assets/wiki/members.png)
+## Choose a role
 
-You can also click **More actions → Members and permissions** in the top-right corner of a knowledge base card in the Wiki list.
+After you [link a project](use-in-projects.md), project members still need individual access to the knowledge base. Each role includes the permissions of the roles above it in the table.
 
-![Open members and permissions from the knowledge base list](../../assets/wiki/library-permissions-entry.png)
-
-| Role | Capabilities |
+| Wiki role | What members can do |
 | --- | --- |
-| Reader | Read sources and knowledge pages, search knowledge, and view task details. |
-| Contributor | Includes Reader access. Can also upload new sources, save chat answers to Wiki, and retry or cancel own tasks. |
-| Editor | Includes Contributor access. Can also maintain existing sources, folders, and knowledge pages, rebuild indexes, and handle maintenance tasks from other members. |
-| Administrator | Manages knowledge base details, member grants, project associations, and archiving. Can also delete sources, folders, and task records, and permanently delete archived knowledge bases. |
+| Reader | Read and search sources and knowledge pages, view version history and track task progress. |
+| Contributor | Also import sources and save answers to Wiki. They can retry or cancel their own tasks for both actions. |
+| Editor | Also organize sources and knowledge categories, edit entity and concept pages, restore previous versions, resolve conflicts and rebuild the index. |
 
-Platform administrators and workspace administrators have matching management access. Workspace members still need explicit permission grants to access a specific knowledge base.
+Administrator access comes from the platform or workspace role. Only administrators can delete sources, folders and knowledge pages, archive a knowledge base or permanently delete it.
 
-## 2. Add members or change roles
+## Add members or change permissions
 
-As an administrator:
+1. In **Wiki**, open **… → Members and permissions** on the knowledge base card. If you already have **Members and permissions** open inside the knowledge base, click **Manage permissions**.
 
-1. Open **Members and permissions → Manage permissions**.
-2. Search for and select a workspace member.
+    ![Members and permissions on a knowledge base card](../../assets/wiki/library-permissions-entry.png){ width="420" }
+
+2. Search by name or username and select the member from the **Workspace username** list.
 3. Choose a **Wiki role** and click **Add member**.
-4. Review the member list. After you adjust roles or remove members, click **Save changes**.
-5. Ask the member to refresh the page and confirm that the content is visible.
 
-![Authorize a member](../../assets/wiki/authorize-member.png)
+    ![Select a workspace member and assign a Wiki role](../../assets/wiki/authorize-member.png){ width="680" }
 
-If someone else updates permissions at the same time, follow the prompt to refresh and review the list before saving. Linking a project does not automatically grant access to project members.
+4. Review **Authorized members**. To change an existing member's access, select a different role or click **Revoke**.
+5. Click **Save changes** to apply the permissions. Reopen **Members and permissions** to confirm the result.
 
-## 3. Edit knowledge base information
+If another administrator changed permissions while you were editing, click **Refresh and review permissions**. Check the members and roles again before saving.
 
-Open **More actions** on a knowledge base in the Wiki list and select **Edit information**. Update the name and description and save so members can identify it easily. Renaming keeps all existing project associations intact.
+## Edit the name and description
 
-## 4. Archive, restore, and delete permanently
+On the knowledge base card, select **… → Edit information**. Update **Knowledge library name** or **Description** and click **Save changes**. Existing project links stay in place.
 
-- **Archive**: As an administrator, open **More actions** on a knowledge base in the list, select **Archive**, and review affected projects. Archiving stops new imports, answer capture, retrieval, and active jobs while keeping all content and project associations.
-- **Restore**: Open the **Archived** list, choose the target knowledge base, and click **Restore**. Original project associations and retrieval switches are restored. Interrupted tasks require manual retry.
-- **Delete permanently**: Archive the knowledge base first. Then open the **Archived** list, select **Delete permanently**, and confirm. This deletes the knowledge base, project associations, sources, knowledge pages, parsed results, images, and task records. The action cannot be undone. Original project files remain untouched.
+## Archive or restore a knowledge base
 
-Before permanent deletion, confirm that all needed sources are backed up and notify affected users.
+1. On the knowledge base card, select **… → Archive**.
+2. Review the affected projects and click **Archive library**.
+
+Members can still read content they have access to. Archiving stops imports, saving answers, project retrieval and active processing.
+
+To use the knowledge base again, find it under **Wiki → Archived**, click **Restore** and confirm. Archer retains the project links and retrieval settings. [Retry interrupted tasks](tasks-and-troubleshooting.md) manually.
+
+## Permanently delete a knowledge base
+
+Permanent deletion cannot be undone. Back up the content you need and notify the affected project members first.
+
+1. Archive the knowledge base, then open **Wiki → Archived**.
+2. On the knowledge base card, select **… → Delete permanently**.
+3. Review the affected projects and click **Delete permanently** again.
+
+Archer deletes the knowledge base, project links, sources, knowledge pages, parsing results, images and task records. Historical citations will no longer open. Original project files remain available.

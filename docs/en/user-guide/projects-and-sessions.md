@@ -37,7 +37,7 @@ If the tenant you need is missing from the list, contact your administrator to c
 
 Hover over a project name, click `...`, and select an action:
 
-![Project menu](../assets/user-guide/projects/project-menu.png)
+![Project menu](../assets/user-guide/projects/project-menu.png){ width="236" }
 
 | Action | Description |
 | --- | --- |
@@ -45,6 +45,7 @@ Hover over a project name, click `...`, and select an action:
 | Project memory | View or edit facts accumulated in the project. See [Project Memory](project-memory.md). |
 | Pin Project, Rename | Pin frequently used projects to the top, or change the project display name. |
 | Default agent profile | Choose a default [Agent profile](settings/agent-profiles.md) for new sessions in this project, or follow the global default. |
+| Folder color | Choose the color of the project folder in the sidebar. |
 | Archive project | Remove the project from the active sidebar list while keeping its files and session history. Restore it later from [Recovery](archive-and-recovery.md). |
 
 Next to the **Projects** heading, use the search button to filter projects and sessions by name. Click **View options** to change sorting and grouping. Even when projects are sorted by name, sessions inside each project remain ordered by most recent activity, and up to `5` pinned projects stay visible before collapsing. On the home screen, the project and Agent profile pickers also support keyword search.
